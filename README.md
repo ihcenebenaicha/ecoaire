@@ -64,7 +64,11 @@ python -m playwright install chromium
 python scripts/smoke.py
 ```
 
-Use `--screenshots` to refresh the four README images. Use `--url https://ihcenebenaicha.github.io/ecoaire/` to test the hosted site. A local Chromium executable can also be selected through `CHROMIUM_PATH`. Publish the root of `main` through GitHub Pages. Relative paths and hash navigation keep subpage links reloadable under the repository name.
+Use `--screenshots` to refresh the four README images. Use `--url https://ihcenebenaicha.github.io/ecoaire/` to test the hosted site. A local Chromium executable can also be selected through `CHROMIUM_PATH`.
+
+## Publish updates
+
+GitHub Pages serves the root of `gh-pages`. After testing a change on `main`, run `git push origin main:gh-pages` from the tested checkout to publish that revision. Check the [Pages deployment](https://github.com/ihcenebenaicha/ecoaire/actions) before sharing the link. Relative paths and hash navigation keep subpage links reloadable under the repository name.
 
 ## Where to look
 
