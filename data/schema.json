@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["hypothesis", "studies", "records", "results", "comparisons", "story"],
+  "properties": {
+    "hypothesis": {
+      "type": "object",
+      "required": [
+        "title",
+        "definition",
+        "scope",
+        "network",
+        "catalogue",
+        "framework",
+        "workbook",
+        "glossary",
+        "dimensions"
+      ],
+      "properties": {
+        "dimensions": { "type": "object", "required": ["H", "O", "C", "E"], "maxProperties": 4 },
+        "workbook": { "type": "object", "required": ["url", "sha256", "sheet", "rows", "counts"] }
+      }
+    },
+    "studies": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "year",
+          "topic",
+          "setting",
+          "title",
+          "authors",
+          "journal",
+          "doi",
+          "pagination",
+          "annotation",
+          "authorsView",
+          "assessment",
+          "conclusion"
+        ],
+        "properties": {
+          "id": { "enum": ["brandner", "blonska", "beggel"] },
+          "doi": { "type": "string", "pattern": "^10[.][0-9]+/.+" },
+          "annotation": {
+            "type": "object",
+            "required": [
+              "stand of hypothesis",
+              "Outcome of interaction",
+              "Type of interaction",
+              "Ecological Level of evidence",
+              "Number of species",
+              "Study date"
+            ],
+            "properties": {
+              "stand of hypothesis": { "enum": ["Supported", "Questioned", "Undecided"] }
+            }
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "object",
+      "required": ["brandner", "blonska", "beggel"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["H", "O", "C", "E"],
+        "maxProperties": 4,
+        "additionalProperties": {
+          "type": "object",
+          "required": ["summary", "detail", "locators", "cite"],
+          "properties": {
+            "locators": {
+              "type": "array",
+              "minItems": 1,
+              "items": { "type": "string", "minLength": 8 }
+            }
+          }
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "required": ["brandner", "blonska", "beggel"],
+      "properties": {
+        "brandner": { "required": ["source", "metric", "unit", "data", "inclusive", "locator"] },
+        "blonska": {
+          "required": [
+            "source",
+            "duration",
+            "initialPerDiet",
+            "survivors",
+            "endpoints",
+            "choice",
+            "locator"
+          ]
+        },
+        "beggel": {
+          "required": [
+            "source",
+            "unit",
+            "duration",
+            "groups",
+            "conditions",
+            "comparisons",
+            "interaction"
+          ],
+          "properties": {
+            "groups": {
+              "additionalProperties": {
+                "required": ["species", "trial", "start"],
+                "properties": { "start": { "type": "integer", "minimum": 1 } }
+              }
+            },
+            "conditions": {
+              "additionalProperties": {
+                "required": ["title", "figure", "observations"],
+                "properties": {
+                  "observations": {
+                    "additionalProperties": {
+                      "required": ["mean", "sd"],
+                      "properties": {
+                        "mean": { "type": "number", "minimum": 0, "maximum": 100 },
+                        "sd": { "type": "number", "minimum": 0 }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "required": ["pairs", "matrix"],
+      "properties": {
+        "pairs": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "required": [
+              "ids",
+              "label",
+              "theme",
+              "question",
+              "common",
+              "difference",
+              "limit",
+              "focus",
+              "next",
+              "measurement"
+            ]
+          }
+        },
+        "matrix": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "required": ["id", "claim", "cells"],
+            "properties": {
+              "cells": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "prefixItems": [
+                    { "enum": ["For", "Against", "Inconclusive", "Untested"] },
+                    { "type": "string" },
+                    { "enum": ["H", "O", "C", "E"] }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "story": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "object", "required": ["route", "title", "text", "next"] }
+    }
+  }
+}

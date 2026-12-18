@@ -1,0 +1,50 @@
+{
+  "title": "Invasional meltdown",
+  "definition": "Can one invader help another thrive or amplify its impact on native species? Explore three freshwater studies of gobies and their prey.",
+  "network": "https://www.hi-knowledge.org/tools/hypothesis-networks",
+  "framework": "https://doi.org/10.1007/s10530-017-1582-2",
+  "catalogue": "https://orkg.org/comparisons/R2003304",
+  "scope": "The invasional meltdown hypothesis proposes that interactions among introduced species can facilitate invasion or intensify ecological effects. These papers examine specific links in that process. None follows an entire community through a cascade of invasions.",
+  "dimensions": {
+    "H": "Hypothesis",
+    "O": "Operationalization",
+    "C": "Context",
+    "E": "Evidence"
+  },
+  "glossary": {
+    "Goby": "A small, mostly bottom-dwelling fish. The predator in these studies.",
+    "Gammarid": "A small amphipod crustacean. In these studies gammarids are prey for gobies.",
+    "Ponto-Caspian": "From the region of the Black, Azov and Caspian seas.",
+    "Facilitation": "An interaction through which one species helps another establish, persist, spread or increase its impact.",
+    "Food importance": "A relative index combining how frequently prey occur in guts with their estimated volume. An analogous index describes what was available in the river.",
+    "Denominator": "The starting quantity a proportion refers to. In the predation experiment, each species has its own starting count.",
+    "Standard deviation (SD)": "The spread of individual observations around their mean. It differs from the standard error of an estimated mean."
+  },
+  "workbook": {
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx",
+    "sheet": "Relevant papers",
+    "sha256": "eb430357659fbaf2b475019ca35c158948153b033202a4743e952c42f53574c8",
+    "rows": {
+      "brandner": 123,
+      "blonska": 182,
+      "beggel": 207
+    },
+    "counts": {
+      "all": {
+        "Supported": 132,
+        "Questioned": 52,
+        "Undecided": 24
+      },
+      "fresh": {
+        "Supported": 24,
+        "Questioned": 18,
+        "Undecided": 5
+      },
+      "exclusive": {
+        "Supported": 23,
+        "Questioned": 18,
+        "Undecided": 5
+      }
+    }
+  }
+}

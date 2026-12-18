@@ -1,0 +1,107 @@
+{
+  "brandner": {
+    "source": "E",
+    "metric": "Invasive share of food importance",
+    "denominator": "Total food importance of prey assigned to invasive or indigenous origin",
+    "unit": "%",
+    "data": [
+      { "name": "Bighead goby", "taxon": "Ponticola kessleri", "value": 92 },
+      { "name": "Round goby", "taxon": "Neogobius melanostomus", "value": 93 }
+    ],
+    "inclusive": "Including items of unknown origin, the paper reports more than 45% of total food importance from invasive taxa and less than 5% from indigenous taxa for each goby. The exact shares above apply only after excluding unassigned taxa.",
+    "locator": "PDF p. 11 · Results, Invasive species as prey items, and p. 12 · Fig. 6"
+  },
+  "blonska": {
+    "source": "E",
+    "duration": "4 weeks",
+    "initialPerDiet": 24,
+    "survivors": { "D. villosus": 14, "G. fossarum": 15, "Chironomid larvae": 18 },
+    "endpoints": {
+      "length": {
+        "label": "Length gain",
+        "unit": "mm",
+        "f": 12.07,
+        "df": [2, 44],
+        "p": "< 0.001",
+        "figure": "2a",
+        "reading": "Fish gained more length on the native gammarid diet than on invasive D. villosus. The fish on the invasive diet still grew slightly longer."
+      },
+      "mass": {
+        "label": "Mass change",
+        "unit": "g",
+        "f": 38.91,
+        "df": [2, 44],
+        "p": "< 0.001",
+        "figure": "2b",
+        "reading": "Fish gained mass on the native gammarid diet. On invasive D. villosus, they lost mass on average, even though length increased slightly."
+      }
+    },
+    "choice": [
+      { "prey": "D. villosus", "f": 49.15 },
+      { "prey": "P. robustoides", "f": 38.73 }
+    ],
+    "locator": "pp. 2189–2190 · Experiment 3, inclusion criteria. pp. 2191–2192 · Fig. 2 and Results. p. 2193 · Discussion, mass loss."
+  },
+  "beggel": {
+    "source": "E",
+    "duration": "3 h",
+    "unit": "%",
+    "dispersion": "SD in percentage points",
+    "denominator": "Starting count of each prey species",
+    "groups": {
+      "nativeMixed": { "species": "G. pulex", "trial": "Mixed", "start": 20 },
+      "nativeSingle": { "species": "G. pulex", "trial": "Native only", "start": 40 },
+      "invasiveMixed": { "species": "D. villosus", "trial": "Mixed", "start": 20 }
+    },
+    "conditions": {
+      "shelter": {
+        "title": "With shelter",
+        "figure": "2b",
+        "observations": {
+          "nativeMixed": { "mean": 27.3, "sd": 18.2 },
+          "nativeSingle": { "mean": 8.6, "sd": 12.8 },
+          "invasiveMixed": { "mean": 6.8, "sd": 7.6 }
+        }
+      },
+      "open": {
+        "title": "Without shelter",
+        "figure": "2a",
+        "observations": {
+          "nativeMixed": { "mean": 58.2, "sd": 24.9 },
+          "nativeSingle": { "mean": 37.0, "sd": 14.7 },
+          "invasiveMixed": { "mean": 16.4, "sd": 11.7 }
+        }
+      }
+    },
+    "comparisons": {
+      "trials": {
+        "label": "Compare trial types",
+        "groups": ["nativeMixed", "nativeSingle"],
+        "question": "Does mixing the prey change the risk to native amphipods?",
+        "reading": "With pebbles, a higher proportion of native prey was eaten in mixed tanks. Without pebbles the sample means also differ, but the reported test is inconclusive.",
+        "caveat": "Total prey stayed at 40. Replacing half the native prey with invasive prey also halved the number of native individuals, so composition and native density changed together.",
+        "locator": "p. 6 · Between-subject comparison Gammarus pulex. p. 7 · Fig. 2.",
+        "tests": { "shelter": { "f": 22.05, "df": [1, 69], "p": "< 0.001" }, "open": { "p": null } }
+      },
+      "species": {
+        "label": "Compare species",
+        "groups": ["nativeMixed", "invasiveMixed"],
+        "question": "Which species is more vulnerable in a mixed tank?",
+        "reading": "The goby consumed a larger share of native G. pulex than invasive D. villosus in both conditions. This compares prey species within the same mixed tanks.",
+        "caveat": "Both species start at 20 per tank. This comparison alone cannot show whether adding the invader changed native risk. A native-only comparison is needed.",
+        "locator": "pp. 7–8 · Within-subject comparison, mixed species trials. p. 7 · Fig. 2.",
+        "tests": {
+          "shelter": { "f": 35.24, "df": [1, 21], "p": "< 0.001" },
+          "open": { "f": 9.5, "df": [1, 21], "p": "= 0.006" }
+        }
+      }
+    },
+    "interaction": {
+      "f": 6.031,
+      "df": [1, 100],
+      "tableP": 0.016,
+      "textP": 0.03,
+      "locator": "p. 6 · Table 3 and Results, Between-subject comparison Gammarus pulex"
+    }
+  }
+}

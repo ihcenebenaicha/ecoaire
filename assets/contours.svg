@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="540" viewBox="0 0 740 540" preserveAspectRatio="none">
+<defs>
+<path id="a" d="M-50 470C147 333 9 247 103 196S282 168 270 72S394 4 400-80"/>
+<path id="b" d="M350 630C277 484 552 479 520 352S615 252 671 211S702 136 820 115"/>
+<path id="c" d="M484 -30Q532 71 612 40T766 87"/>
+</defs>
+<g fill="none" stroke="#76aaa0" stroke-width=".85" opacity=".19">
+<use href="#a"/><use href="#a" x="-14" y="-3"/><use href="#a" x="-28" y="-5"/><use href="#a" x="-44" y="-10"/><use href="#a" x="-61" y="-14"/><use href="#a" x="-83" y="-18"/><use href="#a" x="-105" y="-22"/><use href="#a" x="-131" y="-26"/>
+<use href="#b"/><use href="#b" x="16" y="3"/><use href="#b" x="33" y="7"/><use href="#b" x="52" y="11"/><use href="#b" x="70" y="15"/><use href="#b" x="88" y="19"/><use href="#b" x="108" y="23"/><use href="#b" x="130" y="28"/><use href="#b" x="153" y="34"/><use href="#b" x="177" y="41"/>
+<use href="#c"/><use href="#c" x="15" y="-9"/><use href="#c" x="32" y="-18"/><use href="#c" x="46" y="-26"/><use href="#c" x="66" y="-39"/>
+</g></svg>

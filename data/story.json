@@ -1,0 +1,26 @@
+[
+  {
+    "route": "explore/blonska",
+    "title": "One hypothesis, three pathways",
+    "text": "Follow the study cards from food supply to fish growth to harm to native prey. Each asks what one invader changes for another.",
+    "next": "Compare the labs"
+  },
+  {
+    "route": "compare/blonska/beggel",
+    "title": "Who experiences the effect?",
+    "text": "Both gobies ate more native prey. Read the H and E rows to see why the two catalogue labels differ.",
+    "next": "Change the baseline"
+  },
+  {
+    "route": "evidence/beggel",
+    "title": "One value, two questions",
+    "text": "Find 27.3% in the sheltered tanks. Switch between trial types and species. The first value stays fixed while its comparison changes.",
+    "next": "Measure growth"
+  },
+  {
+    "route": "evidence/blonska",
+    "title": "Two measures of growth",
+    "text": "Change from length to mass for the same fish diets. Then open the matrix to see which questions each study could answer.",
+    "next": "Explore freely"
+  }
+]

@@ -1,0 +1,78 @@
+[
+  {
+    "id": "brandner",
+    "name": "Brandner",
+    "year": 2013,
+    "onlineYear": 2012,
+    "topic": "Resource use",
+    "setting": "Field",
+    "title": "Comparative feeding ecology of invasive Ponto-Caspian gobies",
+    "authors": "J. Brandner, K. Auerswald, A. F. Cerwenka, U. K. Schliewen & J. Geist",
+    "journal": "Hydrobiologia 703, 113–131",
+    "doi": "10.1007/s10750-012-1349-9",
+    "pagination": "PDF pages in the 19-page online-first version, published in 2012. Use the named sections and figures in the 2013 issue.",
+    "annotation": {
+      "stand of hypothesis": "Supported",
+      "Outcome of interaction": "Resource",
+      "Type of interaction": "Multi species interaction",
+      "Number of species": 6,
+      "Ecological Level of evidence": "Individual",
+      "Research Method": "Observational",
+      "type of experiment": "Field",
+      "Study date": 2013
+    },
+    "authorsView": "The authors suggest that abundant introduced prey supplied energy and helped gobies invade the upper Danube.",
+    "assessment": "The diet data support the resource link. They do not establish that invasive prey increased the fish’s growth, survival or spread.",
+    "conclusion": "PDF p. 15 · Discussion, The role of invasive prey species in goby feeding and ecosystem impacts"
+  },
+  {
+    "id": "blonska",
+    "name": "Błońska",
+    "year": 2015,
+    "topic": "Choice & growth",
+    "setting": "Lab",
+    "title": "Feeding preferences of an invasive Ponto-Caspian goby for native and non-native gammarid prey",
+    "authors": "D. Błońska, J. Grabowska, J. Kobak, Ł. Jermacz & K. Bącela-Spychalska",
+    "journal": "Freshwater Biology 60, 2187–2195",
+    "doi": "10.1111/fwb.12647",
+    "pagination": "Printed pages 2187–2195. Page 2187 is PDF page 1.",
+    "annotation": {
+      "stand of hypothesis": "Questioned",
+      "Outcome of interaction": "Survival, Growth and or Reproduction",
+      "Type of interaction": "A-B",
+      "Number of species": 3,
+      "Ecological Level of evidence": "Individual",
+      "Research Method": "Experimental",
+      "type of experiment": "Lab",
+      "Study date": 2015
+    },
+    "authorsView": "The authors found no dietary advantage from invasive gammarids for this predator. They explicitly leave community-level meltdown open.",
+    "assessment": "Prey origin mattered, as the paper predicted. The direction challenges the narrower idea that invasive prey benefit the goby more than native prey.",
+    "conclusion": "p. 2193 · Discussion, final paragraph before Acknowledgments"
+  },
+  {
+    "id": "beggel",
+    "name": "Beggel",
+    "year": 2016,
+    "topic": "Predation risk",
+    "setting": "Lab",
+    "title": "Synergistic impacts by an invasive amphipod and an invasive fish explain native gammarid extinction",
+    "authors": "S. Beggel, J. Brandner, A. F. Cerwenka & J. Geist",
+    "journal": "BMC Ecology 16, 32",
+    "doi": "10.1186/s12898-016-0088-6",
+    "pagination": "The paper numbers its pages 1–13. Substrate and substratum both refer here to a layer of pebbles.",
+    "annotation": {
+      "stand of hypothesis": "Supported",
+      "Outcome of interaction": "Impact",
+      "Type of interaction": "A=B",
+      "Number of species": 2,
+      "Ecological Level of evidence": "Individual",
+      "Research Method": "Experimental",
+      "type of experiment": "Lab",
+      "Study date": 2016
+    },
+    "authorsView": "The authors interpret the results as evidence of synergistic effects on native prey and propose a link to species displacement.",
+    "assessment": "The sheltered treatment supports a change in native predation risk. Native density also changed. Extinction in rivers and reciprocal facilitation were not measured.",
+    "conclusion": "pp. 11–12 · Conclusions, and p. 1 · Abstract, Conclusions"
+  }
+]

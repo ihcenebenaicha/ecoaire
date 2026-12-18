@@ -1,0 +1,115 @@
+{
+  "brandner": {
+    "H": {
+      "summary": "Can flexible feeding explain the success of invasive gobies? The researchers also asked how much introduced prey contributed to their diets.",
+      "detail": "The explicit hypothesis concerns generalist feeding. The authors connect their resource-use observations to invasional meltdown in the Discussion.",
+      "locators": [
+        "PDF p. 3 · Introduction, final paragraph, aims (i)–(iii)",
+        "PDF p. 15 · Discussion, The role of invasive prey species"
+      ],
+      "cite": "p. 3 · Introduction"
+    },
+    "O": {
+      "summary": "Compare what gobies ate with what was available in the river. Both indices combine how often a prey type occurred with its estimated volume.",
+      "detail": "The index of food importance (IFI) describes gut contents. The index of environmental importance (IEI) uses bottom samples. Stable carbon and nitrogen isotopes provided a separate measure of feeding niches.",
+      "locators": [
+        "PDF pp. 3–5 · Field sampling, Stable isotope analysis and Fish gut analyses",
+        "PDF pp. 5–7 · Statistical analyses, IFI and IEI formulas on p. 6",
+        "PDF p. 11 · Fig. 4, seasonal selection by prey type"
+      ],
+      "cite": "pp. 5–7 · Methods"
+    },
+    "C": {
+      "summary": "Researchers sampled ten stretches of Germany’s upper Danube in two periods of 2010. The predators were round and bighead gobies.",
+      "detail": "The field collection included 283 round gobies (Neogobius melanostomus), 235 bighead gobies (Ponticola kessleri) and 190 bottom samples. Prey availability varied naturally.",
+      "locators": ["PDF p. 3 · Field sampling, paragraphs 1–3", "PDF pp. 4–5 · Fig. 1 and Table 1"],
+      "cite": "p. 3 · Field sampling"
+    },
+    "E": {
+      "summary": "Invasive prey dominated the portion of the diet with known origin. The researchers detected no selection by origin relative to what was available.",
+      "detail": "The reported 92% for bighead goby and 93% for round goby exclude prey of unassigned origin. These are shares of food importance. The authors found seasonal selection for particular prey types.",
+      "locators": [
+        "PDF p. 11 · Results, Invasive species as prey items",
+        "PDF pp. 11–12 · Figs. 4 and 6"
+      ],
+      "cite": "pp. 11–12 · Fig. 6"
+    }
+  },
+  "blonska": {
+    "H": {
+      "summary": "Does prey origin affect what an invasive racer goby chooses to eat and how well it grows?",
+      "detail": "The stated hypothesis predicts an effect of prey origin without specifying its direction. A more specific prediction follows from dietary facilitation. The fish would prefer invasive prey or grow better on them.",
+      "locators": [
+        "p. 2187 · Summary, point 2",
+        "p. 2188 · Introduction, final paragraph, questions (i) and (ii)"
+      ],
+      "cite": "p. 2187 · Summary 2"
+    },
+    "O": {
+      "summary": "Count prey eaten in paired choices over three hours. In a separate four-week experiment, compare changes in fish length and mass across three diets.",
+      "detail": "Experiment 1 offered 10 individuals per species in the live-prey trials. Treatments varied shelter or mobility. Experiment 3 measured growth among survivors on native G. fossarum, invasive D. villosus or chironomid larvae.",
+      "locators": [
+        "pp. 2188–2189 · Experiment 1, paired feeding trials",
+        "pp. 2189–2190 · Experiment 3, feeding and survivor inclusion",
+        "p. 2191 · Figs. 1 and 2, response variables and units"
+      ],
+      "cite": "pp. 2189–90 · Methods"
+    },
+    "C": {
+      "summary": "Racer gobies came from Poland’s Włocławek Reservoir on the lower Vistula. The growth experiment ran in July 2014 at 22–24 °C.",
+      "detail": "The predator was Babka gymnotrachelus. The choice trials paired native Gammarus fossarum with introduced Dikerogammarus villosus or Pontogammarus robustoides, and also compared the two invaders.",
+      "locators": [
+        "p. 2188 · Methods, Study animals and Experiment 1",
+        "p. 2189 · Experiment 3, tank conditions"
+      ],
+      "cite": "pp. 2188–89 · Methods"
+    },
+    "E": {
+      "summary": "Fish ate more native prey and grew better on the native gammarid diet than on invasive D. villosus. The invasive diet offered no growth advantage.",
+      "detail": "Prey species affected consumption in both native–invasive pairings. Among surviving fish, the three diets differed in length gain and mass change. Fish on the D. villosus diet lost mass on average.",
+      "locators": [
+        "p. 2190 · Table 1, prey species effects for both native–invasive pairs",
+        "pp. 2191–2192 · Figs. 1–2 and Experiment 3 results",
+        "p. 2193 · Discussion, mass loss and limits of inference"
+      ],
+      "cite": "pp. 2190–92 · Figs. 1–2"
+    }
+  },
+  "beggel": {
+    "H": {
+      "summary": "Do round gobies preferentially eat native amphipods? Does adding an invasive amphipod increase the native prey’s risk of being eaten?",
+      "detail": "The paper proposes competition and predator avoidance as mechanisms. Its second hypothesis concerns the effect on native G. pulex, even though the same predator also eats invasive D. villosus.",
+      "locators": ["p. 2 · Background, last paragraph before Methods, hypotheses (i) and (ii)"],
+      "cite": "p. 2 · Background"
+    },
+    "O": {
+      "summary": "Measure the percentage of each species eaten in three hours. Compare single-species tanks with mixed tanks, with and without pebble shelter.",
+      "detail": "Each tank started with 40 prey. A single-species trial used 40 of one species. A mixed trial used 20 of each. The app compares the same-size-class trials in Fig. 2, excluding the size mismatch tests in Fig. 3.",
+      "locators": [
+        "pp. 3–4 · Test conditions and Predation experiments",
+        "pp. 4–5 · Statistical analysis, consumption ratios",
+        "p. 7 · Fig. 2, substrate absent (a) and present (b)"
+      ],
+      "cite": "pp. 3–4 · Methods"
+    },
+    "C": {
+      "summary": "Laboratory trials used round gobies from the upper Danube at Bad Abbach, Germany. Collection and testing took place in August and September 2012.",
+      "detail": "The fish was Neogobius melanostomus. Researchers paired native Gammarus pulex with invasive Dikerogammarus villosus. Pebbles supplied shelter for amphipods in one treatment.",
+      "locators": [
+        "pp. 2–3 · Test species, origins and dates",
+        "p. 3 · Test conditions, pebble substrate"
+      ],
+      "cite": "pp. 2–3 · Test species"
+    },
+    "E": {
+      "summary": "In mixed tanks the goby ate more native prey. With shelter, a larger share of native prey was eaten in mixed than in native-only tanks.",
+      "detail": "The mixed versus native-only difference without shelter was inconclusive. The change in native starting density limits the mechanism we can infer. Neither trial measured population extinction.",
+      "locators": [
+        "p. 6 · Between-subject comparison Gammarus pulex and Table 3",
+        "p. 7 · Fig. 2a–b",
+        "pp. 7–8 · Within-subject comparison, mixed species trials"
+      ],
+      "cite": "pp. 6–8 · Fig. 2"
+    }
+  }
+}
