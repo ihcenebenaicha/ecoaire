@@ -14,9 +14,11 @@ let db, state, timeout, reader, moveFrom, nextFocus;
 const files = ['hypothesis', 'studies', 'records', 'comparisons', 'results', 'story', 'passages'];
 
 async function loadData() {
+  // Keep the data and the importing JS on the same release after deployment.
+  const revision = new URL(import.meta.url).search;
   const values = await Promise.all(
     files.map(async (name) => {
-      const response = await fetch('./data/' + name + '.json');
+      const response = await fetch('./data/' + name + '.json' + revision);
       if (!response.ok) throw new Error(name + ' ' + response.status);
       return response.json();
     }),

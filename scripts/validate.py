@@ -181,7 +181,10 @@ def validate(db):
     for path in (ROOT / "css/style.css", ROOT / "index.html"):
         for asset in re.findall(r'(?:url\(|src=|href=)"([^"]+)"', path.read_text()):
             if not asset.startswith(("http", "#")):
-                check((path.parent / asset).exists(), "Missing asset " + asset)
+                check(
+                    (path.parent / asset.split("?", 1)[0]).exists(),
+                    "Missing asset " + asset,
+                )
 
 
 if __name__ == "__main__":

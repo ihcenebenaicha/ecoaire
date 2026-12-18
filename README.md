@@ -55,6 +55,7 @@ Python 3.12 was used for validation. Install the two validation dependencies in 
 
 ```sh
 python -m pip install -r requirements.txt
+python scripts/version.py --check
 python scripts/validate.py
 python scripts/test_validation.py
 ```
@@ -73,7 +74,7 @@ Use `--screenshots` to refresh the six README images. Use `--url https://ihceneb
 
 ## Publish updates
 
-GitHub Pages serves the root of `gh-pages`. After testing a change on `main`, run `git push origin main:gh-pages` from the tested checkout to publish that revision. Check the [Pages deployment](https://github.com/ihcenebenaicha/ecoaire/actions) before sharing the link. Relative paths and hash navigation keep subpage links reloadable under the repository name.
+GitHub Pages serves the root of `gh-pages`. When the CSS, JavaScript or JSON changes, run `python scripts/version.py` and commit the updated `index.html`. This gives browsers fresh URLs for the whole module graph and the matching data. The command also prints a release link that bypasses a cached landing page. After testing a change on `main`, run `git push origin main:gh-pages` from the tested checkout to publish that revision. Check the [Pages deployment](https://github.com/ihcenebenaicha/ecoaire/actions) before sharing the link. Relative paths and hash navigation keep subpage links reloadable under the repository name.
 
 ## Where to look
 

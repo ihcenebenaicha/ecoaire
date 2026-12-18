@@ -10,7 +10,19 @@
       content="Compare three freshwater studies of invasive gobies. Follow each hypothesis to its measurements, context, evidence and publication."
     />
     <link rel="icon" href="assets/mark.svg" />
-    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/style.css?v=8b440e7ba1d8" />
+    <script type="importmap">
+      {
+        "imports": {
+          "./js/compare.js": "./js/compare.js?v=8b440e7ba1d8",
+          "./js/evidence.js": "./js/evidence.js?v=8b440e7ba1d8",
+          "./js/icons.js": "./js/icons.js?v=8b440e7ba1d8",
+          "./js/sources.js": "./js/sources.js?v=8b440e7ba1d8",
+          "./js/triangle.js": "./js/triangle.js?v=8b440e7ba1d8",
+          "./js/ui.js": "./js/ui.js?v=8b440e7ba1d8"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="workspace">
@@ -28,6 +40,6 @@
     </div>
     <dialog id="source" aria-labelledby="source-title"></dialog>
     <div id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="js/app.js"></script>
+    <script type="module" src="js/app.js?v=8b440e7ba1d8"></script>
   </body>
 </html>
