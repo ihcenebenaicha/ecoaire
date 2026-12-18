@@ -1,17 +1,17 @@
 import { icon } from './icons.js';
 import { route, external, repo } from './ui.js';
 import { explore } from './triangle.js';
-import { compare } from './compare.js';
+import { compare, table, exportTable } from './compare.js';
 import { evidence } from './evidence.js';
-import { methods, sourceContent } from './sources.js';
+import { sourceReader, renderFigure } from './sources.js';
 
 const main = document.querySelector('main');
 const dialog = document.querySelector('#source');
 const header = document.querySelector('header');
 const footer = document.querySelector('footer');
-const pages = { explore, compare, evidence, methods };
-let db, state, timeout, opener, nextFocus;
-const files = ['hypothesis', 'studies', 'records', 'comparisons', 'results', 'story'];
+const pages = { explore, compare, table, evidence };
+let db, state, timeout, reader, moveFrom, nextFocus;
+const files = ['hypothesis', 'studies', 'records', 'comparisons', 'results', 'story', 'passages'];
 
 async function loadData() {
   const values = await Promise.all(
@@ -43,40 +43,44 @@ function parseRoute() {
     history.replaceState(null, '', route(db.story[n - 1].route, { guide: n }));
     return parseRoute();
   }
-  if (!page || page === 'content') page = 'explore';
-  if (page === 'explore') id ||= 'blonska';
-  if (page === 'compare') id ||= 'all';
+
+  if (page === 'compare' && (!id || id === 'all')) {
+    page = 'table';
+    id = 'all';
+  }
+  if (!page || page === 'content' || page === 'methods') {
+    page = 'explore';
+    id = null;
+  }
   if (page === 'evidence') id ||= 'matrix';
   const study = db.studies.some((s) => s.id === id);
   const pair = db.comparisons.pairs.find((p) => p.ids.join('/') === id + '/' + other);
   const paths = {
-    explore: study && !other,
-    methods: !id,
-    compare: !!pair || (id === 'all' && !other),
+    explore: (!id || study) && !other,
+    compare: !!pair,
+    table: !!pair || (id === 'all' && !other),
     evidence: (study || id === 'matrix') && !other,
   };
   if (extra || !Object.hasOwn(paths, page) || !paths[page]) {
-    history.replaceState(null, '', '#/explore/blonska');
-    notify('Unknown view. The study map is open.');
+    history.replaceState(null, '', '#/explore');
     return parseRoute();
   }
-  const facet = q.get('facet');
-  const guideFits = step && (step.route === path || (guide === 1 && page === 'explore'));
   return {
     page,
     id,
     pair,
-    guide: guideFits ? guide : null,
-    facet: Object.hasOwn(db.hypothesis.dimensions, facet) ? facet : 'H',
+    guide: step?.route === path ? guide : null,
+    ref: q.get('ref'),
+    claim: q.get('claim'),
+    origin: q.get('origin'),
     metric: q.get('metric') === 'mass' ? 'mass' : 'length',
     scope: q.get('scope') === 'all' ? 'all' : 'known',
     contrast: q.get('contrast') === 'species' ? 'species' : 'trials',
-    highlight: q.get('focus') === 'yes' || (guideFits && guide === 2 && q.get('focus') !== 'no'),
   };
 }
 function changeParam(k, v) {
   const url = new URL(location.href);
-  if (!url.hash || url.hash === '#content') url.hash = '#/explore/blonska';
+  if (!url.hash || url.hash === '#content') url.hash = '#/explore';
   const [path, query] = url.hash.split('?');
   const q = new URLSearchParams(query);
   if (v) q.set(k, v);
@@ -90,8 +94,8 @@ function guideBar(n) {
   return `<section class="guide" aria-label="Guided tour">
     <div><div class="kicker">Guide · ${n} of ${db.story.length}</div><h2>${step.title}</h2><p>${step.text}</p></div>
     <div class="guide-actions">
-      ${n > 1 ? `<a class="link" href="#/guide/1">Restart</a><a class="square" href="#/guide/${n - 1}" aria-label="Previous step">${icon('left')}</a>` : ''}
-      <a class="btn primary" href="${n === db.story.length ? '#/evidence/matrix' : '#/guide/' + (n + 1)}">${step.next}${icon('arrow', 16)}</a>
+      ${n > 1 ? `<a class="square" href="#/guide/${n - 1}" aria-label="Previous step">${icon('left')}</a>` : ''}
+      <a class="btn primary" href="${n === db.story.length ? '#/explore' : '#/guide/' + (n + 1)}">${step.next}${icon('arrow', 16)}</a>
       <button class="square" data-exit aria-label="Leave guide" title="Leave guide">${icon('close')}</button>
     </div></section>`;
 }
@@ -118,43 +122,73 @@ function formatTaxa(root) {
     node.replaceWith(...parts, text.slice(i));
   }
 }
+
+const welcomeKey = 'ecoaire-tour-v2';
+let offered = false;
+function invite() {
+  if (offered || state.guide || state.page !== 'explore' || state.id || state.ref) return '';
+  offered = true;
+  try {
+    if (localStorage.getItem(welcomeKey)) return '';
+    localStorage.setItem(welcomeKey, '1');
+  } catch {}
+  return `<aside class="invite" aria-label="Tour invitation">
+ <button class="dismiss" data-dismiss aria-label="Dismiss invitation">${icon('close', 17)}</button>
+ <a class="link" href="#/guide/1">First visit? Take a quick tour ${icon('arrow', 15)}</a><p>Follow a result back to the paper in five steps.</p></aside>`;
+}
 function render() {
-  if (dialog.open) dialog.close();
+  reader.close(false);
   state = parseRoute();
-  const nav = Object.keys(pages)
+  const nav = ['explore', 'evidence']
     .map((page) => {
-      const name = page[0].toUpperCase() + page.slice(1);
-      return `<a href="#/${page}" ${state.page === page ? 'aria-current="page"' : ''}>${icon(page, 18)}${name}</a>`;
+      const current = page === (state.page === 'evidence' ? 'evidence' : 'explore');
+      return `<a href="#/${page}" ${current ? 'aria-current="page"' : ''}>${icon(page, 18)}${page === 'explore' ? 'Explore' : 'Evidence'}</a>`;
     })
     .join('');
-  header.innerHTML = `<div class="wrap top">
-    <a class="logo" href="#/explore"><img src="assets/mark.svg" height="41" width="41" alt="">EcoAIRE</a>
-    <nav aria-label="Main">${nav}</nav>
-    <div class="tools"><button class="share" aria-label="Copy link to this view" title="Copy link" data-copy>${icon('share', 19)}</button>
-    <a class="btn" href="#/guide/1">${icon('play', 18)} ${state.guide ? 'Restart guide' : 'Start guide'}</a></div>
-    </div>`;
+  header.innerHTML = `<div class="wrap top"><a class="logo" href="#/explore"><img src="assets/mark.svg" height="41" width="41" alt="">EcoAIRE</a>
+ <nav aria-label="Main">${nav}</nav><div class="tools">
+ <button class="share" aria-label="Copy link to this view" title="Copy link" data-copy>${icon('share', 19)}</button>
+ <a class="btn" href="#/guide/1">${icon('play', 18)} ${state.guide ? 'Restart guide' : 'Start guide'}</a>${invite()}</div></div>`;
   document.title =
     state.page[0].toUpperCase() + state.page.slice(1) + ' · Invasional meltdown | EcoAIRE';
   main.innerHTML = guideBar(state.guide) + pages[state.page](db, state);
   formatTaxa(main);
-  footer.innerHTML = `<div class="footer-left">${icon('info', 15)} Study labels from ${external(db.hypothesis.catalogue, 'ORKG')}<span>·</span> Hypothesis from ${external(db.hypothesis.network, 'Hi Knowledge')}</div>
-    <div class="footer-right"><a href="#/methods" class="link">Methods & sources</a><span>·</span>${external(repo, 'GitHub')}</div>`;
+  renderFigure(db, main.querySelector('[data-crop]'));
+  footer.innerHTML = `<div class="footer-left">${icon('waves', 17)} Hypothesis from ${external(db.hypothesis.network, 'Hi Knowledge')}</div><div class="footer-right">${external(repo + '#methodology', 'Methodology')}${external(repo, 'GitHub')}</div>`;
   if (nextFocus) {
-    const { selector, y, mobileDetail } = nextFocus;
-    if (mobileDetail && window.matchMedia('(max-width: 1039px)').matches) {
-      main.querySelector('#details')?.focus({ preventScroll: true });
-      main.querySelector('#details')?.scrollIntoView({ block: 'start' });
-    } else {
-      window.scrollTo(0, y);
-      document.querySelector(selector)?.focus({ preventScroll: true });
-    }
+    window.scrollTo(0, nextFocus.y);
+    const target = [...main.querySelectorAll('a')].find((a) => a.hash === nextFocus.hash);
+    target?.focus({ preventScroll: true });
   } else {
     window.scrollTo(0, 0);
     main.focus({ preventScroll: true });
   }
   nextFocus = null;
+  const hub = main.querySelector('[data-hub]');
+  if (hub && moveFrom && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const b = hub.getBoundingClientRect();
+    const dx = moveFrom.x + moveFrom.width / 2 - b.x - b.width / 2;
+    const dy = moveFrom.y + moveFrom.height / 2 - b.y - b.height / 2;
+    hub.animate(
+      [
+        { translate: dx + 'px ' + dy + 'px', scale: 0.84 },
+        { translate: '0px 0px', scale: 1 },
+      ],
+      { duration: 420, easing: 'cubic-bezier(.2,.8,.25,1)' },
+    );
+  }
+  moveFrom = null;
+  if (state.ref) {
+    const button = [...main.querySelectorAll('[data-source]')].find(
+      (b) =>
+        b.dataset.source === state.ref &&
+        (b.dataset.claim || null) === state.claim &&
+        (b.dataset.origin || null) === state.origin,
+    );
+    if (button?.closest('details')) button.closest('details').open = true;
+    reader.show(state.ref, button, state.claim, state.origin);
+  }
 }
-
 async function share() {
   if (location.protocol === 'file:')
     return notify('This offline copy is local. Share the HTML file to share the explorer.');
@@ -165,74 +199,49 @@ async function share() {
     window.prompt('Copy the address of this view', location.href);
   }
 }
-function openSource(button) {
-  const [id, key, claim] = button.dataset.source.split('/');
-  opener = button;
-  dialog.innerHTML = sourceContent(db, id, key, claim);
-  formatTaxa(dialog);
-  dialog.showModal();
-  dialog.scrollTop = 0;
+
+function dismiss() {
+  const intro = document.querySelector('.invite');
+  if (intro?.contains(document.activeElement)) document.querySelector('.tools>.btn').focus();
+  intro?.remove();
 }
-dialog.addEventListener('close', () => {
-  if (!dialog.open && document.activeElement === document.body && opener?.isConnected)
-    opener.focus({ preventScroll: true });
-  opener = null;
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') dismiss();
 });
-document.addEventListener('click', (event) => {
-  if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close();
-  const el = event.target.closest('button,a');
-  if (!el || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('button,a');
+  if (!e.target.closest('.invite') || el?.hasAttribute('data-dismiss')) dismiss();
+  if (!el || dialog.contains(el) || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   const d = el.dataset;
   if (el.classList.contains('skip')) {
-    event.preventDefault();
+    e.preventDefault();
     main.focus();
     return;
   }
   if ('copy' in d) return share();
-  if (d.source) return openSource(el);
-  if ('close' in d) return dialog.close();
+  if ('export' in d) return exportTable(db, state.pair);
+  if (d.source) return reader.show(d.source, el, d.claim, d.origin);
   if ('exit' in d) {
+    reader.close();
     changeParam('guide', null);
-    document.querySelector('.guide').remove();
-    state.guide = null;
-    nextFocus = { selector: '#content', y: 0 };
     render();
+    return;
   }
-  if ('highlight' in d) {
-    changeParam('focus', state.highlight ? 'no' : 'yes');
-    nextFocus = { selector: '[data-highlight]', y: window.scrollY };
-    render();
-  }
-  if (d.facet) {
-    const expanded = el.getAttribute('aria-expanded') === 'true';
-    for (const button of main.querySelectorAll('[data-facet]')) {
-      const open = button === el && !expanded;
-      button.setAttribute('aria-expanded', String(open));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = !open;
-    }
-    changeParam('facet', expanded ? null : d.facet);
-  }
-  if (!el.hash || el.target || el.classList.contains('skip')) return;
-  const stay = 'preserve' in d || d.study || d.step;
-  if (stay) {
-    const selector = d.study
-      ? '[data-study="' + d.study + '"]'
-      : d.step
-        ? '[data-step="' + d.step + '"]'
-        : '.tabs a[aria-current]';
-    nextFocus = { selector, y: window.scrollY, mobileDetail: !!d.study };
-  }
+  if (!el.hash || el.target) return;
+  if ('move' in d) moveFrom = el.getBoundingClientRect();
+  if (el.closest('.guide-actions') && el.classList.contains('primary') && state.guide === 1)
+    moveFrom = main.querySelector('[data-study=beggel]').getBoundingClientRect();
+  if ('preserve' in d) nextFocus = { hash: el.hash, y: window.scrollY };
   if (el.hash === location.hash) {
-    event.preventDefault();
-    if (dialog.open) dialog.close();
+    e.preventDefault();
     if (!('preserve' in d)) render();
     else nextFocus = null;
   }
 });
-
 async function start() {
   try {
     db = await loadData();
+    reader = sourceReader(db, changeParam, formatTaxa, share);
     render();
     window.addEventListener('hashchange', render);
   } catch (error) {

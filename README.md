@@ -4,20 +4,24 @@
 
 Can an invasive prey species help an invasive fish? Can their interaction increase the risk to a native species? This interactive comparison of three freshwater studies separates those questions and traces the answers back to the publications.
 
-![Study map showing Błońska above Brandner and Beggel, with the selected hypothesis alongside](docs/explore.jpg)
+[![Interactive triangle connecting three freshwater studies](docs/explore.jpg)](https://ihcenebenaicha.github.io/ecoaire/)
 
 ## A one-minute visit
 
-1. Choose **Who is affected?** on the study map. Both laboratory studies found greater consumption of native prey. Check why their catalogue labels differ.
-2. Open **Evidence → Beggel**. Find the 27.3% sheltered group. Switch between trial types and species. The same observation enters two different tests.
-3. Choose **Błońska** and switch from length to mass. The diets stay fixed while the measure of growth changes.
-4. In the **Claim matrix**, select an *Untested* cell. A missing comparison and an inconclusive result have different meanings.
+1. Open [Brandner’s sampling paragraph](https://ihcenebenaicha.github.io/ecoaire/#/explore/brandner?ref=brandner.site). The highlighted lines describe where and when the team collected the fish.
+2. Return to the study map and choose **Who is affected?** Both laboratory experiments found greater consumption of native prey. One follows the fish’s growth. The other follows the prey’s vulnerability.
+3. In **Evidence → Beggel**, switch between trial types and species. The same 27.3% observation enters two different tests. [Read the reported means](https://ihcenebenaicha.github.io/ecoaire/#/evidence/beggel?ref=beggel.mixed).
+4. In the [claim matrix](https://ihcenebenaicha.github.io/ecoaire/#/evidence/matrix), select a claim for its origin or a cell for the relevant result or study design.
 
-Select any page or figure reference for a source note, a precise locator and a DOI. Press Escape to return. The link icon copies the current view. An optional four-step tour is available throughout.
+[![Context citation with the relevant paragraph underlined in the original article](docs/reader.jpg)](https://ihcenebenaicha.github.io/ecoaire/#/explore/brandner?ref=brandner.site)
 
-| Comparing the two lab studies | Changing the comparison group | On a phone |
-| --- | --- | --- |
-| [![Matched dimensions for two studies](docs/compare.jpg)](docs/compare.jpg) | [![Native predation under two shelter conditions](docs/evidence.jpg)](docs/evidence.jpg) | [![Mobile study map](docs/mobile.jpg)](docs/mobile.jpg) |
+Each reference number belongs to one paper. The four colors identify hypothesis (green), operationalization (blue), context (purple) and evidence (gold). In the reader, change passages with the menu, zoom, use the link icon to share a highlighted passage, or press Escape to return. On phones the reader fills the screen.
+
+The [five-step guide](https://ihcenebenaicha.github.io/ecoaire/#/guide/1) is optional. Open the [H–O–C–E table](https://ihcenebenaicha.github.io/ecoaire/#/table/all) from the map for all three studies or from a connection for just that pair. The CSV download includes direct links to the passages and the DOIs.
+
+| Individual study | Pair comparison | Interactive evidence | On a phone |
+| --- | --- | --- | --- |
+| [![Four dimensions around the selected study](docs/study.jpg)](docs/study.jpg) | [![What changes and what the studies share](docs/compare.jpg)](docs/compare.jpg) | [![Native predation under two shelter conditions](docs/evidence.jpg)](docs/evidence.jpg) | [![Mobile study map](docs/mobile.jpg)](docs/mobile.jpg) |
 
 ## Methodology
 
@@ -25,9 +29,9 @@ Select any page or figure reference for a source note, a precise locator and a D
 
 **Extraction.** Each study has four linked records. H identifies the stated hypothesis and any inferred connection to meltdown. O identifies the measurement, comparison, unit, duration and denominator. C specifies species, population, place and conditions. E records what the observations support and where the inference stops. First-pass AI notes were compared with the papers. Every record has precise source locations. The [ORKG comparison](https://orkg.org/comparisons/R2003304) and [Hi Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx) provide catalogue metadata. Their annotations were matched by title and year and kept separate from author conclusions and the explorer’s assessment.
 
-**Comparison.** A measurement difference changes how a fixed ecological prediction is observed. A meaning difference changes the prediction, for example by changing who experiences the effect or which group serves as the baseline. Context can also change. The three pairs are interpreted individually. The matrix evaluates explicit predictions under stated conditions. *For* and *Against* indicate direction, *Inconclusive* leaves a tested contrast unresolved, and *Untested* indicates a missing comparison.
+**Comparison.** A measurement difference changes how a fixed ecological prediction is observed. A meaning difference changes the prediction, for example by changing who experiences the effect or which group serves as the baseline. Context can also change. The three pairs are interpreted individually. The matrix contains five claims formulated for this comparison. We used Brandner’s resource question to define a majority threshold, Błońska’s questions to define directional predictions about choice and growth, and Beggel’s second hypothesis to separate predation risk with and without shelter. The authors did not propose all five claims as written. Each judgment follows the original methods or results. *For* and *Against* indicate direction, *Inconclusive* leaves a tested contrast unresolved, and *Untested* indicates a missing comparison.
 
-**Limits.** Only published summaries appear. The food-importance percentages exclude unassigned origins. The growth analysis includes survivors. The predation trials hold total prey constant while changing native density. Population extinction, reciprocal benefit and community-wide meltdown remain outside the direct tests. There is no pooled score, new significance test or reconstruction of individual observations.
+**Limits.** Only published summaries appear. The 92% and 93% food-importance estimates exclude unassigned origins. The growth analysis includes survivors. The predation trials hold total prey constant while changing native density. Population extinction, reciprocal benefit and community-wide meltdown remain outside the direct tests. There is no pooled score, new significance test or reconstruction of individual observations.
 
 ## Publications
 
@@ -37,13 +41,13 @@ Select any page or figure reference for a source note, a precise locator and a D
 
 ## Run locally
 
-The site uses static HTML, CSS, ES modules, SVG and JSON. There is no build step or runtime dependency. From the repository root run
+The site uses static HTML, CSS, ES modules, SVG and JSON. The site includes a local PDF.js reader and requires no build step. From the repository root run
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/). Use HTTP because browsers restrict loading modules and JSON from local file URLs. The app has no API keys, analytics or remote font requests. External links lead to the publications and related resources.
+Open [localhost:8000](http://127.0.0.1:8000/). Use HTTP because browsers restrict loading modules and JSON from local file URLs. The browser stores only a flag recording that it has shown the guide invitation. No analytics, API keys or remote fonts are used. External links lead to the publications and related resources.
 
 ## Reproduce the checks
 
@@ -55,16 +59,17 @@ python scripts/validate.py
 python scripts/test_validation.py
 ```
 
-The optional workbook check accepts a local download of the linked Excel file. It compares all three rows and reproduces the habitat counts and weight arithmetic. The optional interface test uses Playwright.
+The optional workbook check accepts a local download of the linked Excel file. It compares all three rows and reproduces the habitat counts and weight arithmetic. The optional overlay check uses PyMuPDF. The Playwright test opens all 49 PDF targets, every matrix cell and all five guide stops, exercises the charts and CSV export, and checks nine viewport widths.
 
 ```sh
 python scripts/verify_workbook.py Hi-K_Invasional_meltdown.xlsx
-python -m pip install playwright==1.62.0
+python -m pip install PyMuPDF==1.26.6 playwright==1.62.0
+python scripts/locate.py --check
 python -m playwright install chromium
 python scripts/smoke.py
 ```
 
-Use `--screenshots` to refresh the four README images. Use `--url https://ihcenebenaicha.github.io/ecoaire/` to test the hosted site. A local Chromium executable can also be selected through `CHROMIUM_PATH`.
+Use `--screenshots` to refresh the six README images. Use `--url https://ihcenebenaicha.github.io/ecoaire/` to test the hosted site. A local Chromium executable can also be selected through `CHROMIUM_PATH`.
 
 ## Publish updates
 
@@ -75,9 +80,10 @@ GitHub Pages serves the root of `gh-pages`. After testing a change on `main`, ru
 | Location | Contents |
 | --- | --- |
 | [data](data/) | Processed hypothesis, citations, catalogue fields, twelve H–O–C–E records, observations, tests, comparisons, guide and JSON Schema |
+| [papers](papers/) and [passage coordinates](data/passages.json) | Unmodified PDFs and the locations used for highlights |
 | [Data dictionary](docs/data-dictionary.md) | Identifiers, units, relationships and URL parameters |
 | [Verification log](docs/verification.md) | Source locations, workbook checks, discrepancies and exclusions |
-| [js](js/) | Navigation, study map, comparisons, evidence, methods and source inspection |
+| [js](js/) | Study map, pair comparisons, evidence, export and PDF reader |
 | [css](css/) and [assets](assets/) | Responsive layout, fonts, SVGs and the decorative illustration |
 | [scripts](scripts/) | Data validation, workbook verification and optional browser tests |
 
@@ -85,4 +91,6 @@ GitHub Pages serves the root of `gh-pages`. After testing a change on `main`, ru
 
 Claude was used for preliminary H–O–C–E analyses and planning. ChatGPT and Codex assisted with architecture review, comparison of the notes with the supplied articles and annotations, interpretation, interface copy, implementation, documentation and tests. The illustration was generated with OpenAI image generation and is decorative. All scientific comparisons are prewritten and traceable. No AI model runs in the app. This is an AI-assisted synthesis and has not undergone independent expert review.
 
-The article PDFs, private working notes, AI reports and original workbook are excluded. Article rights remain with their respective holders. The accompanying records contain paraphrases, reported summary statistics and precise locators. Inter and Source Serif 4 are distributed with their [Inter](assets/inter-OFL.txt) and [Source Serif](assets/serif-OFL.txt) font licenses.
+The [Brandner](papers/brandner.pdf) and [Błońska](papers/blonska.pdf) PDFs are included with permission confirmed by the project owner. Rights remain with their respective holders. [Beggel et al. (2016)](papers/beggel.pdf) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The PDFs are unchanged. The reader draws temporary highlights and displays individual panels from Błońska’s Figure 2. Private notes, AI reports and the Excel workbook are excluded.
+
+The [PDF.js](https://github.com/mozilla/pdf.js) reader uses the legacy browser builds from `pdfjs-dist@5.4.624` under the [Apache 2.0 license](vendor/pdfjs/LICENSE). Inter and Source Serif 4 are distributed with their [Inter](assets/inter-OFL.txt) and [Source Serif](assets/serif-OFL.txt) font licenses.

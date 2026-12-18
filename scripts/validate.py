@@ -48,6 +48,44 @@ def validate(db):
             check(all(record.values()), "Missing record or source locator")
         check(db["results"][s["id"]]["source"] == "E", "Missing evidence reference")
 
+    for study, count in zip(ids, [19, 9, 13]):
+        doc = db["passages"][study]
+        pdf = ROOT / "papers" / f"{study}.pdf"
+        check(pdf.read_bytes().startswith(b"%PDF-"), "Missing PDF")
+        check(doc["pages"] == count, "Wrong page count")
+        refs = doc["refs"]
+        check(
+            {r["n"] for r in refs.values()} == set(range(1, len(refs) + 1)),
+            "Duplicate or missing reference number",
+        )
+        for r in refs.values():
+            check(1 <= r["page"] <= count, "Reference outside PDF")
+            check(
+                r["printed"] == r["page"] + (2186 if study == "blonska" else 0),
+                "Check printed pagination",
+            )
+            check(
+                r["facet"] in db["hypothesis"]["dimensions"]
+                and r["note"]
+                and r["title"]
+                and r["boxes"],
+                "Incomplete highlight",
+            )
+            for x, y, w, h in r["boxes"]:
+                check(
+                    0 <= x < x + w <= 100 and 0 <= y < y + h <= 100,
+                    "Invalid PDF coordinates",
+                )
+        for record in db["records"][study].values():
+            check(
+                record["summary"] == " ".join(part[0] for part in record["parts"]),
+                "Summary and export diverge",
+            )
+            for _, *links in record["parts"]:
+                check(
+                    links and all(link in refs for link in links),
+                    "Missing sentence reference",
+                )
     pairs = db["comparisons"]["pairs"]
     check(
         {frozenset(p["ids"]) for p in pairs}
@@ -57,13 +95,39 @@ def validate(db):
     for pair in pairs:
         check(pair["next"] in pair["ids"], "Unrelated next study")
         check(set(pair["focus"]) <= set("HOCE"), "Bad highlight")
-    routes = {"compare/" + "/".join(pair["ids"]) for pair in pairs}
+        check(len(pair["measureRefs"]) == 2, "Incomplete measurement links")
+        for study, ref in zip(pair["ids"], pair["measureRefs"]):
+            check(
+                db["passages"][study]["refs"][ref]["facet"] == "O",
+                "Check measure reference",
+            )
+        for kind in ("contrast", "shared"):
+            check(len(pair[kind]) == 2, "Incomplete pairing")
+            for study, (name, _, *links) in zip(pair["ids"], pair[kind]):
+                check(
+                    name == studies[ids.index(study)]["name"], "Exchanged study names"
+                )
+                check(
+                    links and all(k in db["passages"][study]["refs"] for k in links),
+                    "Unlinked comparison",
+                )
+    routes = {"explore"} | {"compare/" + "/".join(pair["ids"]) for pair in pairs}
     routes |= {section + "/" + i for section in ("explore", "evidence") for i in ids}
+    routes.add("evidence/matrix")
     check(all(stop["route"] in routes for stop in db["story"]), "Unknown tour target")
     matrix = db["comparisons"]["matrix"]
     check(len({row["id"] for row in matrix}) == len(matrix), "Duplicate prediction")
     for row in matrix:
+        source_id, source_key = row["source"].split(".")
+        check(
+            row["origin"]
+            and db["passages"][source_id]["refs"][source_key]["facet"] == "H",
+            "Missing claim origin",
+        )
+        check(len(row["targets"]) == len(ids), "Incomplete citation targets")
         for i, (state, reason, key) in enumerate(row["cells"]):
+            ref = db["passages"][ids[i]]["refs"][row["targets"][i]]
+            check(ref["facet"] == key, "Wrong source dimension for cell")
             check(reason and key in db["records"][ids[i]], "Missing cell justification")
             check(
                 (key == "E") == (state != "Untested"),
@@ -126,5 +190,5 @@ if __name__ == "__main__":
     except (ValueError, KeyError, OSError, jsonschema.ValidationError) as error:
         sys.exit(str(error))
     print(
-        "Validated 3 studies, 12 H-O-C-E records, 3 pairs, 15 cells, 4 tour stops and study results."
+        "Validated 3 studies, 12 H-O-C-E records, 3 pairs, 15 cells, 5 tour stops, PDF targets and study results."
     )

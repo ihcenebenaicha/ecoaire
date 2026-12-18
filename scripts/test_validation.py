@@ -1,4 +1,5 @@
 """Small regression cases for data errors that can change the scientific reading."""
+
 from unittest import TestCase, main
 
 from jsonschema import ValidationError
@@ -19,6 +20,26 @@ class ReleaseTests(TestCase):
         with self.assertRaises(ValidationError):
             validate(self.db)
 
+    def test_missing_sentence_source(self):
+        self.db["records"]["beggel"]["O"]["parts"][0][1] = "unknown"
+        with self.assertRaises(ValueError):
+            validate(self.db)
+
+    def test_wrong_printed_page(self):
+        self.db["passages"]["blonska"]["refs"]["length"]["printed"] = 5
+        with self.assertRaises(ValueError):
+            validate(self.db)
+
+    def test_invalid_overlay(self):
+        self.db["passages"]["brandner"]["refs"]["site"]["boxes"][0][0] = 100
+        with self.assertRaises(ValueError):
+            validate(self.db)
+
+    def test_wrong_claim_origin(self):
+        self.db["comparisons"]["matrix"][0]["source"] = "brandner.known"
+        with self.assertRaises(ValueError):
+            validate(self.db)
+
     def test_switched_baseline(self):
         self.predation["comparisons"]["trials"]["groups"][1] = "invasiveMixed"
         with self.assertRaises(ValueError):
@@ -30,7 +51,9 @@ class ReleaseTests(TestCase):
             validate(self.db)
 
     def test_impossible_percentage(self):
-        self.predation["conditions"]["open"]["observations"]["nativeSingle"]["mean"] = 101
+        self.predation["conditions"]["open"]["observations"]["nativeSingle"][
+            "mean"
+        ] = 101
         with self.assertRaises(ValidationError):
             validate(self.db)
 

@@ -1,26 +1,32 @@
 [
   {
-    "route": "explore/blonska",
-    "title": "One hypothesis, three pathways",
-    "text": "Follow the study cards from food supply to fish growth to harm to native prey. Each asks what one invader changes for another.",
+    "route": "explore",
+    "title": "Start with a pair of invaders",
+    "text": "Can an invasive amphipod help an invasive goby? Open Beggel to see how this pair affects native prey.",
+    "next": "Open Beggel"
+  },
+  {
+    "route": "explore/beggel",
+    "title": "Trace the experiment",
+    "text": "Read the four cards around the paper. Select blue reference 3 to see how the authors divided the prey between tanks.",
     "next": "Compare the labs"
   },
   {
     "route": "compare/blonska/beggel",
     "title": "Who experiences the effect?",
-    "text": "Both gobies ate more native prey. Read the H and E rows to see why the two catalogue labels differ.",
-    "next": "Change the baseline"
+    "text": "Both fish preferred native prey. Compare what that means for the fish in one study and the native amphipod in the other.",
+    "next": "See the numbers"
   },
   {
     "route": "evidence/beggel",
-    "title": "One value, two questions",
-    "text": "Find 27.3% in the sheltered tanks. Switch between trial types and species. The first value stays fixed while its comparison changes.",
-    "next": "Measure growth"
+    "title": "Keep your eye on 27.3%",
+    "text": "Switch from trial types to species. The same value now answers a different question because the comparison group changed.",
+    "next": "See the matrix"
   },
   {
-    "route": "evidence/blonska",
-    "title": "Two measures of growth",
-    "text": "Change from length to mass for the same fish diets. Then open the matrix to see which questions each study could answer.",
-    "next": "Explore freely"
+    "route": "evidence/matrix",
+    "title": "Check the limits",
+    "text": "Select a prediction to trace its origin. Compare the last two rows. A test can leave the answer open even when the averages differ.",
+    "next": "Finish guide"
   }
 ]

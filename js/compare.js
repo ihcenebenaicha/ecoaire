@@ -1,53 +1,70 @@
 import { icon, emblem } from './icons.js';
-import { byId, author, status, dimension, cite, heading, route } from './ui.js';
+import { cite, byId, dimension, recordText, paper, route } from './ui.js';
+import { back } from './triangle.js';
 
-export function compare(db, state) {
-  const { pair, highlight } = state;
-  const ids = pair?.ids || db.studies.map((s) => s.id);
-  const studies = ids.map((id) => byId(db, id));
-  const select = db.comparisons.pairs
-    .map(
-      (p) =>
-        `<a href="${route('compare/' + p.ids.join('/'), { focus: highlight ? 'yes' : '' })}" ${p === pair ? 'aria-current="true"' : ''}>
-      ${p.ids.map((id) => byId(db, id).name).join(' × ')}</a>`,
-    )
-    .join('');
-  return (
-    heading(
-      'Compare studies',
-      pair?.question || 'Three studies, three questions',
-      pair?.common ||
-        'Follow the same four questions across the papers. Each catalogue label applies to a different aspect of invasional meltdown.',
-    ) +
-    `<div class="toolbar"><nav class="tabs pairs" aria-label="Study comparisons">
-      <a href="#/compare/all" ${!pair ? 'aria-current="true"' : ''}>All three</a>${select}</nav>
-      ${pair ? `<button class="toggle" data-highlight aria-pressed="${highlight}"><span></span>Highlight differences</button>` : ''}</div>
-    ${pair ? `<aside class="callout insight"><span class="tag">${pair.theme}</span><p>${pair.difference}</p></aside>` : ''}
-    <section class="comparison panel cols-${ids.length}" aria-label="H O C E comparison">
-      <div class="compare-row col-head"><div class="small-caps">Study</div>
-        ${studies.map((s) => `<div><a href="#/explore/${s.id}">${emblem(s.id)}<span>${s.name} · ${s.year}</span></a>${status(s)}</div>`).join('')}</div>
-      ${Object.entries(db.hypothesis.dimensions)
-        .map(
-          ([key, label]) =>
-            `<div class="compare-row ${highlight && pair?.focus.includes(key) ? 'highlight' : ''}">
-          <h2>${dimension(key, label)}${highlight && pair?.focus.includes(key) ? '<small>Key difference</small>' : ''}</h2>
-          ${studies
-            .map(
-              (s) => `<div><b class="mobile-label">${author(s)} · ${s.year}</b>
-            <p>${db.records[s.id][key].summary}</p>${cite(db, s.id, key)}</div>`,
-            )
-            .join('')}
-        </div>`,
-        )
-        .join('')}
-    </section>
-    ${
-      pair
-        ? `<div class="two notes"><section><h2>How the measures differ</h2><p>${pair.measurement}</p>
-      <a class="link" href="#/evidence/${pair.next}">Inspect the evidence ${icon('arrow', 16)}</a></section>
-      <section><h2>What remains open</h2><p>${pair.limit}</p>
-      <a class="link" href="#/evidence/matrix">Open evidence matrix ${icon('arrow', 16)}</a></section></div>`
-        : `<div class="notes"><h2>What the labels leave out</h2><p>Diet, growth and predation risk have different units, baselines and beneficiaries. Choose a pair above to see which aspects change together.</p><a class="link" href="#/evidence/matrix">Inspect each prediction ${icon('arrow', 16)}</a></div>`
-    }`
-  );
+export function compare(db, { pair: p }) {
+  const names = p.ids.map((id) => byId(db, id).name);
+  function side(type, title, summary) {
+    return `<article class="compare-side panel"><h2>${icon(type === 'shared' ? 'compare' : 'swap', 22)}${title}</h2><p>${summary}</p>
+   ${p[type].map(([name, value, ...refs], i) => `<div class="finding">${emblem(p.ids[i])}<div><b>${name}</b><p>${value}${refs.map((r) => cite(db, p.ids[i], r)).join('')}</p></div></div>`).join('')}</article>`;
+  }
+  return `<div class="trail">${back()}<a class="link" href="#/table/${p.ids.join('/')}">${icon('grid', 16)} H–O–C–E table</a></div>
+ <div class="pair-title"><div class="kicker">${p.theme}</div><h1>${p.question}</h1></div>
+ <section class="study-map panel pair-stage">
+ <div class="hub pair-hub" data-hub>${names[0]} ${icon('swap', 20)} ${names[1]}</div>
+ ${side('contrast', 'What changes', p.difference)}${side('shared', 'What they share', p.common)}
+ </section>
+ <div class="below pair-note"><p><b>What we can infer</b> · ${p.limit}</p>
+ <a href="#/evidence/${p.next}" class="btn">See ${byId(db, p.next).name}’s data ${icon('arrow', 15)}</a></div>
+ <details class="measure"><summary>How the measures differ</summary><p>${p.measurement}
+ ${p.ids.map((id, i) => cite(db, id, p.measureRefs[i], byId(db, id).name)).join(' ')}</p></details>`;
+}
+
+const tableStudies = (db, pair) => (pair ? pair.ids.map((id) => byId(db, id)) : db.studies);
+
+export function table(db, { pair }) {
+  const studies = tableStudies(db, pair);
+  return `<div class="trail">${pair ? back('#/compare/' + pair.ids.join('/'), 'Back to comparison') : back()}
+ <button class="btn" data-export>${icon('download', 16)} Download CSV</button></div>
+ <h1 class="table-title">H–O–C–E comparison</h1>
+ <div class="table-wrap panel" role="region" aria-label="Comparison table" tabindex="0">
+ <table><thead><tr><th scope="col" class="kicker-cell">Study</th>${studies.map((s) => `<th scope="col"><div>${emblem(s.id)}${s.name} · ${s.year}</div></th>`).join('')}</tr></thead>
+ <tbody>${Object.entries(db.hypothesis.dimensions)
+   .map(
+     ([k, label]) =>
+       `<tr><th scope="row"><div>${dimension(k, label)}</div></th>${studies.map((s) => `<td>${recordText(db, s.id, k)}</td>`).join('')}</tr>`,
+   )
+   .join('')}</tbody></table></div>`;
+}
+
+export function exportTable(db, pair) {
+  const studies = tableStudies(db, pair);
+  const rows = [['Study', ...studies.map((s) => s.name + ' ' + s.year)]];
+  for (const [key, label] of Object.entries(db.hypothesis.dimensions)) {
+    rows.push([key + ' — ' + label, ...studies.map((s) => db.records[s.id][key].summary)]);
+    rows.push([
+      key + ' — Sources',
+      ...studies.map((s) =>
+        db.records[s.id][key].parts
+          .flatMap(([, ...refs]) =>
+            refs.map((ref) => {
+              const loc = db.passages[s.id].refs[ref];
+              const href = new URL(route('explore/' + s.id, { ref: s.id + '.' + ref }), location.href)
+                .href;
+              return 'p. ' + loc.printed + ' · ' + loc.title + ' ' + href;
+            }),
+          )
+          .join('\n'),
+      ),
+    ]);
+  }
+  rows.push(['Publication', ...studies.map((s) => paper(s))]);
+  const csv = rows
+    .map((row) => row.map((cell) => '"' + cell.replaceAll('"', '""') + '"').join(','))
+    .join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'EcoAIRE-HOCE-' + (pair?.ids.join('-') || 'all') + '.csv';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }

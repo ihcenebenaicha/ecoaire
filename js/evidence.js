@@ -1,173 +1,165 @@
 import { icon } from './icons.js';
-import { byId, cite, heading, route, tabs, status } from './ui.js';
+import { byId, cite, route, tabs } from './ui.js';
 
 function matrix(db) {
-  const values = {
-    For: 'Supports this prediction',
-    Against: 'Favors the opposite direction',
-    Inconclusive: 'Tested, but unresolved',
-    Untested: 'No matching comparison',
-  };
   return `<section class="panel matrix">
-    <h2>Which predictions were tested?</h2>
-    <p>Select any cell to read its reasoning and locate the evidence. These judgments apply to each prediction, independently of the paper’s ORKG label.</p>
-    <div class="matrix-row matrix-head"><strong>Prediction</strong>${db.studies.map((s) => `<strong>${s.name} · ${s.year}</strong>`).join('')}</div>
-    ${db.comparisons.matrix
-      .map(
-        (row) => `<div class="matrix-row"><h3>${row.claim}</h3>
-      ${row.cells
-        .map(([verdict, , facet], n) => {
-          const id = db.studies[n].id;
-          return `<button data-source="${id}/${facet}/${row.id}" aria-label="${db.studies[n].name}. ${verdict}. ${row.claim}">
-          <span class="mobile-label">${db.studies[n].name}</span><span class="result ${verdict.toLowerCase()}">${verdict}${icon('right', 14)}</span></button>`;
-        })
-        .join('')}</div>`,
-      )
-      .join('')}
-    <div class="key">${Object.entries(values)
-      .map(([v, t]) => `<div><b class="${v.toLowerCase()}">${v}</b><p>${t}</p></div>`)
-      .join('')}</div>
-  </section>`;
+ <p>We turned the papers’ questions into five claims. Select a claim for its origin, or a cell for the evidence.</p>
+ <div class="matrix-row matrix-head"><strong>Claim & origin</strong>${db.studies.map((s) => `<strong>${s.name} · ${s.year}</strong>`).join('')}</div>
+ ${db.comparisons.matrix
+   .map(
+     (row) => `<div class="matrix-row">
+ <button class="claim" data-source="${row.source}" data-origin="${row.id}"><span class="statement">${row.claim}</span><span>${icon('paper', 13)} ${byId(db, row.source.split('.')[0]).name} · ${db.passages[row.source.split('.')[0]].refs[row.source.split('.')[1]].title}</span></button>
+ ${row.cells
+   .map(
+     (
+       [verdict],
+       i,
+     ) => `<button data-claim="${row.id}" data-source="${db.studies[i].id}.${row.targets[i]}" aria-label="${db.studies[i].name} · ${verdict}. ${row.claim}">
+ <span class="mobile-label">${db.studies[i].name}</span><span class="result ${verdict.toLowerCase()}">${verdict}${icon('right', 13)}</span></button>`,
+   )
+   .join('')}</div>`,
+   )
+   .join('')}
+ <p class="matrix-key"><b>Untested</b> means the comparison was absent. <b>Inconclusive</b> means the test left it unresolved.</p>
+ </section>`;
 }
-function reading(study, body, aside) {
-  return `<div class="reading evidence-reading"><article class="panel prose">${body}</article>
-    <aside><div class="panel prose explanation">${aside}</div>
-      <div class="panel prose assessment"><div class="between"><div class="kicker">ORKG label</div>${status(study)}</div>
-        <h3>Authors’ interpretation</h3><p>${study.authorsView}</p>
-        <h3>Explorer assessment</h3><p>${study.assessment}</p>
-        <button class="cite" data-source="${study.id}/E">${icon('paper', 15)} Check sources and labels</button>
-      </div>
-    </aside></div>`;
+const test = (t) =>
+  t.p
+    ? `F<sub>${t.df.join(', ')}</sub> = ${t.f}, p ${t.p.replace('<', '&lt;')}`
+    : 'No significant difference reported';
+function interpretation(db, id, key) {
+  const s = byId(db, id);
+  const scope = { brandner: 'limits', blonska: 'aim', beggel: 'groups' };
+  return `<details class="measure"><summary>Authors’ interpretation and limits</summary><p>${s.authorsView}${cite(db, id, key)}</p>
+ <p><b>Our reading</b> · ${s.assessment}${cite(db, id, scope[id])}</p></details>`;
 }
-function bar(label, value, cls = '', places = 1) {
-  return `<div class="bar ${cls}"><span>${label}</span>
-    <div class="rail" aria-hidden="true"><div style="width:${value}%"></div></div><b>${value.toFixed(places)}%</b></div>`;
-}
-function field(db, state) {
+
+function field(db, state, link) {
   const r = db.results.brandner;
   const known = state.scope === 'known';
-  return reading(
-    byId(db, 'brandner'),
-    `
-    <div class="kicker">Brandner et al. · Upper Danube</div><h2>How much of the diet came from invaders?</h2>
-    ${tabs(
-      [
-        ['known', 'Known origin'],
-        ['all', 'All prey'],
-      ],
-      state.scope,
-      (id) => route('evidence/brandner', { scope: id }),
-      'Diet denominator',
-    )}
-    <p>${known ? r.metric + ' among prey of known origin.' : r.inclusive}</p>
-    ${
-      known
-        ? `<div class="bar-group">${r.data.map((d) => bar(d.name, d.value, '', 0)).join('')}</div>`
-        : `<div class="thresholds"><div><b>&gt;45%</b>Invasive prey</div><div><b>&lt;5%</b>Indigenous prey</div></div>
-    <p class="muted">Reported bounds for both goby species. The remaining items include prey of unassigned origin.</p>`
-    }
-    <p class="muted">${r.locator}</p>${cite(db, 'brandner', 'E', 'Inspect source')}
-    <h3>Did the gobies select prey by origin?</h3>
-    <p>The relative importance of invasive prey in the diet reflected its importance in the river bottom samples. Particular prey types varied by season, but the study found no selection by geographical origin.</p>
-    ${cite(db, 'brandner', 'O', 'See how the indices work')}`,
-    `<h2>What changed?</h2><p>${known ? 'Removing unassigned prey narrows the denominator. The large percentage refers to the food importance index among items whose origin could be classified.' : 'Including unknown origins changes the denominator. The article provides bounds here, so the exact percentages from the other view cannot be reused.'}</p>
-    <p>These are shares of an index combining occurrence and volume. They cannot tell us which diet promotes growth.</p><a class="link" href="#/compare/brandner/blonska">Compare with the growth test ${icon('arrow', 15)}</a>`,
-  );
+  return `<article class="panel result-page">
+ <h2>How much of the diet came from invaders?</h2>
+ ${tabs(
+   [
+     ['known', 'Known origin'],
+     ['all', 'All prey'],
+   ],
+   state.scope,
+   (id) => link({ scope: id }),
+   'Which prey count toward the total',
+ )}
+ <div class="field-plot">
+ ${
+   known
+     ? r.data
+         .map(
+           (
+             d,
+           ) => `<div class="ring-group"><div class="ring"><svg viewBox="0 0 124 124" aria-hidden="true">
+ <circle cx="62" cy="62" r="52" fill="none" stroke="#e6d5aa" stroke-width="12"/>
+ <circle cx="62" cy="62" r="52" fill="none" stroke="#247b71" stroke-width="12" pathLength="100" stroke-dasharray="${d.value} 100" transform="rotate(-90 62 62)"/></svg><strong>${d.value}%</strong></div><b>${d.name}</b><i>${d.taxon}</i></div>`,
+         )
+         .join('')
+     : `<div class="bounds"><span>Both goby species · share of food importance</span>
+ <svg viewBox="0 0 430 94" role="img" aria-label="Introduced prey above 45 percent. Native prey below 5 percent. No exact shares reported.">
+ <path d="M22 48H408" stroke="#c6d6d1" stroke-width="3"/><path d="M41.3 48H22" stroke="#ad7729" stroke-width="8"/><path d="M195.7 48H408" stroke="#247b71" stroke-width="8"/>
+ <g fill="#fff" stroke-width="2.5"><circle cx="41.3" cy="48" r="5" stroke="#ad7729"/><circle cx="195.7" cy="48" r="5" stroke="#247b71"/></g>
+ <text x="12" y="24" fill="#835a20">Native &lt;5%</text><text x="188" y="24" fill="#196a61">Introduced &gt;45%</text><g font-size="12" fill="currentColor"><text x="17" y="77">0</text><text x="400" y="77">100%</text></g></svg>
+ <small>Each line shows the possible range for that group.</small></div>`
+ }
+ </div>
+ ${known ? '<div class="legend"><span>Introduced prey</span><span>Native prey</span></div>' : ''}
+ <p class="takeaway">${known ? 'Introduced prey dominate when the origin is known. The calculation excludes unassigned prey.' : 'Including unassigned prey changes the denominator. The paper reports bounds for both species.'}${cite(db, 'brandner', known ? 'known' : 'all', 'p. 11')}</p>
+ <div class="plot-links">${cite(db, 'brandner', 'fig6', 'Figure 6')}${cite(db, 'brandner', 'diet', 'Food importance')}${cite(db, 'brandner', 'selection', 'Prey selection')}</div>
+ ${interpretation(db, 'brandner', 'resource')}</article>`;
 }
-function growth(db, state) {
+
+function growth(db, state, link) {
   const r = db.results.blonska,
-    m = r.endpoints[state.metric];
-  const options = Object.entries(r.endpoints).map(([id, e]) => [id, e.label + ' · ' + e.unit]);
-  return reading(
-    byId(db, 'blonska'),
-    `
-    <div class="kicker">Błońska et al. · Experiment 3</div>
-    <h2>Which diet supports better growth?</h2>
-    <p>Keep the diets and four-week period fixed. Switch the measure of growth among surviving racer gobies.</p>
-    ${tabs(options, state.metric, (id) => route('evidence/blonska', { metric: id, guide: state.guide }), 'Growth measure')}
-    <section class="metric callout" aria-live="polite">
-      <div class="kicker">Figure ${m.figure} · ${m.unit}</div><h3>${m.label}</h3><p>${m.reading}</p>
-      <strong>Three-diet test · F(${m.df.join(', ')}) = ${m.f}, p ${m.p}</strong>
-    </section>
-    <p>The F test compares all three diets. The specific difference between the two gammarids comes from the authors’ comparisons in Fig. 2 and the Results text.</p>
-    ${cite(db, 'blonska', 'E', 'Fig. ' + m.figure + ' · pp. 2191–2192')}
-    <details class="expanded"><summary>Survivor counts and uncertainty</summary>
-      <p>Each diet began with ${r.initialPerDiet} fish. Only survivors were included in the growth analysis. The figure reports standard errors. Its bar heights have not been digitized.</p>
-      <table><thead><tr><th>Diet</th><th>Survivors</th></tr></thead><tbody>${Object.entries(r.survivors)
-        .map(([name, n]) => `<tr><td>${name}</td><td>${n}</td></tr>`)
-        .join('')}</tbody></table>
-      <p class="muted">${r.locator}</p></details>
-    <details class="expanded"><summary>Separate test of prey choice</summary>
-      <p>In Experiment 1, the native gammarid was eaten more often in both native–invasive pairings. The prey species effects from Table 1, p. 2190, are shown below.</p>
-      ${r.choice.map((test) => `<p><i>G. fossarum</i> vs. <i>${test.prey}</i> · F(1, 57) = ${test.f}, p &lt; 0.001</p>`).join('')}
-      ${cite(db, 'blonska', 'O')}</details>`,
-    `<h2>Same question, two measures</h2><p>Length and mass capture different aspects of growth. Both favor the native diet. Their units differ, so their numerical changes cannot share a scale.</p><a class="link" href="#/evidence/matrix">View the claim matrix ${icon('arrow', 16)}</a>`,
-  );
+    t = r.endpoints[state.metric],
+    length = state.metric === 'length';
+  return `<article class="panel result-page"><h2>How did racer gobies grow on each diet?</h2>
+ ${tabs(
+   [
+     ['length', 'Length gain · mm'],
+     ['mass', 'Mass change · g'],
+   ],
+   state.metric,
+   (id) => link({ metric: id }),
+   'Growth measure',
+ )}
+ <div class="growth-plot">
+ <button class="figure-view" data-source="blonska.${state.metric}" aria-label="Open Figure ${t.figure} in the paper">
+ <span class="original-plot" data-crop="${state.metric}">Loading Figure ${t.figure}…</span>
+ <span class="muted">${icon('paper', 14)} Błońska et al. · Fig. ${t.figure} · p. 2191</span></button>
+ <div class="diets"><div class="kicker">Four weeks · mean change</div>
+ ${Object.entries(r.survivors)
+   .map(
+     ([name, n], i) =>
+       `<div class="diet"><span class="swatch sw-${i}"></span><span><b>${name}</b><small>${['Invasive', 'Native', 'Reference diet'][i]} · ${n} survivors</small></span><strong class="${i === 0 && !length ? 'loss' : ''}">${i === 0 && !length ? '↘ Loss' : '↗ Gain'}</strong></div>`,
+   )
+   .join('')}
+ <p class="muted">Bars show means ± standard error. Matching letters indicate no detected difference.${cite(db, 'blonska', 'caption')}</p></div></div>
+ <p class="takeaway">${t.reading}${cite(db, 'blonska', length ? 'length' : 'loss')}</p>
+ <details class="measure"><summary>Growth and preference tests</summary>
+ <p>Overall diet effect on ${t.label.toLowerCase()} · ${test(t)}.${cite(db, 'blonska', 'tests')}${cite(db, 'blonska', 'gains')} Each diet began with 24 fish. Only survivors were analyzed.${cite(db, 'blonska', 'growth')}${cite(db, 'blonska', 'survivors')}</p>
+ <p>In the separate choice experiment, fish preferred G. fossarum to both invaders. The prey species effects were F = ${r.choice[0].f} against D. villosus and F = ${r.choice[1].f} against P. robustoides.${cite(db, 'blonska', 'table1', 'Table 1')}${cite(db, 'blonska', 'fig1', 'Figure 1')}</p></details>
+ ${interpretation(db, 'blonska', 'limits')}</article>`;
 }
-function predation(db, state) {
+
+function risk(db, state, link) {
   const r = db.results.beggel,
-    trials = state.contrast === 'trials';
-  const c = r.comparisons[state.contrast],
-    interaction = r.interaction;
-  const keys = Object.keys(r.conditions);
-  const label = (id) => r.groups[id][trials ? 'trial' : 'species'] + ' · ' + r.groups[id].start;
-  const test = (t) => (t.p ? `F(${t.df.join(', ')}) = ${t.f}, p ${t.p}` : 'Difference not significant');
-  return reading(
-    byId(db, 'beggel'),
-    `
-    <div class="kicker">Beggel et al. · Figure 2</div>
-    <h2>One value, two questions</h2>
-    ${tabs(
-      Object.entries(r.comparisons).map(([id, v]) => [id, v.label]),
-      state.contrast,
-      (id) => route('evidence/beggel', { contrast: id, guide: state.guide }),
-      'Comparison baseline',
-    )}
-    <h3>${c.question}</h3>
-    <p>Mean percentage eaten over ${r.duration}. Each label gives the starting number of ${trials ? 'native G. pulex' : 'that species in the mixed tank'}. All bars run from 0 to 100%.</p>
-    ${keys
-      .map((k) => {
-        const condition = r.conditions[k],
-          t = c.tests[k];
-        return `<div class="bar-group">
-        <div class="between"><strong>${condition.title}</strong><span>${t.p ? 'p ' + t.p : 'Inconclusive'}</span></div>
-        ${c.groups.map((id, i) => bar(label(id), condition.observations[id].mean, i ? 'alt' : '')).join('')}</div>`;
-      })
-      .join('')}
-    <p>${c.reading}</p>
-    ${cite(db, 'beggel', 'E', 'Fig. 2 · Results, pp. 6–8')}
-    <details class="expanded"><summary>Data table and statistical tests</summary>
-      <p>Each entry gives the published mean percentage ± SD in percentage points. The figure itself shows boxplots. Values here come from the Results text.</p>
-      <table><thead><tr><th>Condition</th>${c.groups.map((id) => `<th>${label(id)}</th>`).join('')}</tr></thead>
-      <tbody>${keys
-        .map(
-          (k) =>
-            `<tr><td>${r.conditions[k].title}</td>${c.groups
-              .map((id) => {
-                const ob = r.conditions[k].observations[id];
-                return `<td>${ob.mean.toFixed(1)} ± ${ob.sd}</td>`;
-              })
-              .join('')}</tr>`,
-        )
-        .join('')}</tbody></table>
-      ${keys.map((k) => `<p><b>${r.conditions[k].title}.</b> ${test(c.tests[k])}</p>`).join('')}
-      <p class="muted">${c.locator}</p>
-      ${trials ? `<p><b>Separate interaction test.</b> Trial type × substrate has F(1, 100) = ${interaction.f}. The paper gives p = ${interaction.tableP} in Table 3 and p = ${interaction.textP} in the Results text. Both are retained.</p>` : ''}
-    </details>`,
-    `<h2>What changed?</h2><p>The first sheltered bar stays at <b>${r.conditions.shelter.observations.nativeMixed.mean}%</b>. It is the same group of native prey in mixed tanks. The second bar now represents ${trials ? 'native prey in native-only tanks' : 'invasive prey in those same mixed tanks'}.</p>
-    <p>${c.caveat}</p>${cite(db, 'beggel', 'O', 'Inspect trial design')}`,
-  );
+    trials = state.contrast === 'trials',
+    c = r.comparisons[state.contrast];
+  const labels = trials
+    ? ['Native in mixed tanks', 'Native only']
+    : ['Native in mixed tanks', 'Invasive in mixed tanks'];
+  const target = (k) =>
+    trials ? (k === 'shelter' ? 'mixed' : 'open') : k === 'shelter' ? 'pairCover' : 'pairOpen';
+  return `<article class="panel result-page"><h2>${c.question}</h2>
+ ${tabs(
+   Object.entries(r.comparisons).map(([id, t]) => [id, t.label]),
+   state.contrast,
+   (id) => link({ contrast: id }),
+   'Reference group',
+ )}
+ <p class="axis-label">Mean share eaten in three hours · % of each species offered${cite(db, 'beggel', 'time')}${cite(db, 'beggel', 'ratio')}</p>
+ <div class="legend">${labels.map((v, i) => `<span>${v} · ${r.groups[c.groups[i]].start} offered</span>`).join('')}</div>
+ <div class="dumbbell">
+ ${Object.entries(r.conditions)
+   .map(([k, cond]) => {
+     const [a, b] = c.groups.map((g) => cond.observations[g].mean);
+     return `<div class="range-row"><div><b>${cond.title}</b>${cite(db, 'beggel', target(k))}</div>
+ <div class="scale" role="img" aria-label="${labels[0]} ${a} percent, ${labels[1]} ${b} percent">
+ <div class="segment" style="left:${b}%;width:${a - b}%"></div>
+ <div class="dot one" style="left:${a}%"><strong>${a.toFixed(1)}%</strong></div>
+ <div class="dot two" style="left:${b}%"><strong>${b.toFixed(1)}%</strong></div></div>
+ <div class="outcome">${c.tests[k].p ? 'p ' + c.tests[k].p.replace('<', '&lt;') : 'Inconclusive'}</div></div>`;
+   })
+   .join('')}
+ <div class="range-row ticks"><div></div><div>${[0, 25, 50, 75, 100].map((n) => `<span>${n}%</span>`).join('')}</div></div></div>
+ <p class="takeaway">${c.reading}</p>
+ <div class="plot-links">${cite(db, 'beggel', 'fig2a', 'Figure 2a')}${cite(db, 'beggel', 'fig2b', 'Figure 2b')}${cite(db, 'beggel', 'groups', 'Trial design')}</div>
+ <details class="measure"><summary>Means, variation and statistical tests</summary>
+ <p>${c.caveat}${cite(db, 'beggel', 'groups')}</p>
+ ${Object.entries(r.conditions)
+   .map(
+     ([k, cond]) =>
+       `<p><b>${cond.title}</b> · ${c.groups
+         .map((g, i) => {
+           const v = cond.observations[g];
+           return labels[i] + ' ' + v.mean.toFixed(1) + ' ± ' + v.sd + '%';
+         })
+         .join(' vs. ')} (mean ± SD). ${test(c.tests[k])}.${cite(db, 'beggel', target(k))}</p>`,
+   )
+   .join('')}
+ ${trials ? `<p>For the separate interaction test, Table 3 gives p = 0.016${cite(db, 'beggel', 'table3')} and the text gives p = 0.03.${cite(db, 'beggel', 'interaction')}</p>` : ''}</details>
+ ${interpretation(db, 'beggel', 'conclusion')}</article>`;
 }
 export function evidence(db, state) {
-  const views = { matrix, brandner: field, blonska: growth, beggel: predation };
-  const items = [['matrix', 'Claim matrix'], ...db.studies.map((s) => [s.id, s.name + ' · ' + s.year])];
-  return (
-    heading(
-      'Evidence',
-      'What do the findings support?',
-      'Choose a prediction or examine a study’s measurements and statistical comparisons.',
-    ) +
-    `<div class="toolbar">${tabs(items, state.id, (id) => route('evidence/' + id), 'Evidence views')}</div>` +
-    views[state.id](db, state)
-  );
+  const opts = [['matrix', 'Claim matrix'], ...db.studies.map((s) => [s.id, s.name])];
+  const link = (params = {}) => route('evidence/' + state.id, { ...params, guide: state.guide });
+  return `<div class="evidence-top"><h1>Evidence</h1>
+ ${tabs(opts, state.id, (id) => route('evidence/' + id), 'Evidence views')}</div>
+ ${{ matrix, brandner: field, blonska: growth, beggel: risk }[state.id](db, state, link)}`;
 }

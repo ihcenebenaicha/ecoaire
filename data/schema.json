@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "required": ["hypothesis", "studies", "records", "results", "comparisons", "story"],
+  "required": ["hypothesis", "studies", "records", "results", "comparisons", "story", "passages"],
   "properties": {
     "hypothesis": {
       "type": "object",
@@ -17,8 +17,15 @@
         "dimensions"
       ],
       "properties": {
-        "dimensions": { "type": "object", "required": ["H", "O", "C", "E"], "maxProperties": 4 },
-        "workbook": { "type": "object", "required": ["url", "sha256", "sheet", "rows", "counts"] }
+        "dimensions": {
+          "type": "object",
+          "required": ["H", "O", "C", "E"],
+          "maxProperties": 4
+        },
+        "workbook": {
+          "type": "object",
+          "required": ["url", "sha256", "sheet", "rows", "counts"]
+        }
       }
     },
     "studies": {
@@ -44,8 +51,13 @@
           "conclusion"
         ],
         "properties": {
-          "id": { "enum": ["brandner", "blonska", "beggel"] },
-          "doi": { "type": "string", "pattern": "^10[.][0-9]+/.+" },
+          "id": {
+            "enum": ["brandner", "blonska", "beggel"]
+          },
+          "doi": {
+            "type": "string",
+            "pattern": "^10[.][0-9]+/.+"
+          },
           "annotation": {
             "type": "object",
             "required": [
@@ -57,7 +69,9 @@
               "Study date"
             ],
             "properties": {
-              "stand of hypothesis": { "enum": ["Supported", "Questioned", "Undecided"] }
+              "stand of hypothesis": {
+                "enum": ["Supported", "Questioned", "Undecided"]
+              }
             }
           }
         }
@@ -72,12 +86,15 @@
         "maxProperties": 4,
         "additionalProperties": {
           "type": "object",
-          "required": ["summary", "detail", "locators", "cite"],
+          "required": ["summary", "detail", "locators", "cite", "parts"],
           "properties": {
             "locators": {
               "type": "array",
               "minItems": 1,
-              "items": { "type": "string", "minLength": 8 }
+              "items": {
+                "type": "string",
+                "minLength": 8
+              }
             }
           }
         }
@@ -87,7 +104,9 @@
       "type": "object",
       "required": ["brandner", "blonska", "beggel"],
       "properties": {
-        "brandner": { "required": ["source", "metric", "unit", "data", "inclusive", "locator"] },
+        "brandner": {
+          "required": ["source", "metric", "unit", "data", "inclusive", "locator"]
+        },
         "blonska": {
           "required": [
             "source",
@@ -113,7 +132,12 @@
             "groups": {
               "additionalProperties": {
                 "required": ["species", "trial", "start"],
-                "properties": { "start": { "type": "integer", "minimum": 1 } }
+                "properties": {
+                  "start": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
               }
             },
             "conditions": {
@@ -124,8 +148,15 @@
                     "additionalProperties": {
                       "required": ["mean", "sd"],
                       "properties": {
-                        "mean": { "type": "number", "minimum": 0, "maximum": 100 },
-                        "sd": { "type": "number", "minimum": 0 }
+                        "mean": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 100
+                        },
+                        "sd": {
+                          "type": "number",
+                          "minimum": 0
+                        }
                       }
                     }
                   }
@@ -154,7 +185,9 @@
               "limit",
               "focus",
               "next",
-              "measurement"
+              "measurement",
+              "contrast",
+              "shared"
             ]
           }
         },
@@ -163,7 +196,7 @@
           "minItems": 5,
           "maxItems": 5,
           "items": {
-            "required": ["id", "claim", "cells"],
+            "required": ["id", "claim", "cells", "origin", "source", "targets"],
             "properties": {
               "cells": {
                 "type": "array",
@@ -174,9 +207,15 @@
                   "minItems": 3,
                   "maxItems": 3,
                   "prefixItems": [
-                    { "enum": ["For", "Against", "Inconclusive", "Untested"] },
-                    { "type": "string" },
-                    { "enum": ["H", "O", "C", "E"] }
+                    {
+                      "enum": ["For", "Against", "Inconclusive", "Untested"]
+                    },
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "enum": ["H", "O", "C", "E"]
+                    }
                   ]
                 }
               }
@@ -187,9 +226,19 @@
     },
     "story": {
       "type": "array",
-      "minItems": 4,
-      "maxItems": 4,
-      "items": { "type": "object", "required": ["route", "title", "text", "next"] }
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["route", "title", "text", "next"]
+      }
+    },
+    "passages": {
+      "type": "object",
+      "required": ["brandner", "blonska", "beggel"],
+      "additionalProperties": {
+        "required": ["pages", "refs"]
+      }
     }
   }
 }

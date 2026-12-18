@@ -1,14 +1,15 @@
 # Data dictionary
 
-The browser reads six JSON files once. Each study uses a stable ASCII ID. Its display name preserves diacritics. All source text rendered into the application is curated project material. Validate and review any additions before committing them. The viewer does not accept external JSON.
+The browser reads seven JSON files once. Each study uses a stable ASCII ID. Its display name preserves diacritics. All source text rendered into the application is curated project material. Validate and review any additions before committing them. The viewer does not accept external JSON.
 
 | File | Structure | Relation to the interface |
 | --- | --- | --- |
-| [hypothesis.json](../data/hypothesis.json) | Definition, scope, hierarchy reference, ORKG link, glossary, expert workbook fingerprint, record numbers and counts | Opening text, methods and catalogue provenance |
+| [hypothesis.json](../data/hypothesis.json) | Definition, scope, hierarchy reference, ORKG link, glossary, expert workbook fingerprint, record numbers and counts | Opening text and background metadata |
 | [studies.json](../data/studies.json) | Ordered array of three publications, DOI, citation year, pagination, annotation, authors’ interpretation and assessment | Cards and three matrix columns, in the order brandner, blonska, beggel |
-| [records.json](../data/records.json) | Study ID → dimension → summary, detail, short citation and locator list | One record per H, O, C and E. Every source button resolves to one of these 12 records. |
+| [records.json](../data/records.json) | Study ID → dimension → summary, parts, detail, citation and locators | Each sentence in parts is followed by one or more keys in the corresponding paper’s reference list. The summary is the text used in the CSV. |
+| [passages.json](../data/passages.json) | Study ID → page count and named references | Each entry has a stable key, display number, dimension, PDF and printed page, locator, explanatory note and geometry. |
 | [results.json](../data/results.json) | Study ID → design-specific results with a source dimension | The three interactive evidence pages |
-| [comparisons.json](../data/comparisons.json) | Three pairs of study IDs, interpretive text, focus dimensions and five predictions | The graph edges, optional highlights and matrix. Each matrix cell stores a state, rationale and source dimension. |
+| [comparisons.json](../data/comparisons.json) | Three pairs of study IDs, interpretive text, focus dimensions and five predictions | Pair cards contain the study, finding and supporting keys. Each claim identifies its origin and an ordered array of reference targets for the three cells. Each cell has a state, rationale and source dimension. |
 | [story.json](../data/story.json) | Ordered stops, route, prompt and action | Short guided tour of ordinary views |
 
 [The root schema](../data/schema.json) validates a dictionary keyed by file stem. The Python validator also checks links between files. The software is intentionally scoped to three studies. A fourth study would require revisiting the graph, scientific comparison rules and validation.
@@ -19,6 +20,14 @@ The browser reads six JSON files once. Each study uses a stable ASCII ID. Its di
 - **Błońska.** Experiment 1 reports two prey-species F tests. Experiment 3 stores the reported F statistic and degrees of freedom for each three-diet comparison. Length uses millimetres and mass uses grams. The paper’s figure uses standard errors. Directional summaries follow the reported diet contrasts. No bar heights are inferred from the F statistics.
 - **Beggel.** Group definitions describe species, trial type and starting number. Each shelter condition stores its own observations. The same native mixed group feeds two contrast definitions. Each contrast owns its tests and locator. The mean is a percentage and SD is in percentage points. A null p-value denotes a reported nonsignificant comparison without an exact p-value here. The interaction record refers to a separate test.
 
+## Locating a passage
+
+For a link such as `#/explore/brandner?ref=brandner.site`, the part before the dot identifies the PDF and the part after it selects a reference. The PDF page is one-based. Błońska’s printed page is the PDF page plus 2186. For Brandner, page numbers refer to the supplied online-first edition.
+
+Each box records left, top, width and height as percentages of the original page. The coordinate origin is the upper left. Text references mark individual lines. An area reference outlines a figure panel or table. The viewer scales the boxes with the same canvas used for the PDF. It centers the selection, with a second-column jump for a passage split across columns.
+
+The source map in [locate.py](../scripts/locate.py) specifies extraction line ranges and figure rectangles in PDF points. With PyMuPDF 1.26.6 installed, run `python scripts/locate.py --check` to compare the stored coordinates to the supplied editions. Running without the flag regenerates the JSON. Different editions require a fresh visual check.
+
 ## Reading URLs
 
-All routes start after the hash. For example, `#/explore/beggel?facet=O` opens the operationalization record. `#/compare/blonska/beggel?focus=yes` highlights the key dimensions. Evidence parameters are `contrast=species|trials`, `metric=mass|length` and `scope=all|known` for the appropriate study. `#/guide/3` opens the third stop. The browser’s Back button returns across views. Source popovers and open statistical detail tables are temporary reading states.
+All routes start after the hash. Use `#/explore` for the map, `#/explore/beggel` for a study, `#/compare/blonska/beggel` for a pair, and `#/table/all` or `#/table/blonska/beggel` for an exportable table. The former `#/compare/all` link also reaches the table. Evidence parameters are `contrast=species|trials`, `metric=mass|length` and `scope=all|known` for the appropriate study. A matrix link can include `origin` for the authors’ question or `claim` for a specific judgment. Use `#/guide/3` for the third guide stop.

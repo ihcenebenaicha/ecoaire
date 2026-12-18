@@ -1,6 +1,6 @@
 # Verification notes
 
-These checks describe the data used in this release. They distinguish published results from catalogue annotations and the explorer’s interpretations. The original articles were read from the supplied PDFs. Literal passages, full articles and working AI reports are not bundled.
+These checks describe the data used in this release. They distinguish published results from catalogue annotations and the explorer’s interpretations. The original articles were read from the supplied PDFs. Each reader reference maps to an original page in the supplied edition. See the [coordinate conventions](data-dictionary.md#locating-a-passage). Private AI reports are excluded.
 
 ## Sources checked
 

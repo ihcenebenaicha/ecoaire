@@ -1,86 +1,321 @@
 import { icon } from './icons.js';
-import { byId, author, status, external, paper, repo, heading } from './ui.js';
+import { byId, external, paper, dimension } from './ui.js';
 
-export function reference(s) {
-  return `<h3>${s.title}</h3><p>${s.authors} (${s.year}). <i>${s.journal}</i>.</p>
-    ${external(paper(s), s.doi)}`;
+// Load the local PDF renderer only when a source or an original plot is requested.
+const documents = new Map();
+const pdfPath = (id) => 'papers/' + id + '.pdf';
+async function openPDF(id) {
+  if (!documents.has(id)) {
+    const request = import('../vendor/pdfjs/pdf.min.mjs').then((pdf) => {
+      pdf.GlobalWorkerOptions.workerSrc = new URL(
+        '../vendor/pdfjs/pdf.worker.min.mjs',
+        import.meta.url,
+      ).href;
+      return pdf.getDocument({ url: pdfPath(id), isEvalSupported: false, useSystemFonts: true })
+        .promise;
+    });
+    documents.set(id, request);
+    request.catch(() => documents.delete(id));
+  }
+  return documents.get(id);
 }
 
-export function sourceContent(db, id, key, claimId) {
-  const s = byId(db, id),
-    record = db.records[id][key];
-  const claim = db.comparisons.matrix.find((c) => c.id === claimId);
-  const cell = claim?.cells[db.studies.indexOf(s)];
-  return `<div class="source-body">
-    <div class="between"><div class="kicker">${icon('paper', 16)} Source details</div>
-    <button class="square" data-close aria-label="Close source">${icon('close')}</button></div>
-    <h2 id="source-title">${author(s)} (${s.year})</h2>
-    ${claim ? `<aside class="callout"><strong>${claim.claim}</strong><p><b>${cell[0]}.</b> ${cell[1]}</p></aside>` : ''}
-    <h3>${db.hypothesis.dimensions[key]}</h3><p>${record.summary}</p><p>${record.detail}</p>
-    <div class="locators"><b>Where to look</b><ul>${record.locators.map((l) => `<li>${l}</li>`).join('')}</ul><p>${s.pagination}</p></div>
-    ${
-      key === 'E'
-        ? `<h3>Authors’ interpretation</h3><p>${s.authorsView}</p><p class="muted">${s.conclusion}</p>
-      <h3>Explorer assessment</h3><p>${s.assessment}</p>`
-        : ''
+export async function renderFigure(db, container) {
+  if (!container) return;
+  const key = container.dataset.crop;
+  const ref = db.passages.blonska.refs[key];
+  try {
+    const page = await (await openPDF('blonska')).getPage(ref.page);
+    if (!container.isConnected) return;
+    const [x, y, w, h] = ref.boxes[0].map((v) => v / 100);
+    const viewport = page.getViewport({ scale: 3 });
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.ceil(viewport.width * w);
+    canvas.height = Math.ceil(viewport.height * h);
+    canvas.setAttribute('aria-label', db.results.blonska.endpoints[key].reading);
+    await page.render({
+      canvas,
+      viewport,
+      transform: [1, 0, 0, 1, -x * viewport.width, -y * viewport.height],
+    }).promise;
+    container.replaceChildren(canvas);
+  } catch (e) {
+    console.error(e.name, e.message, e.details);
+    container.textContent = 'Open the original plot in the paper';
+  }
+}
+
+function resolve(db, code) {
+  const [id, key, extra] = code.split('.');
+  if (
+    extra !== undefined ||
+    !db.studies.some((s) => s.id === id) ||
+    !Object.hasOwn(db.passages[id].refs, key)
+  )
+    return;
+  return { id, key, s: byId(db, id), loc: db.passages[id].refs[key], doc: db.passages[id] };
+}
+
+export function sourceReader(db, changeParam, format, share) {
+  const dialog = document.querySelector('#source');
+  const mobile = matchMedia('(max-width: 860px)');
+  const wrap = document.querySelector('#workspace');
+  const defaultZoom = (r) => {
+    const widest = Math.max(...r.boxes.map((b) => b[2]));
+    return Math.min(widest > 56 ? 1.15 : mobile.matches ? 2.25 : 1.75, Math.floor(360 / widest) / 4);
+  };
+  let opener,
+    active,
+    pageNo,
+    zoom,
+    renderTask,
+    revision = 0,
+    timer;
+  function continuation() {
+    // A line near the top after a line at the foot of the same PDF page
+    // is the second column of the marked passage.
+    return active.loc.boxes.findIndex((b, i, boxes) => i > 0 && b[1] < boxes[i - 1][1] - 30);
+  }
+  function layout() {
+    const modal = mobile.matches;
+    wrap.inert = modal;
+    dialog.setAttribute('aria-modal', String(modal));
+  }
+  mobile.addEventListener('change', () => {
+    if (dialog.open) layout();
+  });
+  function close(restore = true) {
+    if (!dialog.open) return;
+    observer.disconnect();
+    revision++;
+    renderTask?.cancel();
+    clearTimeout(timer);
+    dialog.close();
+    wrap.inert = false;
+    document.body.classList.remove('inspecting');
+    opener?.removeAttribute('aria-expanded');
+    if (restore) {
+      for (const k of ['ref', 'claim', 'origin']) changeParam(k, null);
+      opener?.focus({ preventScroll: true });
+      if (opener) {
+        const b = opener.getBoundingClientRect();
+        if (b.bottom > innerHeight || b.top < 0) opener.scrollIntoView({ block: 'center' });
+      }
     }
-    <div class="catalogue">${status(s)} ${external(db.hypothesis.catalogue, 'ORKG · R2003304')}<p>Catalogue outcome · ${s.annotation['Outcome of interaction']}</p><p>${external(db.hypothesis.workbook.url, 'Expert workbook · XLSX')}<br>Relevant papers · row ${db.hypothesis.workbook.rows[id]} · columns E–I</p></div>
-    <div class="reference">${reference(s)}</div>
-    <a class="btn primary" href="#/evidence/${id}">Explore evidence ${icon('arrow', 16)}</a>
-  </div>`;
-}
-
-function workbookPanel(w) {
-  const counts = [
-    ['All records', w.counts.all],
-    ['Freshwater including mixed habitat', w.counts.fresh],
-    ['Freshwater only', w.counts.exclusive],
-  ];
-  return `<details class="expanded">
-    <summary>How the three papers fit into the expert workbook</summary>
-    <p>The <b>${w.sheet}</b> sheet contains 208 records. Filtering for any freshwater habitat includes one mixed-habitat study (row 206). Restricting the field to Freshwater alone removes it.</p>
-    <table class="counts"><thead><tr><th>Set</th><th>Supported</th><th>Questioned</th><th>Undecided</th></tr></thead><tbody>
-    ${counts.map(([name, c]) => `<tr><th scope="row">${name} (${c.Supported + c.Questioned + c.Undecided})</th><td>${c.Supported}</td><td>${c.Questioned}</td><td>${c.Undecided}</td></tr>`).join('')}
-    </tbody></table>
-    <p>These are unweighted catalogue counts. We chose the three papers for comparison, so their distribution of labels does not estimate overall support. The workbook and ORKG describe the same studies.</p>
-    ${external(w.url, 'Hi Knowledge workbook · XLSX')}
-  </details>`;
-}
-
-export function methods(db) {
-  const h = db.hypothesis;
-  return (
-    heading('Methods & sources', 'How to read the evidence', h.scope) +
-    `<div class="reading">
-    <section class="panel prose">
-      <h2>From the hypothesis to three tests</h2>
-      <p>${external(h.network, 'Hi Knowledge')} supplies the hypothesis network. The hierarchy described by ${external(h.framework, 'Braga et al. (2018)')} distinguishes interaction type, ecological level and outcome. We chose three freshwater studies of Ponto-Caspian gobies and amphipods because they examine different outcomes in related systems.</p>
-      <p>The ${external(h.catalogue, 'ORKG comparison')} classifies all three at the individual level. Its outcome fields distinguish a resource, survival or growth, and ecological impact. Its labels describe catalogue judgments. We read the papers separately to identify each prediction and its limits.</p>
-      ${workbookPanel(h.workbook)}<h2>Four questions for every paper</h2>
-      ${[
-        'What did the researchers predict? Which part of the link to meltdown is inferred?',
-        'What was measured or manipulated? Which unit, denominator, duration and comparison were used?',
-        'Which populations, habitats and conditions define where the result applies?',
-        'What did the authors find, and how far does that finding support the specific prediction?',
-      ]
-        .map((t, i) => {
-          const k = Object.keys(h.dimensions)[i];
-          return `<p><b>${k} · ${h.dimensions[k]}.</b> ${t}</p>`;
-        })
-        .join('')}
-      <h2>Meaning or measurement?</h2>
-      <p>Hold the ecological prediction fixed. If a new measure addresses the same question, such as using mass or length to assess growth, mark a measurement difference. If the organism affected, the comparison or the predicted outcome changes the question itself, mark a meaning difference. Context can also change. Several differences can coexist.</p>
-      <p>For each prediction in the <a href="#/evidence/matrix">matrix</a>, a result can favor it, favor the opposite, leave it unresolved or fall outside the study design. We do not pool labels or rank studies by weight.</p>
-      <h2>How the data were prepared</h2>
-      <p>AI-assisted extraction with Claude produced preliminary notes. ChatGPT and Codex helped review the evidence against the papers, write the summaries and build and test this interface. The artwork is an AI-generated illustration. It is decorative and does not encode data.</p>
-      <p>Labels come from the supplied ORKG comparison. We matched the labels to the Hi Knowledge workbook by title and year. See rows 123 (Brandner), 182 (Błońska) and 207 (Beggel). Numerical results are published summaries. No animal counts were reconstructed from percentages. See the ${external(repo + '/blob/main/docs/verification.md', 'verification notes')}.</p>
-      <p>${external(repo + '/tree/main/data', 'Browse processed data')} &nbsp; ${external(repo, 'Source code')}</p>
-    </section>
-    <div><section class="panel prose"><h2>Publications</h2>
-    ${db.studies.map((s) => `<div class="reference">${reference(s)}<p class="muted">${s.pagination}</p></div>`).join('')}</section>
-    <section class="panel prose glossary"><h2>Glossary</h2>${Object.entries(h.glossary)
-      .map(([k, v]) => `<details><summary>${k}</summary><p>${v}</p></details>`)
-      .join('')}</section></div>
-  </div>`
-  );
+    dialog.replaceChildren();
+    opener = null;
+  }
+  function sync() {
+    const { s, loc, doc, id } = active;
+    const here = pageNo === loc.page;
+    dialog.querySelector('[data-prev]').disabled = pageNo <= 1;
+    dialog.querySelector('[data-next]').disabled = pageNo >= doc.pages;
+    dialog.querySelector('[data-page]').textContent = 'Page ' + pageNo + ' / ' + doc.pages;
+    dialog.querySelector('[data-original]').href = pdfPath(id) + '#page=' + pageNo;
+    dialog.querySelector('[data-return]').hidden = here;
+    dialog.querySelector('[data-continue]').hidden = !here || continuation() < 0;
+    dialog.querySelector('[data-zoom]').textContent = Math.round(zoom * 100) + '%';
+    dialog.querySelector('[data-out]').disabled = zoom <= 0.75;
+    dialog.querySelector('[data-in]').disabled = zoom >= 3;
+    dialog
+      .querySelector('.pdf-stage')
+      .setAttribute('aria-label', s.name + ' · PDF page ' + pageNo + (here ? ' · ' + loc.title : ''));
+  }
+  async function paint(reset = true) {
+    if (!dialog.open) return;
+    const step = ++revision;
+    renderTask?.cancel();
+    sync();
+    const view = dialog.querySelector('.pdf-stage');
+    const sheet = view.querySelector('.sheet');
+    const { id, loc } = active,
+      page = pageNo,
+      onTarget = page === loc.page;
+    const xCentre = (view.scrollLeft + view.clientWidth / 2) / view.scrollWidth;
+    const yCentre = (view.scrollTop + view.clientHeight / 2) / view.scrollHeight;
+    const message = dialog.querySelector('.pdf-message');
+    message.textContent = 'Opening page ' + page + '…';
+    if (sheet.dataset.page !== String(page)) sheet.replaceChildren();
+    try {
+      const pdf = await openPDF(id);
+      if (step !== revision) return;
+      const source = await pdf.getPage(page);
+      if (step !== revision) return;
+      const width = Math.max(200, view.clientWidth - 24) * zoom;
+      const viewport = source.getViewport({ scale: width / source.getViewport({ scale: 1 }).width });
+      const canvas = document.createElement('canvas');
+      const density = Math.min(
+        Math.max(1.65, devicePixelRatio),
+        2,
+        Math.sqrt(10000000 / (viewport.width * viewport.height)),
+      );
+      canvas.width = Math.ceil(viewport.width * density);
+      canvas.height = Math.ceil(viewport.height * density);
+      canvas.setAttribute('role', 'img');
+      canvas.setAttribute('aria-label', onTarget ? loc.note : 'Full PDF page ' + page);
+      renderTask = source.render({ canvas, viewport, transform: [density, 0, 0, density, 0, 0] });
+      await renderTask.promise;
+      if (step !== revision) return;
+      renderTask = null;
+      message.textContent = '';
+      sheet.style.width = width + 'px';
+      sheet.dataset.page = page;
+      sheet.replaceChildren(canvas);
+      if (onTarget) {
+        for (const [x, y, w, h] of loc.boxes) {
+          const mark = document.createElement('span');
+          mark.className = loc.area ? 'marked figure-mark' : 'marked line-mark';
+          mark.style.cssText = `left:${x}%;top:${y}%;width:${w}%;height:${h}%`;
+          sheet.append(mark);
+        }
+      }
+      if (reset) {
+        // Center on a single column. A two-column reference starts at its first line.
+        const marks = [...sheet.querySelectorAll('.marked')];
+        const start = marks[0];
+        const bottom = marks.at(-1);
+        const focusLine = marks
+          .filter((m) => m.offsetTop >= start.offsetTop - 4)
+          .sort((a, b) => b.offsetWidth - a.offsetWidth)[0];
+        const span = start ? bottom.offsetTop + bottom.offsetHeight - start.offsetTop : 0;
+        view.scrollLeft = start
+          ? sheet.offsetLeft + focusLine.offsetLeft + focusLine.offsetWidth / 2 - view.clientWidth / 2
+          : 0;
+        view.scrollTop = start
+          ? sheet.offsetTop +
+            start.offsetTop -
+            (span > 0 && span < view.clientHeight - 60 ? (view.clientHeight - span) / 2 : 28)
+          : 0;
+      } else {
+        view.scrollLeft = xCentre * view.scrollWidth - view.clientWidth / 2;
+        view.scrollTop = yCentre * view.scrollHeight - view.clientHeight / 2;
+      }
+    } catch (e) {
+      if (step !== revision || e.name === 'RenderingCancelledException') return;
+      console.error(e.name, e.message, e.details);
+      message.innerHTML =
+        'Could not display this page. ' + external(pdfPath(id) + '#page=' + page, 'Open PDF directly');
+    }
+  }
+  const observer = new ResizeObserver(() => {
+    clearTimeout(timer);
+    if (dialog.open) timer = setTimeout(() => paint(), 160);
+  });
+  function show(code, button, claimId, originId) {
+    const found = resolve(db, code);
+    if (!found) return;
+    active = found;
+    const { s, id, loc, doc } = found;
+    const row = db.comparisons.matrix.find((r) => r.id === (claimId || originId));
+    const idx = db.studies.indexOf(s);
+    const judgement = claimId && row?.targets[idx] === found.key ? row.cells[idx] : null;
+    const origin = originId && row?.source === code ? row : null;
+    if (button) {
+      opener?.removeAttribute('aria-expanded');
+      opener = button;
+      opener?.setAttribute('aria-expanded', 'true');
+    }
+    changeParam('ref', code);
+    changeParam('claim', judgement ? row.id : null);
+    changeParam('origin', origin ? row.id : null);
+    pageNo = loc.page;
+    zoom = defaultZoom(loc);
+    dialog.className = 'tint-' + loc.facet;
+    observer.disconnect();
+    dialog.innerHTML = `
+   <div class="paper-top"><div><div class="kicker">${dimension(loc.facet, db.hypothesis.dimensions[loc.facet])} · Ref. ${loc.n}</div>
+   <h2 id="source-title">${s.name} et al. · ${s.year}</h2></div>
+   <div class="reader-tools">
+   <button class="square" data-copyref title="Copy link to passage" aria-label="Copy link to passage">${icon('share', 17)}</button>
+   <a class="square" data-original href="${pdfPath(id)}#page=${pageNo}" target="_blank" rel="noopener" title="Open PDF in new tab" aria-label="Open PDF in new tab">${icon('external', 16)}</a>
+   <button class="square" data-close aria-label="Close paper">${icon('close')}</button></div></div>
+   <select aria-label="Jump to highlighted passage" class="location">
+   ${Object.entries(db.hypothesis.dimensions)
+     .map(
+       ([k, label]) =>
+         `<optgroup label="${k} · ${label}">${Object.entries(doc.refs)
+           .filter(([, r]) => r.facet === k)
+           .map(
+             ([key, r]) =>
+               `<option value="${id}.${key}" ${loc === r ? 'selected' : ''}>${r.n} · p. ${r.printed} · ${r.title}</option>`,
+           )
+           .join('')}</optgroup>`,
+     )
+     .join('')}</select>
+   <div class="reader-bar"><div><button data-prev aria-label="Previous PDF page">${icon('left')}</button>
+   <span data-page></span><button data-next aria-label="Next PDF page">${icon('right')}</button></div>
+   <div><button data-out aria-label="Zoom out">−</button><button data-zoom title="Fit page width" aria-label="Fit page width"></button><button data-in aria-label="Zoom in">+</button></div></div>
+   <div class="paper-port">
+   <div class="pdf-stage" tabindex="0" role="region"><div class="sheet"></div></div>
+   <div class="pdf-message" role="status"></div>
+   <button class="btn primary" data-return hidden>Return to highlight</button></div>
+   <div class="paper-note" aria-live="polite">
+    ${origin ? `<p><b>How we formed this claim</b> · ${origin.origin}</p>` : judgement ? `<p><b>${judgement[0]}</b> · ${judgement[1]}</p>` : ''}
+    <p><b>p. ${loc.printed} · ${loc.title}</b><br>${loc.note}</p>
+    <div class="note-bottom">${external(paper(s), 'DOI · ' + s.doi)}
+    <button class="link" data-continue hidden>Next column</button><button class="link" data-reset>Locate again</button></div></div>`;
+    format(dialog);
+    if (!dialog.open) dialog.show();
+    document.body.classList.add('inspecting');
+    layout();
+    dialog.querySelector(button ? '[data-close]' : '.location').focus({ preventScroll: true });
+    if (button && !mobile.matches) {
+      const b = opener.getBoundingClientRect();
+      if (b.top < 20 || b.bottom > innerHeight - 20 || b.right > wrap.clientWidth || b.left < 0)
+        opener.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+    observer.observe(dialog.querySelector('.paper-port'));
+    paint();
+  }
+  dialog.addEventListener('change', (e) => {
+    if (e.target.matches('.location')) {
+      opener?.removeAttribute('aria-expanded');
+      show(e.target.value, null);
+    }
+  });
+  dialog.addEventListener('click', (e) => {
+    const button = e.target.closest('button');
+    if (!button) return;
+    const d = button.dataset;
+    if ('close' in d) return close();
+    if ('copyref' in d) return share();
+    if ('continue' in d) {
+      const target = dialog.querySelectorAll('.marked')[continuation()];
+      target?.scrollIntoView({ block: 'center', inline: 'center' });
+      return;
+    }
+    if ('prev' in d || 'next' in d) {
+      pageNo += 'prev' in d ? -1 : 1;
+      zoom = 1;
+    }
+    if ('reset' in d || 'return' in d) {
+      pageNo = active.loc.page;
+      zoom = defaultZoom(active.loc);
+    }
+    if ('in' in d || 'out' in d || 'zoom' in d) {
+      zoom = 'zoom' in d ? 1 : Math.min(3, Math.max(0.75, zoom + ('in' in d ? 0.25 : -0.25)));
+      return paint(false);
+    }
+    paint();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!dialog.open) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      close();
+    }
+    if (e.key === 'Tab' && mobile.matches) {
+      const controls = [
+        ...dialog.querySelectorAll('button:not(:disabled),[href],select,[tabindex="0"]'),
+      ].filter((el) => el.offsetWidth);
+      if (e.shiftKey && document.activeElement === controls[0]) {
+        e.preventDefault();
+        controls.at(-1).focus();
+      } else if (!e.shiftKey && document.activeElement === controls.at(-1)) {
+        e.preventDefault();
+        controls[0].focus();
+      }
+    }
+  });
+  return { show, close };
 }

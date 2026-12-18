@@ -1,8 +1,10 @@
-"""Browser regression checks. Optional flags can capture README images or target a live URL."""
+"""Browser checks for the study map, guide, charts, reader, exports and deep links."""
 
 import argparse
+import csv
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
 import os
 from pathlib import Path
 from threading import Thread
@@ -10,6 +12,7 @@ from threading import Thread
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
+DOCS = json.loads((ROOT / "data/passages.json").read_text())
 
 
 class QuietServer(SimpleHTTPRequestHandler):
@@ -23,135 +26,205 @@ def visit(page, base, path):
     page.evaluate("document.fonts.ready")
 
 
+def check_reader(page, code):
+    study, key = code.split(".")
+    ref = DOCS[study]["refs"][key]
+    expect(page.locator(".location")).to_have_value(code)
+    expect(page.locator(".sheet")).to_have_attribute("data-page", str(ref["page"]))
+    expect(page.locator(".marked")).to_have_count(len(ref["boxes"]))
+    expect(page.locator(".marked").first).to_be_in_viewport()
+    expect(page.locator(".paper-note")).to_contain_text(ref["title"])
+    expect(page.locator("#source")).to_have_class("tint-" + ref["facet"])
+    assert page.locator(".sheet canvas").evaluate(
+        "c => c.width > 250 && c.height > 300"
+    )
+
+
 def test_app(browser, base, capture):
     page = browser.new_page(
-        viewport={"width": 1440, "height": 940}, reduced_motion="reduce"
+        viewport={"width": 1440, "height": 920}, reduced_motion="reduce"
     )
-    page.set_default_timeout(5000)
+    page.set_default_timeout(12000)
+    expect.set_options(timeout=12000)
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on(
         "response",
-        lambda r: errors.append(f"{r.status} {r.url}") if r.status >= 400 else None,
+        lambda r: (
+            errors.append(str(r.status) + " " + r.url) if r.status >= 400 else None
+        ),
     )
+    page.on("console", lambda m: errors.append(m.text) if m.type == "error" else None)
+
+    def photo(name, full=True):
+        if capture:
+            page.screenshot(path=ROOT / f"docs/{name}.jpg", quality=90, full_page=full)
+
     visit(page, base, "explore")
+    expect(page.locator("nav a")).to_have_count(2)
+    expect(page.locator(".invite")).to_be_visible()
+    page.locator(".invite a").click()
+    for stop in range(1, 6):
+        expect(page.locator(".guide")).to_contain_text(f"{stop} of 5")
+        if stop == 4:
+            page.locator(".result-page .tabs a").last.click()
+            expect(page.locator(".dot strong")).to_have_text(
+                ["27.3%", "6.8%", "58.2%", "16.4%"]
+            )
+        page.locator(".guide .primary").click()
+    expect(page.locator(".guide")).to_have_count(0)
+    page.reload()
     expect(page.locator(".node")).to_have_count(3)
     expect(page.locator(".edge")).to_have_count(3)
-    expect(page.locator(".node[aria-current]")).to_contain_text("Błońska")
+    expect(page.locator(".invite")).to_have_count(0)
     assert page.locator(".illustration").evaluate("img=>img.naturalWidth>0")
-    if capture:
-        page.screenshot(path=ROOT / "docs/explore.jpg", quality=92, full_page=True)
-    for name in ["brandner", "beggel", "blonska"]:
-        page.locator(f"[data-study={name}]").click()
-        expect(page.locator(".node[aria-current]")).to_have_attribute(
-            "data-study", name
-        )
-        for key in ["O", "C", "E", "H"]:
-            btn = page.locator(f"[data-facet={key}]")
-            btn.focus()
+    photo("explore")
+    for study, doc in DOCS.items():
+        page.locator(f'[data-study="{study}"]').click()
+        expect(page.locator(".facet")).to_have_count(4)
+        if study == "brandner":
+            photo("study")
+        for facet in "HOCE":
+            cite = page.locator(f"#facet-{facet} .cite").first
+            cite.focus()
             page.keyboard.press("Enter")
-            cite = page.locator(f"#facet-{key} .cite")
-            cite.click()
-            expect(page.locator("dialog")).to_be_visible()
-            expect(page.locator("dialog .locators li").first).to_be_visible()
-            expect(page.locator("dialog .reference a")).to_have_attribute(
-                "target", "_blank"
-            )
+            check_reader(page, cite.get_attribute("data-source"))
+            if study == "brandner" and facet == "C":
+                photo("reader", False)
+                page.reload()
+                check_reader(page, "brandner.site")
+                page.locator("[data-next]").click()
+                expect(page.locator(".sheet")).to_have_attribute("data-page", "4")
+                expect(page.locator(".marked")).to_have_count(0)
+                page.locator("[data-return]").click()
+                check_reader(page, "brandner.site")
+                page.locator("[data-in]").click()
+                expect(page.locator("[data-zoom]")).to_have_text("200%")
+                page.locator("[data-zoom]").click()
+                expect(page.locator("[data-zoom]")).to_have_text("100%")
             page.keyboard.press("Escape")
             expect(cite).to_be_focused()
-    page.locator(".edge-0").click()
-    expect(page.locator("h1")).to_contain_text("Who benefits")
-    page.locator("[data-highlight]").click()
-    expect(page.locator(".highlight")).to_have_count(2)
-    page.reload()
-    expect(page.locator(".highlight")).to_have_count(2)
-    if capture:
-        page.screenshot(path=ROOT / "docs/compare.jpg", quality=90, full_page=True)
-    for pair in ["brandner/blonska", "brandner/beggel", "all"]:
-        page.locator(f'.pairs a[href*="{pair}"]').click()
-        expect(page.locator(".comparison .cite")).to_have_count(
-            12 if pair == "all" else 8
-        )
-    page.locator('header a[href="#/evidence"]').click()
-    expect(page.locator(".matrix-row button")).to_have_count(15)
-    for button in page.locator(".matrix-row button").all():
-        button.click()
-        expect(page.locator("dialog .callout")).to_be_visible()
-        page.keyboard.press("Escape")
-    page.locator('.toolbar a[href*="beggel"]').click()
-    expect(page.locator(".bar b")).to_have_text(["27.3%", "8.6%", "58.2%", "37.0%"])
-    if capture:
-        page.screenshot(path=ROOT / "docs/evidence.jpg", quality=90, full_page=True)
-    page.get_by_text("Compare species", exact=True).click()
-    expect(page.locator(".bar b")).to_have_text(["27.3%", "6.8%", "58.2%", "16.4%"])
-    page.locator("summary").first.click()
-    expect(page.locator("table")).to_contain_text("18.2")
-    page.go_back()
-    expect(page.locator(".bar b").nth(1)).to_have_text("8.6%")
-    page.locator('.toolbar a[href*="blonska"]').click()
-    page.get_by_text("Mass change · g", exact=True).click()
-    expect(page.locator(".metric")).to_contain_text("38.91")
-    page.locator('.toolbar a[href*="brandner"]').click()
-    expect(page.locator(".bar b")).to_have_text(["92%", "93%"])
-    page.get_by_text("All prey", exact=True).click()
-    expect(page.locator(".thresholds")).to_contain_text(">45%")
-    page.locator('header a[href="#/methods"]').click()
-    page.locator("details").first.locator("summary").click()
-    expect(page.locator(".counts")).to_contain_text("(47)")
-    page.locator("header .btn").click()
-    for i in range(1, 5):
-        expect(page.locator(".guide .kicker")).to_contain_text(f"{i} of 4")
-        if i == 3:
-            page.get_by_text("Compare species", exact=True).click()
-            expect(page.locator(".bar b").nth(1)).to_have_text("6.8%")
-        page.locator(".guide .primary").click()
-    expect(page.locator(".matrix")).to_be_visible()
-    page.locator("header .btn").click()
-    page.locator("[data-exit]").click()
-    expect(page.locator(".guide")).to_have_count(0)
-    visit(page, base, "compare/missing")
-    expect(page.locator(".study-map")).to_be_visible()
+        page.locator(".facet .cite").first.click()
+        for key in doc["refs"]:
+            code = study + "." + key
+            page.locator(".location").select_option(code)
+            check_reader(page, code)
+            if code == "blonska.questions":
+                page.locator("[data-continue]").click()
+                expect(page.locator(".marked").last).to_be_in_viewport()
+        page.locator("[data-close]").click()
+        page.locator(".trail a").first.click()
+        print(study, "verified", len(doc["refs"]), "locations", flush=True)
 
-    for width in [320, 360, 390, 768, 1024, 1100, 1440]:
+    for i in range(3):
+        page.locator(f".edge-{i}").click()
+        expect(page.locator(".compare-side")).to_have_count(2)
+        expect(page.locator(".finding")).to_have_count(4)
+        if i == 0:
+            photo("compare")
+        page.locator(".trail a").last.click()
+        expect(page.locator("tbody tr")).to_have_count(4)
+        expect(page.locator("thead th")).to_have_count(3)
+        visit(page, base, "explore")
+    page.locator(".map-head a").click()
+    expect(page.locator("thead th")).to_have_count(4)
+    with page.expect_download() as save:
+        page.locator("[data-export]").click()
+    with save.value.path().open(encoding="utf-8-sig", newline="") as stream:
+        rows = list(csv.reader(stream))
+        assert len(rows) == 10 and all(len(r) == 4 for r in rows)
+        assert all("ref=" in s for s in rows[2][1:])
+    page.locator('header a[href="#/evidence"]').click()
+    expect(page.locator("[data-claim]")).to_have_count(15)
+    for button in page.locator(".matrix button").all():
+        button.click()
+        check_reader(page, button.get_attribute("data-source"))
+        if button.get_attribute("data-origin"):
+            expect(page.locator(".paper-note")).to_contain_text(
+                "How we formed this claim"
+            )
+        else:
+            expect(page.locator(".paper-note")).to_contain_text(
+                button.locator(".result").inner_text()
+            )
+        page.keyboard.press("Escape")
+
+    page.locator(".evidence-top a").last.click()
+    expect(page.locator(".dot strong")).to_have_text(
+        ["27.3%", "8.6%", "58.2%", "37.0%"]
+    )
+    photo("evidence")
+    page.locator(".result-page .tabs a").last.click()
+    expect(page.locator(".dot strong")).to_have_text(
+        ["27.3%", "6.8%", "58.2%", "16.4%"]
+    )
+    page.go_back()
+    expect(page.locator(".dot strong").nth(1)).to_have_text("8.6%")
+    visit(page, base, "evidence/blonska")
+    expect(page.locator(".original-plot canvas")).to_be_visible()
+    page.locator(".result-page .tabs a").last.click()
+    expect(page.locator("[data-crop=mass] canvas")).to_be_visible()
+    page.locator(".figure-view").click()
+    check_reader(page, "blonska.mass")
+    page.keyboard.press("Escape")
+    visit(page, base, "evidence/brandner")
+    expect(page.locator(".ring strong")).to_have_text(["92%", "93%"])
+    page.locator(".result-page .tabs a").last.click()
+    expect(page.locator(".bounds")).to_contain_text(">45%")
+    visit(page, base, "compare/missing")
+    expect(page.locator(".map-inner")).to_be_visible()
+
+    for width in [320, 360, 390, 600, 768, 861, 1024, 1280, 1440]:
         page.set_viewport_size({"width": width, "height": 844})
         for path in [
-            "explore/blonska",
-            "compare/all",
+            "explore",
+            "explore/beggel",
             "compare/blonska/beggel",
+            "table/all",
             "evidence/matrix",
             "evidence/beggel",
             "evidence/blonska",
             "evidence/brandner",
-            "methods",
+            "guide/1",
+            "guide/2",
         ]:
             visit(page, base, path)
-            page.wait_for_timeout(60)
+            page.wait_for_timeout(55)
             assert page.evaluate(
-                "document.body.scrollWidth <= document.body.clientWidth + 1"
+                "document.body.scrollWidth <= document.body.clientWidth+1"
             ), (width, path)
-            if path == "explore/blonska" and width == 390:
-                if capture:
-                    page.screenshot(path=ROOT / "docs/mobile.jpg", quality=92)
-                page.locator("[data-study=beggel]").click()
-                expect(page.locator("#details")).to_be_in_viewport()
-                page.locator(".facet-body:visible .cite").click()
-                expect(page.locator("dialog")).to_be_visible()
+            if path == "explore":
+                assert page.locator(".node").evaluate_all(
+                    "nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth+2)"
+                ), width
+                if width == 390:
+                    photo("mobile")
+            if path == "explore/beggel":
+                page.locator('[data-source="beggel.mixed"]').click()
+                check_reader(page, "beggel.mixed")
+                assert page.evaluate(
+                    "document.body.scrollWidth <= document.body.clientWidth+1"
+                ), width
+                assert page.locator("#workspace").evaluate("e=>e.inert") == (
+                    width <= 860
+                )
                 page.keyboard.press("Escape")
-    assert not errors, errors
+    assert not errors, errors[:4]
     page.close()
-    print("All interface, source, chart, navigation and responsive checks passed.")
+    print(
+        "Guide, references, matrix, charts, CSV, deep links and nine screen widths passed."
+    )
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--url", help="Site root with a trailing slash, or file URL")
+    parser.add_argument("--url", help="Site root with a trailing slash")
     parser.add_argument(
         "--screenshots", action="store_true", help="Regenerate docs/*.jpg"
     )
     args = parser.parse_args()
     base = args.url
     if not base:
-        # Bind only to loopback and serve only this repository.
         server = ThreadingHTTPServer(
             ("127.0.0.1", 0), partial(QuietServer, directory=str(ROOT))
         )

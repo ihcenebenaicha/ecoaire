@@ -1,0 +1,766 @@
+{
+  "brandner": {
+    "pages": 19,
+    "refs": {
+      "aim": {
+        "n": 1,
+        "facet": "H",
+        "page": 3,
+        "printed": 3,
+        "title": "Introduction · final paragraph",
+        "note": "The authors ask about invasive prey and propose generalist feeding as a reason for invasion success.",
+        "area": false,
+        "boxes": [
+          [8.549, 11.282, 39.375, 1.413],
+          [8.549, 12.974, 39.365, 1.413],
+          [8.549, 14.659, 39.372, 1.413],
+          [8.549, 16.351, 39.372, 1.413],
+          [8.549, 18.043, 39.363, 1.413],
+          [8.549, 19.728, 39.374, 1.413],
+          [8.549, 21.42, 29.641, 1.413]
+        ]
+      },
+      "resource": {
+        "n": 2,
+        "facet": "H",
+        "page": 15,
+        "printed": 15,
+        "title": "Discussion · invasive prey",
+        "note": "The authors interpret introduced amphipods as a possible source of energy for invading gobies.",
+        "area": false,
+        "boxes": [
+          [52.073, 17.996, 39.378, 1.413],
+          [52.073, 19.688, 39.374, 1.413],
+          [52.073, 21.38, 39.376, 1.413],
+          [52.073, 23.065, 39.375, 1.413]
+        ]
+      },
+      "diet": {
+        "n": 3,
+        "facet": "O",
+        "page": 6,
+        "printed": 6,
+        "title": "Food importance · IFI",
+        "note": "The index combines the frequency of a prey item in guts with its estimated share of the volume.",
+        "area": false,
+        "boxes": [
+          [8.549, 43.328, 39.369, 1.413],
+          [8.549, 45.013, 39.362, 1.413],
+          [8.549, 46.705, 26.617, 1.413],
+          [8.549, 54.736, 39.367, 1.413],
+          [8.549, 56.428, 39.374, 1.413]
+        ]
+      },
+      "river": {
+        "n": 4,
+        "facet": "O",
+        "page": 6,
+        "printed": 6,
+        "title": "Environmental importance · IEI",
+        "note": "The same calculation on bottom samples estimates the food available in the river.",
+        "area": false,
+        "boxes": [
+          [8.549, 61.497, 39.375, 1.413],
+          [8.549, 63.182, 39.371, 1.413],
+          [8.549, 64.874, 39.372, 1.413],
+          [8.549, 66.566, 39.367, 1.413],
+          [8.549, 68.251, 39.377, 1.413],
+          [8.549, 69.944, 13.129, 1.413]
+        ]
+      },
+      "site": {
+        "n": 5,
+        "facet": "C",
+        "page": 3,
+        "printed": 3,
+        "title": "Field sampling · opening paragraph",
+        "note": "Ten upper Danube stretches were sampled during two periods of 2010.",
+        "area": false,
+        "boxes": [
+          [8.549, 33.251, 39.366, 1.413],
+          [8.549, 34.935, 39.37, 1.413],
+          [8.549, 36.628, 39.37, 1.413],
+          [8.549, 38.32, 39.364, 1.413],
+          [8.549, 40.004, 39.377, 1.413],
+          [8.549, 41.697, 39.373, 1.413],
+          [8.549, 43.389, 39.366, 1.413],
+          [8.549, 45.074, 39.376, 1.413]
+        ]
+      },
+      "fish": {
+        "n": 6,
+        "facet": "C",
+        "page": 3,
+        "printed": 3,
+        "title": "Field sampling · fish collection",
+        "note": "The authors collected 235 bighead gobies and 283 round gobies.",
+        "area": false,
+        "boxes": [
+          [8.549, 53.527, 39.371, 1.413],
+          [8.549, 55.212, 39.376, 1.413],
+          [8.549, 56.904, 39.371, 1.413],
+          [8.549, 58.596, 39.377, 1.413]
+        ]
+      },
+      "bottom": {
+        "n": 7,
+        "facet": "C",
+        "page": 3,
+        "printed": 3,
+        "title": "Field sampling · benthic samples",
+        "note": "The 190 bottom samples describe prey availability.",
+        "area": false,
+        "boxes": [
+          [52.073, 46.766, 39.37, 1.413],
+          [52.073, 48.458, 39.374, 1.413],
+          [52.073, 50.143, 39.366, 1.413],
+          [52.072, 51.835, 39.377, 1.413],
+          [52.072, 53.527, 39.37, 1.413]
+        ]
+      },
+      "known": {
+        "n": 8,
+        "facet": "E",
+        "page": 11,
+        "printed": 11,
+        "title": "Results · assigned origins",
+        "note": "The 92% and 93% shares exclude prey of unassigned origin. They measure food importance.",
+        "area": false,
+        "boxes": [
+          [52.073, 39.09, 39.366, 1.413],
+          [52.072, 40.774, 39.37, 1.413],
+          [52.073, 42.467, 39.373, 1.413],
+          [52.073, 44.159, 39.37, 1.413],
+          [52.073, 45.844, 39.375, 1.413],
+          [52.072, 47.536, 39.368, 1.413]
+        ]
+      },
+      "all": {
+        "n": 9,
+        "facet": "E",
+        "page": 11,
+        "printed": 11,
+        "title": "Results · all prey",
+        "note": "With unassigned prey included, the paper gives bounds for the invasive and native shares.",
+        "area": false,
+        "boxes": [
+          [52.072, 27.259, 39.372, 1.413],
+          [52.073, 28.951, 39.373, 1.413],
+          [52.073, 30.636, 39.377, 1.413],
+          [52.073, 32.328, 39.364, 1.413]
+        ]
+      },
+      "selection": {
+        "n": 10,
+        "facet": "E",
+        "page": 11,
+        "printed": 11,
+        "title": "Results · prey selection",
+        "note": "The authors detected no difference by origin between diet and availability.",
+        "area": false,
+        "boxes": [
+          [52.073, 57.674, 39.369, 1.413],
+          [52.073, 59.366, 39.37, 1.413],
+          [52.073, 61.051, 39.374, 1.413],
+          [52.073, 62.743, 39.373, 1.413],
+          [52.073, 64.435, 39.37, 1.413],
+          [52.073, 66.12, 13.093, 1.413]
+        ]
+      },
+      "fig6": {
+        "n": 11,
+        "facet": "E",
+        "page": 12,
+        "printed": 12,
+        "title": "Figure 6 · diet and availability",
+        "note": "Compare the two gobies with the river sample in each group. This figure includes unassigned prey.",
+        "area": true,
+        "boxes": [[51.729, 7.191, 40.579, 29.443]]
+      },
+      "limits": {
+        "n": 12,
+        "facet": "E",
+        "page": 15,
+        "printed": 15,
+        "title": "Discussion · food supply",
+        "note": "The authors also consider changes in river conditions that could favor both predator and prey.",
+        "area": false,
+        "boxes": [
+          [52.072, 70.381, 39.377, 1.413],
+          [52.072, 72.074, 39.376, 1.413],
+          [52.072, 73.758, 39.388, 1.413],
+          [52.072, 75.45, 39.373, 1.413],
+          [52.072, 77.143, 39.39, 1.413],
+          [52.072, 78.827, 39.387, 1.413],
+          [52.072, 80.52, 39.373, 1.413],
+          [52.072, 82.212, 39.394, 1.413],
+          [52.072, 83.896, 39.376, 1.413],
+          [52.072, 85.589, 36.202, 1.413]
+        ]
+      }
+    }
+  },
+  "blonska": {
+    "pages": 9,
+    "refs": {
+      "aim": {
+        "n": 1,
+        "facet": "H",
+        "page": 1,
+        "printed": 2187,
+        "title": "Summary · point 2",
+        "note": "The authors predict an effect of prey origin on preference and growth without specifying the direction.",
+        "area": false,
+        "boxes": [
+          [18.81, 34.382, 70.281, 1.264],
+          [18.81, 36.034, 67.856, 1.264],
+          [18.81, 37.686, 72.953, 1.264],
+          [18.81, 39.346, 71.608, 1.264],
+          [18.81, 40.998, 71.992, 1.264],
+          [18.81, 42.657, 4.616, 1.264]
+        ]
+      },
+      "questions": {
+        "n": 2,
+        "facet": "H",
+        "page": 2,
+        "printed": 2188,
+        "title": "Introduction · questions i and ii",
+        "note": "The authors ask whether prey from the same region are preferred or more profitable. The second question continues in the right column.",
+        "area": false,
+        "boxes": [
+          [8.238, 86.316, 40.952, 1.264],
+          [8.238, 87.976, 40.949, 1.264],
+          [8.238, 89.628, 40.952, 1.264],
+          [52.286, 6.86, 40.951, 1.264],
+          [52.286, 8.512, 9.645, 1.264]
+        ]
+      },
+      "choice": {
+        "n": 3,
+        "facet": "O",
+        "page": 3,
+        "printed": 2189,
+        "title": "Experiment 1 · live prey",
+        "note": "Ten of each species were offered. The researchers counted prey eaten after three hours.",
+        "area": false,
+        "boxes": [
+          [8.352, 44.933, 39.357, 1.264],
+          [6.762, 46.585, 40.953, 1.264],
+          [6.762, 48.244, 40.948, 1.264],
+          [6.762, 49.897, 40.959, 1.264],
+          [6.762, 51.556, 40.961, 1.264],
+          [6.762, 53.208, 40.957, 1.264],
+          [6.762, 54.868, 40.957, 1.264],
+          [6.762, 56.52, 40.965, 1.264],
+          [6.762, 58.179, 40.948, 1.264]
+        ]
+      },
+      "diet": {
+        "n": 4,
+        "facet": "O",
+        "page": 3,
+        "printed": 2189,
+        "title": "Experiment 3 · three diets",
+        "note": "Two gammarids and chironomid larvae supplied the three diets.",
+        "area": false,
+        "boxes": [
+          [50.81, 53.208, 40.949, 1.264],
+          [50.81, 54.867, 40.948, 1.264],
+          [50.81, 56.519, 40.951, 1.264],
+          [50.81, 58.179, 40.953, 1.264]
+        ]
+      },
+      "growth": {
+        "n": 5,
+        "facet": "O",
+        "page": 3,
+        "printed": 2189,
+        "title": "Experiment 3 · measurement",
+        "note": "The team measured and weighed each fish before and after four weeks. Each diet began with 24 fish.",
+        "area": false,
+        "boxes": [
+          [50.81, 69.766, 40.945, 1.264],
+          [50.81, 71.418, 40.953, 1.264],
+          [50.81, 73.077, 40.949, 1.264],
+          [50.81, 74.729, 40.947, 1.264],
+          [50.81, 76.389, 40.951, 1.264],
+          [50.81, 78.041, 40.951, 1.264],
+          [50.81, 79.693, 40.951, 1.264],
+          [50.81, 81.353, 40.948, 1.264],
+          [50.81, 83.005, 40.948, 1.264],
+          [50.81, 84.664, 40.946, 1.264],
+          [50.81, 86.316, 40.953, 1.264],
+          [50.81, 87.976, 40.956, 1.264]
+        ]
+      },
+      "survivors": {
+        "n": 6,
+        "facet": "O",
+        "page": 4,
+        "printed": 2190,
+        "title": "Experiment 3 · inclusion",
+        "note": "Only survivors entered the growth analysis. The three groups retained 14, 15 and 18 fish, respectively.",
+        "area": false,
+        "boxes": [
+          [8.238, 6.86, 40.946, 1.264],
+          [8.238, 8.513, 40.948, 1.264],
+          [8.238, 10.172, 40.951, 1.264],
+          [8.238, 11.824, 40.952, 1.264],
+          [8.238, 13.476, 40.953, 1.264],
+          [8.238, 15.136, 26.138, 1.264]
+        ]
+      },
+      "fish": {
+        "n": 7,
+        "facet": "C",
+        "page": 2,
+        "printed": 2188,
+        "title": "Study animals · racer goby",
+        "note": "Racer gobies came from Włocławek Reservoir on the lower Vistula in Poland.",
+        "area": false,
+        "boxes": [
+          [52.286, 18.447, 40.955, 1.264],
+          [52.286, 20.1, 40.949, 1.264],
+          [52.286, 21.759, 40.952, 1.264],
+          [52.286, 23.411, 40.951, 1.264],
+          [52.286, 25.071, 40.955, 1.264]
+        ]
+      },
+      "tank": {
+        "n": 8,
+        "facet": "C",
+        "page": 3,
+        "printed": 2189,
+        "title": "Experiment 3 · tank conditions",
+        "note": "Growth trials ran in July 2014 at 22–24 °C.",
+        "area": false,
+        "boxes": [
+          [68.133, 46.585, 23.629, 1.264],
+          [50.81, 48.244, 40.951, 1.264],
+          [50.81, 49.896, 40.948, 1.264],
+          [50.81, 51.556, 40.951, 1.264],
+          [50.81, 53.208, 40.949, 1.264]
+        ]
+      },
+      "prey": {
+        "n": 9,
+        "facet": "C",
+        "page": 1,
+        "printed": 2187,
+        "title": "Summary · prey species",
+        "note": "G. fossarum was native. D. villosus and P. robustoides were introduced.",
+        "area": false,
+        "boxes": [
+          [18.81, 34.382, 70.281, 1.264],
+          [18.81, 36.034, 67.856, 1.264],
+          [18.81, 37.686, 72.953, 1.264]
+        ]
+      },
+      "preference": {
+        "n": 10,
+        "facet": "E",
+        "page": 4,
+        "printed": 2190,
+        "title": "Experiment 1 · prey preference",
+        "note": "The native gammarid was preferred in both native–invasive pairings.",
+        "area": false,
+        "boxes": [
+          [53.876, 54.868, 39.365, 1.264],
+          [52.286, 56.52, 40.951, 1.264],
+          [52.286, 58.179, 40.945, 1.264],
+          [52.286, 59.831, 40.955, 1.264]
+        ]
+      },
+      "table1": {
+        "n": 11,
+        "facet": "E",
+        "page": 4,
+        "printed": 2190,
+        "title": "Table 1 · prey species effects",
+        "note": "The species effects for the two native–invasive pairings are reported separately.",
+        "area": true,
+        "boxes": [[7.895, 66.977, 86.011, 18.789]]
+      },
+      "fig1": {
+        "n": 12,
+        "facet": "E",
+        "page": 5,
+        "printed": 2191,
+        "title": "Figure 1 · prey consumed",
+        "note": "Panels b and c show comparisons with native G. fossarum. Panel a compares the two invaders.",
+        "area": true,
+        "boxes": [[6.384, 6.519, 41.325, 70.556]]
+      },
+      "length": {
+        "n": 13,
+        "facet": "E",
+        "page": 5,
+        "printed": 2191,
+        "title": "Figure 2a · length gain",
+        "note": "All three diets show some length gain. The native diet has a larger mean gain than D. villosus.",
+        "area": true,
+        "boxes": [[55.94, 6.647, 31.078, 22.624]]
+      },
+      "mass": {
+        "n": 14,
+        "facet": "E",
+        "page": 5,
+        "printed": 2191,
+        "title": "Figure 2b · mass change",
+        "note": "The mean change falls below zero on the D. villosus diet. The native diet shows a gain.",
+        "area": true,
+        "boxes": [[55.94, 29.91, 31.078, 27.225]]
+      },
+      "tests": {
+        "n": 15,
+        "facet": "E",
+        "page": 5,
+        "printed": 2191,
+        "title": "Experiment 3 · F tests",
+        "note": "These are overall tests across three diets. The mass p-value continues onto the next page.",
+        "area": false,
+        "boxes": [
+          [50.81, 87.977, 40.953, 1.264],
+          [50.81, 89.636, 40.956, 1.264]
+        ]
+      },
+      "gains": {
+        "n": 16,
+        "facet": "E",
+        "page": 6,
+        "printed": 2192,
+        "title": "Experiment 3 · results",
+        "note": "The growth comparison favors native prey and chironomid larvae over D. villosus.",
+        "area": false,
+        "boxes": [
+          [8.238, 6.86, 40.95, 1.264],
+          [8.238, 8.513, 40.948, 1.264],
+          [8.238, 10.172, 40.949, 1.264],
+          [8.238, 11.824, 38.541, 1.264]
+        ]
+      },
+      "loss": {
+        "n": 17,
+        "facet": "E",
+        "page": 7,
+        "printed": 2193,
+        "title": "Discussion · weight loss",
+        "note": "The authors discuss the small length gain and weight loss on the invasive diet.",
+        "area": false,
+        "boxes": [
+          [6.762, 10.172, 40.951, 1.264],
+          [6.762, 11.824, 40.951, 1.264],
+          [6.762, 13.476, 40.95, 1.264],
+          [6.762, 15.136, 40.947, 1.264],
+          [6.762, 16.788, 40.952, 1.264]
+        ]
+      },
+      "limits": {
+        "n": 18,
+        "facet": "E",
+        "page": 7,
+        "printed": 2193,
+        "title": "Discussion · limits",
+        "note": "The authors question a dietary benefit here and leave the community-level hypothesis open.",
+        "area": false,
+        "boxes": [
+          [50.809, 23.411, 40.946, 1.264],
+          [50.809, 25.071, 40.953, 1.264],
+          [50.809, 26.723, 40.951, 1.264],
+          [50.809, 28.382, 40.949, 1.264],
+          [50.809, 30.034, 40.949, 1.264],
+          [50.809, 31.686, 40.944, 1.264],
+          [50.809, 33.346, 40.951, 1.264]
+        ]
+      },
+      "caption": {
+        "n": 19,
+        "facet": "E",
+        "page": 5,
+        "printed": 2191,
+        "title": "Figure 2 · caption",
+        "note": "The authors report mean growth with standard errors. Letters identify the diet comparisons.",
+        "area": false,
+        "boxes": [
+          [50.81, 58.508, 38.297, 1.065],
+          [50.81, 59.842, 40.736, 1.065],
+          [50.81, 61.182, 39.249, 1.065],
+          [50.81, 62.515, 37.945, 1.065]
+        ]
+      }
+    }
+  },
+  "beggel": {
+    "pages": 13,
+    "refs": {
+      "choice": {
+        "n": 1,
+        "facet": "H",
+        "page": 2,
+        "printed": 2,
+        "title": "Background · hypothesis i",
+        "note": "The first prediction concerns a preference for indigenous amphipods.",
+        "area": false,
+        "boxes": [
+          [52.534, 41.451, 38.327, 1.295],
+          [51.19, 42.967, 39.286, 1.295],
+          [51.19, 44.489, 39.672, 1.295]
+        ]
+      },
+      "risk": {
+        "n": 2,
+        "facet": "H",
+        "page": 2,
+        "printed": 2,
+        "title": "Background · hypothesis ii",
+        "note": "The second prediction concerns an increase in the native amphipod’s risk when the invasive amphipod is present.",
+        "area": false,
+        "boxes": [
+          [51.19, 46.006, 39.678, 1.295],
+          [51.19, 47.522, 39.67, 1.295],
+          [51.19, 49.039, 39.677, 1.295],
+          [51.19, 50.556, 10.258, 1.295]
+        ]
+      },
+      "groups": {
+        "n": 3,
+        "facet": "O",
+        "page": 3,
+        "printed": 3,
+        "title": "Predation experiments · groups",
+        "note": "There were 40 prey per aquarium. In mixed trials, 20 were native and 20 invasive. The charts use the matched size class.",
+        "area": false,
+        "boxes": [
+          [51.19, 82.055, 39.286, 1.295],
+          [51.19, 83.573, 39.667, 1.295],
+          [51.19, 85.09, 39.669, 1.295],
+          [51.19, 86.607, 39.673, 1.295],
+          [51.19, 88.123, 39.286, 1.295],
+          [51.19, 89.642, 39.672, 1.295]
+        ]
+      },
+      "time": {
+        "n": 4,
+        "facet": "O",
+        "page": 4,
+        "printed": 4,
+        "title": "Predation experiments · duration",
+        "note": "The fish fed for three hours after a one-hour settling period for prey.",
+        "area": false,
+        "boxes": [
+          [9.524, 17.176, 39.669, 1.295],
+          [9.524, 18.693, 39.677, 1.295],
+          [9.524, 20.209, 39.675, 1.295],
+          [9.524, 21.726, 39.67, 1.295],
+          [9.524, 23.243, 39.287, 1.295],
+          [9.524, 24.759, 39.675, 1.295],
+          [9.524, 26.276, 39.673, 1.295],
+          [9.524, 27.793, 39.676, 1.295]
+        ]
+      },
+      "ratio": {
+        "n": 5,
+        "facet": "O",
+        "page": 4,
+        "printed": 4,
+        "title": "Statistical analysis · ratios",
+        "note": "Consumption ratios permit a comparison across prey species and size classes.",
+        "area": false,
+        "boxes": [
+          [51.19, 23.243, 39.286, 1.295],
+          [51.19, 24.764, 39.667, 1.295],
+          [51.19, 26.28, 35.328, 1.295]
+        ]
+      },
+      "fish": {
+        "n": 6,
+        "facet": "C",
+        "page": 2,
+        "printed": 2,
+        "title": "Test species · collection",
+        "note": "The round gobies came from Bad Abbach on the upper Danube in Germany.",
+        "area": false,
+        "boxes": [
+          [51.19, 56.627, 39.286, 1.295],
+          [51.19, 58.145, 39.667, 1.295],
+          [51.19, 59.662, 39.286, 1.295]
+        ]
+      },
+      "dates": {
+        "n": 7,
+        "facet": "C",
+        "page": 3,
+        "printed": 3,
+        "title": "Test species · dates",
+        "note": "Collection and testing took place in August and September 2012.",
+        "area": false,
+        "boxes": [
+          [9.524, 35.384, 39.286, 1.295],
+          [9.524, 36.902, 39.669, 1.295],
+          [9.524, 38.419, 3.681, 1.295]
+        ]
+      },
+      "shelter": {
+        "n": 8,
+        "facet": "C",
+        "page": 3,
+        "printed": 3,
+        "title": "Test conditions · shelter",
+        "note": "Pebbles provided shelter for amphipods in one treatment. Both treatments included a clay tube for the goby.",
+        "area": false,
+        "boxes": [
+          [9.523, 59.66, 39.675, 1.295],
+          [9.523, 61.177, 39.287, 1.295],
+          [9.524, 62.697, 39.674, 1.295],
+          [9.524, 64.213, 39.677, 1.295],
+          [9.524, 65.73, 39.286, 1.295]
+        ]
+      },
+      "species": {
+        "n": 9,
+        "facet": "E",
+        "page": 7,
+        "printed": 7,
+        "title": "Mixed trials · preference",
+        "note": "The goby preferred native G. pulex in mixed tanks. The numerical comparisons follow on page 8.",
+        "area": false,
+        "boxes": [
+          [51.19, 85.292, 39.675, 1.295],
+          [51.19, 86.809, 39.286, 1.295],
+          [51.19, 88.327, 39.671, 1.295],
+          [51.19, 89.844, 39.672, 1.295]
+        ]
+      },
+      "mixed": {
+        "n": 10,
+        "facet": "E",
+        "page": 6,
+        "printed": 6,
+        "title": "Results · with shelter",
+        "note": "With pebbles, 27.3% of native prey were eaten in mixed trials versus 8.6% in native-only trials.",
+        "area": false,
+        "boxes": [
+          [9.522, 82.772, 39.673, 1.295],
+          [9.522, 84.289, 39.669, 1.295],
+          [9.522, 85.808, 39.287, 1.295],
+          [9.524, 87.326, 39.286, 1.295],
+          [9.524, 88.843, 39.675, 1.295],
+          [9.524, 90.36, 16.986, 1.295]
+        ]
+      },
+      "open": {
+        "n": 11,
+        "facet": "E",
+        "page": 6,
+        "printed": 6,
+        "title": "Results · without shelter",
+        "note": "The means were 58.2% and 37.0%. The reported test did not resolve this difference.",
+        "area": false,
+        "boxes": [
+          [9.524, 75.187, 39.669, 1.295],
+          [9.524, 76.703, 39.286, 1.295],
+          [9.524, 78.222, 39.671, 1.295],
+          [9.524, 79.738, 39.671, 1.295],
+          [9.522, 81.255, 39.674, 1.295]
+        ]
+      },
+      "pairOpen": {
+        "n": 12,
+        "facet": "E",
+        "page": 8,
+        "printed": 8,
+        "title": "Mixed trials · without shelter",
+        "note": "Without pebbles, gobies ate 58.2% of native prey and 16.4% of invasive prey in mixed trials.",
+        "area": false,
+        "boxes": [
+          [9.524, 21.729, 39.671, 1.295],
+          [9.524, 23.246, 39.678, 1.295],
+          [9.524, 24.762, 39.669, 1.295],
+          [9.524, 26.279, 39.675, 1.295],
+          [9.524, 27.796, 39.672, 1.295],
+          [9.524, 29.315, 39.674, 1.295]
+        ]
+      },
+      "pairCover": {
+        "n": 13,
+        "facet": "E",
+        "page": 8,
+        "printed": 8,
+        "title": "Mixed trials · with shelter",
+        "note": "With pebbles, gobies ate 27.3% of native prey and 6.8% of invasive prey in mixed trials.",
+        "area": false,
+        "boxes": [
+          [9.524, 33.865, 39.67, 1.295],
+          [9.524, 35.382, 39.677, 1.295],
+          [9.524, 36.899, 39.673, 1.295],
+          [9.524, 38.415, 39.679, 1.295],
+          [9.524, 39.937, 39.673, 1.295],
+          [9.524, 41.454, 11.394, 1.295]
+        ]
+      },
+      "fig2a": {
+        "n": 14,
+        "facet": "E",
+        "page": 7,
+        "printed": 7,
+        "title": "Figure 2a · without shelter",
+        "note": "White boxes show single-species trials. Grey boxes show mixed trials. The app plots the means reported in the text.",
+        "area": true,
+        "boxes": [[9.911, 11.127, 38.47, 30.726]]
+      },
+      "fig2b": {
+        "n": 15,
+        "facet": "E",
+        "page": 7,
+        "printed": 7,
+        "title": "Figure 2b · with shelter",
+        "note": "Compare the first two boxes for native prey across trial types, or the two grey boxes across species.",
+        "area": true,
+        "boxes": [[9.911, 41.979, 38.47, 30.094]]
+      },
+      "table3": {
+        "n": 16,
+        "facet": "E",
+        "page": 6,
+        "printed": 6,
+        "title": "Table 3 · interaction",
+        "note": "The table reports p = 0.016 for the interaction between trial type and shelter.",
+        "area": true,
+        "boxes": [[50.901, 10.748, 40.149, 22.633]]
+      },
+      "interaction": {
+        "n": 17,
+        "facet": "E",
+        "page": 6,
+        "printed": 6,
+        "title": "Results · interaction",
+        "note": "The prose gives p = 0.03 for the interaction. The app preserves both reports.",
+        "area": false,
+        "boxes": [
+          [9.523, 70.635, 39.675, 1.295],
+          [9.523, 72.151, 39.67, 1.295],
+          [9.523, 73.67, 39.672, 1.295],
+          [9.524, 75.187, 39.669, 1.295]
+        ]
+      },
+      "conclusion": {
+        "n": 18,
+        "facet": "E",
+        "page": 11,
+        "printed": 11,
+        "title": "Conclusions · native risk",
+        "note": "The authors interpret feeding and behavior together as increasing risk to native prey.",
+        "area": false,
+        "boxes": [
+          [51.19, 71.799, 39.671, 1.295],
+          [51.19, 73.316, 39.673, 1.295],
+          [51.19, 74.833, 39.667, 1.295],
+          [51.19, 76.35, 39.67, 1.295],
+          [51.19, 77.866, 39.286, 1.295],
+          [51.19, 79.387, 39.286, 1.295]
+        ]
+      }
+    }
+  }
+}
