@@ -102,7 +102,7 @@ function growth(db, state, link) {
  <p class="muted">Bars show means ± standard error. Matching letters indicate no detected difference.${cite(db, 'blonska', 'caption')}</p></div></div>
  <p class="takeaway">${t.reading}${cite(db, 'blonska', length ? 'length' : 'loss')}</p>
  <details class="measure"><summary>Growth and preference tests</summary>
- <p>Overall diet effect on ${t.label.toLowerCase()} · ${test(t)}.${cite(db, 'blonska', 'tests')}${cite(db, 'blonska', 'gains')} Each diet began with 24 fish. Only survivors were analyzed.${cite(db, 'blonska', 'growth')}${cite(db, 'blonska', 'survivors')}</p>
+ <p>Overall diet effect on ${t.label.toLowerCase()} · ${test(t)}.${cite(db, 'blonska', 'tests')}${length ? '' : cite(db, 'blonska', 'massTest')}${cite(db, 'blonska', 'gains')} Each diet began with 24 fish. Only survivors were analyzed.${cite(db, 'blonska', 'growth')}${cite(db, 'blonska', 'survivors')}</p>
  <p>In the separate choice experiment, fish preferred G. fossarum to both invaders. The prey species effects were F = ${r.choice[0].f} against D. villosus and F = ${r.choice[1].f} against P. robustoides.${cite(db, 'blonska', 'table1', 'Table 1')}${cite(db, 'blonska', 'fig1', 'Figure 1')}</p></details>
  ${interpretation(db, 'blonska', 'limits')}</article>`;
 }

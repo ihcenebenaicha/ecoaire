@@ -1,0 +1,956 @@
+{
+  "brandner": [
+    [
+      "aim",
+      "H",
+      3,
+      "Introduction · hypothesis",
+      "The authors explicitly hypothesize that generalist feeding explains much of the invasion success of both gobies.",
+      [[6, 8, "We hypothesize", ""]]
+    ],
+    [
+      "rq1",
+      "H",
+      3,
+      "Introduction · aim ii",
+      "The authors compare prey in fish guts with benthic invertebrates available in the river.",
+      [[1, 4, "(ii)", "gut contents;"]]
+    ],
+    [
+      "rq2",
+      "H",
+      3,
+      "Introduction · aim iii",
+      "The role of prey origin is a research aim. The authors discuss possible facilitation on page 15.",
+      [[4, 6, "(iii)", "seasonalpatterns."]]
+    ],
+    [
+      "diet",
+      "O",
+      6,
+      "Food importance · IFI",
+      "The definition begins at the foot of page 5. The formula combines occurrence in guts and estimated volume.",
+      [
+        [0, 2, "", ""],
+        [9, 10, "with O", "of prey i."]
+      ]
+    ],
+    [
+      "river",
+      "O",
+      6,
+      "Environmental importance · IEI",
+      "The same calculation on bottom samples estimates the food available in the river.",
+      [[13, 18, "As macrobenthos", ""]]
+    ],
+    [
+      "ratio",
+      "O",
+      10,
+      "Results · selectivity ratio",
+      "Figure 4 compares food importance with environmental importance. The diagonal marks proportional use.",
+      [[17, 21, "", "(Fig. 4)."]]
+    ],
+    [
+      "strategy",
+      "O",
+      7,
+      "Statistical analyses · feeding strategy",
+      "The sentence starts on page 6. The plot compares how important each prey is to the fish that ate it with how often it occurs across fish.",
+      [[0, 2, "", ""]]
+    ],
+    [
+      "specific",
+      "O",
+      6,
+      "Statistical analyses · prey-specific importance",
+      "Only fish that ate the prey in question contribute to this index.",
+      [[50, 55, "", ""]]
+    ],
+    [
+      "overlap",
+      "O",
+      6,
+      "Statistical analyses · Schoener’s index",
+      "The authors define the overlap scale and apply it to seasonal diets in Figure 3.",
+      [
+        [19, 22, "", ""],
+        [31, 33, "OD", ""]
+      ]
+    ],
+    [
+      "origin",
+      "O",
+      7,
+      "Statistical analyses · prey origin",
+      "Prey of uncertain origin form a third category in the comparison between diet and availability.",
+      [[25, 32, "Benthic invertebrates", ""]]
+    ],
+    [
+      "fig3",
+      "O",
+      9,
+      "Figure 3 · seasonal diets",
+      "Bar segments show food importance by prey group. The values above the bars give seasonal overlap for each goby.",
+      [44, 55, 503, 283]
+    ],
+    [
+      "fig4",
+      "O",
+      11,
+      "Figure 4 · selection by prey type",
+      "Points above the diagonal indicate disproportionate consumption. Arrows trace seasonal changes.",
+      [47, 55, 263, 466]
+    ],
+    [
+      "fig5",
+      "O",
+      12,
+      "Figure 5 · feeding strategies",
+      "Each panel plots prey-specific importance against frequency of occurrence for one goby species.",
+      [46, 55, 265, 470]
+    ],
+    [
+      "site",
+      "C",
+      3,
+      "Field sampling · opening paragraph",
+      "Ten upper Danube stretches were sampled during two periods of 2010.",
+      [[11, 16, "", "Germany (Fig. 1; Table 1)."]]
+    ],
+    [
+      "distance",
+      "C",
+      3,
+      "Field sampling · river length",
+      "The ten stretches covered about 200 km.",
+      [[16, 18, "Sampling covered", "growth period."]]
+    ],
+    [
+      "map",
+      "C",
+      4,
+      "Figure 1 · sampling sites",
+      "Numbers identify the sampled river stretches in Germany.",
+      [44, 55, 505, 350]
+    ],
+    [
+      "stretches",
+      "C",
+      5,
+      "Table 1 · river stretches",
+      "Sites are ordered from upstream to downstream.",
+      [44, 56, 504, 404]
+    ],
+    [
+      "fish",
+      "C",
+      3,
+      "Field sampling · fish collection",
+      "The authors collected 235 bighead gobies and 283 round gobies.",
+      [[23, 27, "A total number", ""]]
+    ],
+    [
+      "size",
+      "C",
+      3,
+      "Field sampling · size class",
+      "The main diet comparison focuses on fish in the 8–12 cm size class.",
+      [[37, 40, "", "(see, Table 2)."]]
+    ],
+    [
+      "bottom",
+      "C",
+      3,
+      "Field sampling · benthic samples",
+      "The 190 bottom samples describe prey availability.",
+      [[81, 86, "Suction samples", "after capture."]]
+    ],
+    [
+      "authors",
+      "C",
+      1,
+      "Title page · authors",
+      "Brandner, Cerwenka and Geist also co-authored the 2016 study.",
+      [[3, 5, "", ""]]
+    ],
+    [
+      "fig6",
+      "E",
+      12,
+      "Figure 6 · diet and availability",
+      "Compare the two gobies with the river sample in each group. This figure includes unassigned prey.",
+      [283, 53, 505, 270]
+    ],
+    [
+      "season",
+      "E",
+      9,
+      "Results · seasonal overlap",
+      "A lower overlap indicates a larger seasonal change. The round goby showed the greater shift.",
+      [[11, 24, "In", "(OD = 0.85)."]]
+    ],
+    [
+      "generalist",
+      "E",
+      12,
+      "Discussion · generalist feeding",
+      "Both gobies had broad diets. The authors qualify the link to invasion success.",
+      [[13, 16, "As hypothesized", "invasive success."]]
+    ],
+    [
+      "amphipods",
+      "E",
+      12,
+      "Discussion · prey selection",
+      "Both gobies ate more amphipods than expected from their environmental availability.",
+      [[17, 22, "Feeding on", "environmental availability."]]
+    ],
+    [
+      "shift",
+      "E",
+      10,
+      "Results · seasonal response",
+      "Round goby diets tracked changes in availability more closely than bighead goby diets.",
+      [
+        [21, 24, "Even when", "Fig. 4a."],
+        [45, 49, "", "diagonal line."]
+      ]
+    ],
+    [
+      "known",
+      "E",
+      11,
+      "Results · assigned origins",
+      "The 92% and 93% shares exclude prey of unassigned origin. They measure food importance.",
+      [[28, 33, "Considering taxa", "invertebrates (IFI = 92%)."]]
+    ],
+    [
+      "all",
+      "E",
+      11,
+      "Results · all prey",
+      "With unassigned prey included, the paper gives bounds for the invasive and native shares.",
+      [[15, 18, "", "5%)."]]
+    ],
+    [
+      "selection",
+      "E",
+      11,
+      "Results · prey selection",
+      "The authors detected no difference by origin between diet and availability.",
+      [[39, 49, "Food resources", ""]]
+    ],
+    [
+      "resource",
+      "E",
+      15,
+      "Discussion · invasive prey",
+      "The authors interpret introduced amphipods as a possible source of energy for invading gobies.",
+      [[54, 57, "Amphipods, especially", "ongoing invasion."]]
+    ],
+    [
+      "limits",
+      "E",
+      15,
+      "Discussion · food supply",
+      "The authors also consider changes in river conditions that could favor both predator and prey.",
+      [[85, 91, "However, given", "prey and predator."]]
+    ]
+  ],
+  "blonska": [
+    [
+      "aim",
+      "H",
+      1,
+      "Summary · point 2",
+      "The authors predict an effect of prey origin on preference and growth without specifying the direction.",
+      [[14, 17, "We hy-", ""]]
+    ],
+    [
+      "questions",
+      "H",
+      2,
+      "Introduction · questions i and ii",
+      "The authors ask whether prey from the same region are preferred or more profitable. The second question continues in the right column.",
+      [[55, 59, "(i)", ""]]
+    ],
+    [
+      "rq1",
+      "H",
+      2,
+      "Introduction · question i",
+      "This question asks whether the goby prefers familiar prey from its region of origin.",
+      [[55, 57, "(i)", "novel prey?"]]
+    ],
+    [
+      "rq2",
+      "H",
+      2,
+      "Introduction · question ii",
+      "The profitability question continues at the top of the right column. Growth provides the test.",
+      [[57, 59, "(ii)", ""]]
+    ],
+    [
+      "choice",
+      "O",
+      3,
+      "Experiment 1 · live prey",
+      "Ten of each species were offered. The researchers counted prey eaten after three hours.",
+      [[45, 51, "", "viving gammarids."]]
+    ],
+    [
+      "cues",
+      "O",
+      3,
+      "Experiment 2 · time in each arm",
+      "The researchers compared the percentage of time a fish spent in each arm of the Y-maze.",
+      [[88, 93, "", ""]]
+    ],
+    [
+      "duration",
+      "O",
+      3,
+      "Experiment 2 · observation period",
+      "Each trial included ten minutes of acclimation and 110 minutes of observation.",
+      [[80, 81, "Each trial", ""]]
+    ],
+    [
+      "diet",
+      "O",
+      3,
+      "Experiment 3 · three diets",
+      "Two gammarids and chironomid larvae supplied the three diets.",
+      [[101, 103, "We selected", "living chironomid larvae."]]
+    ],
+    [
+      "growth",
+      "O",
+      3,
+      "Experiment 3 · measurement",
+      "The team measured and weighed each fish before and after four weeks. Each diet began with 24 fish.",
+      [
+        [114, 119, "Racer gobies", "mental tanks."],
+        [120, 121, "We ran", "4 weeks."],
+        [125, 127, "At the end", ""]
+      ]
+    ],
+    [
+      "survivors",
+      "O",
+      4,
+      "Experiment 3 · inclusion",
+      "Only survivors entered the growth analysis. The three groups retained 14, 15 and 18 fish, respectively.",
+      [[0, 5, "", ""]]
+    ],
+    [
+      "force",
+      "O",
+      4,
+      "Methods · exoskeleton durability",
+      "The researchers measured puncture force and accounted for body length when comparing prey species.",
+      [
+        [7, 10, "", "body wall."],
+        [13, 24, "", ""]
+      ]
+    ],
+    [
+      "components",
+      "O",
+      4,
+      "Methods · food composition",
+      "The chemical analyses measured inorganic material, calcium and protein.",
+      [[27, 29, "", "in their bodies."]]
+    ],
+    [
+      "fig3",
+      "O",
+      6,
+      "Figure 3 · puncture force",
+      "The graph relates puncture force in newtons to body length for each gammarid species.",
+      [46, 345, 294, 543]
+    ],
+    [
+      "table2",
+      "O",
+      6,
+      "Table 2 · prey composition",
+      "The last column reports protein concentration for the three diets used in the growth trial.",
+      [46, 615, 295, 715]
+    ],
+    [
+      "fish",
+      "C",
+      2,
+      "Study animals · racer goby",
+      "Racer gobies came from Włocławek Reservoir on the lower Vistula in Poland.",
+      [[62, 70, "", "360N)."]]
+    ],
+    [
+      "prey",
+      "C",
+      1,
+      "Summary · prey species",
+      "G. fossarum was native. D. villosus and P. robustoides were introduced.",
+      [[12, 14, "", "robustoides."]]
+    ],
+    [
+      "habitats",
+      "C",
+      2,
+      "Study animals · prey collection",
+      "The two invasive prey co-occurred with the goby. The native prey came from a stream without invasive gobies.",
+      [[83, 90, "", "gobies were present."]]
+    ],
+    [
+      "pairs",
+      "C",
+      2,
+      "Experiment 1 · pairings and replication",
+      "The three pairings and treatments are introduced here. The description of the first treatment continues on page 2189.",
+      [[102, 116, "", ""]]
+    ],
+    [
+      "treatments",
+      "C",
+      3,
+      "Experiment 1 · shelter and mobility",
+      "The first treatment provided refuges. The other treatments removed the substrate or immobilized the prey.",
+      [[9, 18, "In the second treatment", "prey behaviour."]]
+    ],
+    [
+      "maze",
+      "C",
+      3,
+      "Experiment 2 · Y-maze",
+      "Water carried prey cues in darkness. Researchers tested all three pairings.",
+      [
+        [65, 69, "Gravitational inflow", ""],
+        [73, 77, "We tested", ""]
+      ]
+    ],
+    [
+      "tank",
+      "C",
+      3,
+      "Experiment 3 · tank conditions",
+      "Growth trials ran in July 2014 at 22–24 °C.",
+      [[96, 101, "", "trials were conducted)."]]
+    ],
+    [
+      "ration",
+      "C",
+      3,
+      "Experiment 3 · daily ration",
+      "Each fish received approximately 0.4 g of prey by wet weight each day.",
+      [[121, 125, "We fed", "ces."]]
+    ],
+    [
+      "preference",
+      "E",
+      4,
+      "Experiment 1 · prey preference",
+      "The native gammarid was preferred in both native–invasive pairings.",
+      [[70, 73, "", "tions, Table 1)."]]
+    ],
+    [
+      "table1",
+      "E",
+      4,
+      "Table 1 · prey species effects",
+      "The species effects for the two native–invasive pairings are reported separately.",
+      [47, 524, 559, 665]
+    ],
+    [
+      "fig1",
+      "E",
+      5,
+      "Figure 1 · prey consumed",
+      "Panels b and c show comparisons with native G. fossarum. Panel a compares the two invaders.",
+      [38, 51, 284, 603]
+    ],
+    [
+      "noCue",
+      "E",
+      5,
+      "Experiment 2 · chemical cues",
+      "The three paired tests found no significant preference for the waterborne cues of either species.",
+      [[5, 10, "", ""]]
+    ],
+    [
+      "length",
+      "E",
+      5,
+      "Figure 2a · length gain",
+      "All three diets show some length gain. The native diet has a larger mean gain than D. villosus.",
+      [333, 52, 518, 229]
+    ],
+    [
+      "mass",
+      "E",
+      5,
+      "Figure 2b · mass change",
+      "The mean change falls below zero on the D. villosus diet. The native diet shows a gain.",
+      [333, 234, 518, 447]
+    ],
+    [
+      "tests",
+      "E",
+      5,
+      "Experiment 3 · F tests",
+      "These are overall tests across three diets. The mass p-value continues onto the next page.",
+      [[13, 18, "", ""]]
+    ],
+    [
+      "gains",
+      "E",
+      6,
+      "Experiment 3 · results",
+      "The growth comparison favors native prey and chironomid larvae over D. villosus. The line just before this sentence completes the mass test on page 2191.",
+      [[0, 3, "The", ""]]
+    ],
+    [
+      "loss",
+      "E",
+      7,
+      "Discussion · weight loss",
+      "The authors discuss the small length gain and weight loss on the invasive diet.",
+      [[2, 6, "The harder", "higher in this species."]]
+    ],
+    [
+      "caption",
+      "E",
+      5,
+      "Figure 2 · caption",
+      "The authors report mean growth with standard errors. Letters identify the diet comparisons.",
+      [[123, 126, "", ""]]
+    ],
+    [
+      "shell",
+      "E",
+      6,
+      "Results · exoskeleton durability",
+      "D. villosus had the strongest exoskeleton after accounting for size.",
+      [[9, 19, "The durability", ""]]
+    ],
+    [
+      "contact",
+      "E",
+      6,
+      "Discussion · physical contact",
+      "The authors interpret the immobilized-prey and chemical-cue tests as evidence for assessment during contact.",
+      [[55, 58, "However, the fish", ""]]
+    ],
+    [
+      "abundance",
+      "E",
+      7,
+      "Discussion · field abundance",
+      "Błońska and colleagues cite Brandner and suggest that abundance could explain the field diets.",
+      [[37, 46, "However, benthic", "preferences for them."]]
+    ],
+    [
+      "limits",
+      "E",
+      7,
+      "Discussion · limits",
+      "The authors question a dietary benefit here and leave the community-level hypothesis open.",
+      [[85, 91, "However, our", "Caspian community."]]
+    ],
+    [
+      "massTest",
+      "E",
+      6,
+      "Experiment 3 · mass test, continued",
+      "The p-value at the top of this page completes the overall mass test on page 2191.",
+      [[0, 0, "", "particular prey."]]
+    ]
+  ],
+  "beggel": [
+    [
+      "choice",
+      "H",
+      2,
+      "Background · hypothesis i",
+      "The authors predict preferential predation on native amphipods and propose a link to declines in nature.",
+      [[74, 76, "", "declines in nature,"]]
+    ],
+    [
+      "risk",
+      "H",
+      2,
+      "Background · hypothesis ii",
+      "The second hypothesis combines a prediction about native prey risk with two proposed mechanisms.",
+      [[77, 80, "", ""]]
+    ],
+    [
+      "competition",
+      "H",
+      2,
+      "Background · hypothesis ii, competition",
+      "H2a labels the first proposed mechanism within the second hypothesis.",
+      [[78, 78, "interference", "competition"]]
+    ],
+    [
+      "avoidance",
+      "H",
+      2,
+      "Background · hypothesis ii, avoidance",
+      "H2b labels the second proposed mechanism. The authors invoke a shared geographical origin.",
+      [[78, 80, "a more effective", ""]]
+    ],
+    [
+      "rq1",
+      "H",
+      2,
+      "Background · goal i",
+      "We restate the first research goal as a question about prey preference.",
+      [[67, 69, "(i)", "amphipod species,"]]
+    ],
+    [
+      "rq2",
+      "H",
+      2,
+      "Background · goal ii",
+      "The authors ask whether the two amphipods interact.",
+      [[69, 70, "(ii)", "native G. pulex,"]]
+    ],
+    [
+      "rq3",
+      "H",
+      2,
+      "Background · goal iii",
+      "The final research goal links interactions to predation and possible displacement.",
+      [[70, 73, "(iii)", ""]]
+    ],
+    [
+      "groups",
+      "O",
+      3,
+      "Predation experiments · groups",
+      "There were 40 prey per aquarium. In mixed trials, 20 were native and 20 invasive. The charts use the matched size class.",
+      [[84, 86, "Aquaria were", "(mixed species trial)."]]
+    ],
+    [
+      "time",
+      "O",
+      4,
+      "Predation experiments · duration",
+      "The fish fed for three hours after a one-hour settling period for prey.",
+      [[5, 8, "", "duration of each trial was 3 h."]]
+    ],
+    [
+      "ratio",
+      "O",
+      4,
+      "Statistical analysis · ratios",
+      "Consumption ratios permit a comparison across prey species and size classes.",
+      [[60, 62, "For the comparison", ""]]
+    ],
+    [
+      "counts",
+      "O",
+      4,
+      "Predation experiments · prey counts",
+      "Researchers identified prey in gut contents and counted amphipods remaining in the aquarium.",
+      [
+        [10, 13, "These short-", ""],
+        [15, 17, "The", "were counted."]
+      ]
+    ],
+    [
+      "alpha",
+      "O",
+      4,
+      "Data analysis · Manly’s α",
+      "Tests used α with 0.5 as the neutral value. The authors transformed it for display in Figure 4, where zero is neutral.",
+      [
+        [63, 65, "", ""],
+        [79, 88, "Differences", ""]
+      ]
+    ],
+    [
+      "comparison",
+      "O",
+      5,
+      "Data analysis · native risk",
+      "The authors compared single-species and mixed trials separately within each shelter condition.",
+      [[23, 25, "Subsequently", "substratum separately."]]
+    ],
+    [
+      "mortality",
+      "O",
+      3,
+      "Methods · fish-free controls",
+      "These trials address mortality without the goby, including predation by other amphipods.",
+      [[59, 62, "", "(IGP, [32])."]]
+    ],
+    [
+      "swim",
+      "O",
+      4,
+      "Methods · swimming activity",
+      "The team photographed single-species tanks once per minute before and after the predator arrived.",
+      [[35, 44, "A sin-", ""]]
+    ],
+    [
+      "sizeTrial",
+      "O",
+      3,
+      "Predation experiments · size classes",
+      "Mixed trials paired small native prey with invasive prey of the same or a larger size class. The sentence continues on page 4.",
+      [[86, 89, "In mixed", ""]]
+    ],
+    [
+      "table2",
+      "O",
+      5,
+      "Table 2 · mortality without fish",
+      "Panel A covers matched sizes. Panel B shows the trials with larger invasive amphipods.",
+      [302, 84, 543, 259]
+    ],
+    [
+      "fig3",
+      "O",
+      8,
+      "Figure 3 · unequal prey sizes",
+      "The grey boxes represent smaller G. pulex and the white boxes larger D. villosus.",
+      [58, 414, 289, 647]
+    ],
+    [
+      "fig4",
+      "O",
+      9,
+      "Figure 4a · matched sizes",
+      "The figure shows transformed electivity. A value above zero indicates preference.",
+      [104, 96, 308, 323]
+    ],
+    [
+      "fig5",
+      "O",
+      10,
+      "Figure 5 · swimming activity",
+      "The two panels show free swimmers before and after adding the goby in separate tanks for each prey species.",
+      [104, 96, 507, 295]
+    ],
+    [
+      "fish",
+      "C",
+      2,
+      "Test species · collection",
+      "The round gobies came from Bad Abbach on the upper Danube in Germany.",
+      [[83, 86, "", "ber 31-7562."]]
+    ],
+    [
+      "length",
+      "C",
+      2,
+      "Test species · goby length",
+      "The researchers chose fish of a size known to feed on amphipods.",
+      [[89, 92, "Specimens with", "pods [7]."]]
+    ],
+    [
+      "prey",
+      "C",
+      2,
+      "Test species · collection sites",
+      "The invasive amphipods came from the Danube. Native amphipods came from the Moosach.",
+      [[97, 104, "Invasive", ""]]
+    ],
+    [
+      "naive",
+      "C",
+      3,
+      "Test species · prior exposure",
+      "The previous page identifies the two species. The authors describe the native amphipods as naïve to both invaders.",
+      [[2, 2, "", "other test species."]]
+    ],
+    [
+      "dates",
+      "C",
+      3,
+      "Test species · dates",
+      "Collection and testing took place in August and September 2012.",
+      [[18, 20, "Test species collection", ""]]
+    ],
+    [
+      "temperature",
+      "C",
+      3,
+      "Test conditions · water temperature",
+      "The authors report mean temperature and standard deviation.",
+      [[22, 31, "", "local well water."]]
+    ],
+    [
+      "shelter",
+      "C",
+      3,
+      "Test conditions · shelter",
+      "Pebbles provided shelter for amphipods in one treatment. Both treatments included a clay tube for the goby.",
+      [[38, 42, "Each aquarium", "back wall)."]]
+    ],
+    [
+      "size",
+      "C",
+      3,
+      "Test species · amphipod lengths",
+      "The main comparison used the smaller size class for both species. Additional trials used larger D. villosus.",
+      [[5, 11, "The", "2.4 mm for D. villosus."]]
+    ],
+    [
+      "authors",
+      "C",
+      1,
+      "Title page · authors",
+      "Brandner, Cerwenka and Geist also co-authored the 2013 study.",
+      [[6, 6, "", ""]]
+    ],
+    [
+      "species",
+      "E",
+      7,
+      "Mixed trials · preference",
+      "The goby preferred native G. pulex in mixed tanks. The numerical comparisons follow on page 8.",
+      [[15, 17, "", "prey (Fig. 2)."]]
+    ],
+    [
+      "mixed",
+      "E",
+      6,
+      "Results · with shelter",
+      "With pebbles, 27.3% of native prey were eaten in mixed trials versus 8.6% in native-only trials.",
+      [[18, 23, "", ""]]
+    ],
+    [
+      "open",
+      "E",
+      6,
+      "Results · without shelter",
+      "The means were 58.2% and 37.0%. The reported test did not resolve this difference.",
+      [[12, 17, "Separate examination", ""]]
+    ],
+    [
+      "pairOpen",
+      "E",
+      8,
+      "Mixed trials · without shelter",
+      "Without pebbles, gobies ate 58.2% of native prey and 16.4% of invasive prey in mixed trials.",
+      [[7, 14, "Sepa-", "0.31)."]]
+    ],
+    [
+      "pairCover",
+      "E",
+      8,
+      "Mixed trials · with shelter",
+      "With pebbles, gobies ate 27.3% of native prey and 6.8% of invasive prey in mixed trials.",
+      [[17, 22, "With substratum, there", ""]]
+    ],
+    [
+      "also",
+      "E",
+      6,
+      "Results · invasive prey with shelter",
+      "D. villosus also experienced greater proportional consumption in the mixed sheltered treatment.",
+      [[35, 39, "In the", ""]]
+    ],
+    [
+      "fig2a",
+      "E",
+      7,
+      "Figure 2a · without shelter",
+      "White boxes show single-species trials. Grey boxes show mixed trials. The app plots the means reported in the text.",
+      [59, 88, 288, 331]
+    ],
+    [
+      "fig2b",
+      "E",
+      7,
+      "Figure 2b · with shelter",
+      "Compare the first two boxes for native prey across trial types, or the two grey boxes across species.",
+      [59, 332, 288, 570]
+    ],
+    [
+      "table3",
+      "E",
+      6,
+      "Table 3 · interaction",
+      "The table reports p = 0.016 for the interaction between trial type and shelter.",
+      [303, 85, 542, 264]
+    ],
+    [
+      "interaction",
+      "E",
+      6,
+      "Results · interaction",
+      "The prose gives p = 0.03 for the interaction. The app preserves both reports.",
+      [[9, 12, "No significant effects", "p = 0.03)."]]
+    ],
+    [
+      "control",
+      "E",
+      5,
+      "Results · mortality without fish",
+      "In same-size trials, mean mortality remained below 2% and the authors found no significant treatment differences.",
+      [[43, 55, "Control trials", "p > 0.05)."]]
+    ],
+    [
+      "selectivity",
+      "E",
+      8,
+      "Results · matched sizes",
+      "Both mean values of Manly’s α exceeded 0.5 for native G. pulex.",
+      [[44, 51, "Alpha values", "p < 0.001)."]]
+    ],
+    [
+      "activity",
+      "E",
+      8,
+      "Results · free swimmers",
+      "The authors report higher activity in G. pulex. Figure 5 shows how swimming changed when gobies were added.",
+      [
+        [58, 62, "", "period (Fig. 5)."],
+        [68, 74, "", "effect size r = −0.91)."]
+      ]
+    ],
+    [
+      "mechanism",
+      "E",
+      11,
+      "Discussion · access to shelter",
+      "The authors propose displacement from shelter as a possible mechanism. Swimming was recorded in separate tanks.",
+      [[24, 29, "Such an exclusion", "losus [51]."]]
+    ],
+    [
+      "lessActive",
+      "E",
+      9,
+      "Discussion · predator avoidance",
+      "The authors link reduced exposure to predation to lower swimming activity in D. villosus.",
+      [[12, 14, "", "to G. pulex."]]
+    ],
+    [
+      "conclusion",
+      "E",
+      11,
+      "Conclusions · native risk",
+      "The authors interpret feeding and behavior together as increasing risk to native prey.",
+      [[94, 99, "The results", "marid."]]
+    ],
+    [
+      "meltdown",
+      "E",
+      11,
+      "Conclusions · invasional meltdown",
+      "The authors relate their results to an ecosystem-level process. Their experiment measured short-term predation.",
+      [[102, 104, "The results", "scale of ecosystems."]]
+    ],
+    [
+      "spread",
+      "E",
+      12,
+      "Conclusions · range expansion",
+      "The authors extend their interpretation to the spread of both invaders. Range expansion was not measured in the tanks.",
+      [[5, 10, "Sympatrically,", ""]]
+    ]
+  ]
+}

@@ -4,79 +4,134 @@
       "ids": ["blonska", "beggel"],
       "label": "Who is affected?",
       "theme": "Meaning",
-      "question": "Same preference, different consequences",
+      "question": "How can the same observation lead to different conclusions?",
       "focus": ["H", "E"],
       "next": "beggel",
-      "difference": "One study measures growth in the invading fish. The other measures risk to native prey.",
-      "common": "Both experiments offered equal numbers of native and invasive prey. Both gobies ate more native prey.",
-      "limit": "Preference alone cannot tell us whether the fish benefit or native prey face more risk. The growth trial and the native-only tanks supply those missing comparisons.",
-      "measurement": "Błońska counted prey eaten. Beggel measured the percentage eaten. Equal starting numbers within each pair mean that both measures give the same preference ranking.",
+      "difference": "The studies ask who experiences the effect of an invasive prey species.",
+      "common": "Both labs offered equal numbers of native and invasive prey. Both gobies ate more native prey.",
+      "limit": "Both studies found evidence for their own feeding predictions. The apparent disagreement about meltdown comes from asking whether invasive prey help a predator grow or increase the risk to native prey.",
+      "measurement": "Counts and percentages give the same ranking when starting numbers are equal. Growth requires comparing diets over four weeks. Native risk requires comparing the same prey species in single-species and mixed tanks.",
       "contrast": [
-        ["Błońska", "Fish grew more on the native diet.", "aim", "gains"],
+        [
+          "Błońska",
+          "Racer gobies grew better on native prey than on D. villosus. The authors question a dietary benefit for the invader.",
+          "rq2",
+          "gains",
+          "limits"
+        ],
         [
           "Beggel",
-          "With shelter, gobies ate 27.3% of native prey in mixed tanks versus 8.6% in native-only tanks.",
+          "With shelter, the share of native prey eaten rose from 8.6% to 27.3% in mixed tanks. The authors see a combined impact on native prey.",
           "risk",
-          "mixed"
+          "mixed",
+          "meltdown"
         ]
       ],
       "shared": [
-        ["Błońska", "The racer goby preferred G. fossarum.", "preference"],
-        ["Beggel", "The round goby preferred G. pulex.", "species"]
+        [
+          "Błońska",
+          "Racer gobies favored G. fossarum over both invasive species across three treatments.",
+          "choice",
+          "preference",
+          "fig1"
+        ],
+        [
+          "Beggel",
+          "Round gobies ate more G. pulex than D. villosus in matched-size trials with and without shelter.",
+          "groups",
+          "pairCover",
+          "pairOpen"
+        ]
       ],
-      "measureRefs": ["choice", "groups"]
+      "measureRefs": ["growth", "comparison"]
     },
     {
       "ids": ["brandner", "blonska"],
-      "label": "Diet vs. growth",
+      "label": "Availability or preference?",
       "theme": "Measurement & context",
-      "question": "Can a common food be a poorer diet?",
+      "question": "Can an abundant food source be a less profitable diet?",
       "focus": ["O", "C"],
       "next": "blonska",
-      "difference": "Food importance in the river and prey counts in the lab measure feeding in different ways.",
-      "common": "Both studies examine introduced amphipods as food for Ponto-Caspian gobies.",
-      "limit": "An abundant prey can dominate gut contents even when fish prefer an alternative. The predator species also differ.",
-      "measurement": "Switching from length to mass changes the measure of growth. Moving from diet to growth changes the question itself.",
+      "difference": "The river study measured diet relative to local availability. The laboratory study controlled the food on offer.",
+      "common": "Both studies consider D. villosus as food for Ponto-Caspian gobies.",
+      "limit": "An abundant prey can dominate a diet even when fish prefer an alternative. The studies also used different goby species, so we cannot attribute the contrast to measurement alone.",
+      "measurement": "Brandner compared frequency and volume in guts with riverbed samples. Błońska counted prey eaten in paired trials. Length and mass gain answer a further question about the value of the diet.",
       "contrast": [
         [
           "Brandner",
-          "In the river, introduced prey dominated the diet by food importance.",
-          "diet",
-          "known"
+          "Among prey of known origin, invaders accounted for 92% of food importance in bighead gobies and 93% in round gobies, against 92% availability. Selection by origin was undetectable.",
+          "known",
+          "selection",
+          "fig6"
         ],
         [
           "Błońska",
-          "With equal numbers offered, gobies ate more native prey in three hours.",
+          "Offered equal numbers, racer gobies ate more native prey. In a separate trial, fish grew more on G. fossarum than on D. villosus.",
           "choice",
-          "preference"
+          "preference",
+          "gains"
         ]
       ],
       "shared": [
-        ["Brandner", "The authors identify D. villosus as a food source in the river.", "resource"],
-        ["Błońska", "The researchers used D. villosus in a controlled diet.", "diet"]
+        [
+          "Brandner",
+          "The authors identify this invasive amphipod as an important energy source in the upper Danube.",
+          "resource"
+        ],
+        [
+          "Błońska",
+          "The authors tested it as a diet and cited Brandner when discussing how abundance can explain field diets.",
+          "diet",
+          "abundance"
+        ]
       ],
-      "measureRefs": ["diet", "growth"]
+      "measureRefs": ["diet", "choice"]
     },
     {
       "ids": ["brandner", "beggel"],
-      "label": "Shared river",
-      "theme": "Meaning & context",
-      "question": "One river, two different effects",
+      "label": "Same conclusion?",
+      "theme": "Meaning & measurement",
+      "question": "What does “supported” actually mean?",
       "focus": ["H", "O", "E"],
       "next": "brandner",
-      "difference": "A food resource for the predator and a risk to native prey are distinct routes to an invasion effect.",
-      "common": "Both studies include round gobies from Germany’s upper Danube.",
-      "limit": "Both papers suggest facilitation, through food supply in one case and risk to native prey in the other. The shared setting does not make these tests replications.",
-      "measurement": "A share of food importance and a percentage of individuals eaten have different denominators.",
+      "difference": "The same catalogue label covers two distinct interpretations of invasional meltdown.",
+      "common": "Both studies involve upper Danube round gobies and D. villosus. Brandner, Cerwenka and Geist co-authored both papers.",
+      "limit": "The papers point to two possible pathways, a food supply for an invader and increased predation on a native species. Neither study follows a community through a cascade of invasions.",
+      "measurement": "Brandner’s percentages describe the share of food importance among prey of known origin. Beggel’s percentages describe the share of each species eaten out of the number offered in a tank.",
       "contrast": [
-        ["Brandner", "Invasive prey supply food in the river.", "resource", "known"],
-        ["Beggel", "In sheltered tanks, mixing prey increased the share of native prey eaten.", "mixed"]
+        [
+          "Brandner",
+          "Abundant invasive prey may supply energy that helps gobies establish. Changing river conditions could also favor both species.",
+          "rq2",
+          "resource",
+          "limits"
+        ],
+        [
+          "Beggel",
+          "With shelter, native prey faced greater risk in mixed tanks. Without shelter the difference was inconclusive. The authors propose a combined impact.",
+          "mixed",
+          "open",
+          "meltdown"
+        ]
       ],
       "shared": [
-        ["Brandner", "Round and bighead gobies collected in 2010.", "site", "fish"],
-        ["Beggel", "Round gobies collected in 2012 at Bad Abbach.", "fish", "dates"]
+        [
+          "Brandner",
+          "In 2010, the team sampled round and bighead gobies and their food in the river.",
+          "site",
+          "fish",
+          "authors"
+        ],
+        [
+          "Beggel",
+          "In 2012, the team tested round gobies from Bad Abbach with invasive amphipods from near Kelheim in the laboratory.",
+          "dates",
+          "fish",
+          "prey",
+          "authors"
+        ]
       ],
-      "measureRefs": ["diet", "ratio"]
+      "measureRefs": ["origin", "ratio"]
     }
   ],
   "matrix": [
@@ -84,12 +139,16 @@
       "id": "field",
       "claim": "Invasive prey account for most field diet importance among prey of known origin.",
       "cells": [
-        ["For", "Among assigned taxa, invasive prey dominate food importance for both gobies.", "E"],
+        [
+          "For",
+          "Among assigned taxa, invasive prey dominate food importance for both gobies.",
+          "E"
+        ],
         ["Untested", "The study controlled food offerings in a laboratory.", "O"],
         ["Untested", "Aquarium trials did not sample diet composition in a river.", "O"]
       ],
-      "origin": "Brandner asks how invasive prey contribute to diet. We use more than half of assigned food importance as the threshold.",
-      "source": "brandner.aim",
+      "origin": "Brandner’s RQ2 asks how native and invasive prey contribute to invasion success. We test one part of that question by setting a majority threshold for food importance among prey of known origin.",
+      "source": "brandner.rq2",
       "targets": ["known", "choice", "groups"]
     },
     {
@@ -101,11 +160,19 @@
           "Natural prey availability varied. The field comparison did not impose equal numbers.",
           "O"
         ],
-        ["Against", "Racer gobies ate more native G. fossarum in both native–invasive pairings.", "E"],
-        ["Against", "Round gobies ate more native G. pulex in the same-size-class mixed trials.", "E"]
+        [
+          "Against",
+          "Racer gobies ate more native G. fossarum in both native–invasive pairings.",
+          "E"
+        ],
+        [
+          "Against",
+          "Round gobies ate more native G. pulex in the same-size-class mixed trials.",
+          "E"
+        ]
       ],
-      "origin": "Błońska asks if gobies prefer familiar prey. We test that direction across the two laboratory studies. Beggel predicted the opposite.",
-      "source": "blonska.questions",
+      "origin": "Błońska’s RQ1 asks about a preference for familiar prey. We test that direction across the two laboratory studies. Beggel’s H1 predicts a preference for native prey.",
+      "source": "blonska.rq1",
       "targets": ["river", "preference", "species"]
     },
     {
@@ -116,8 +183,8 @@
         ["Against", "Both growth endpoints favored the native diet among surviving fish.", "E"],
         ["Untested", "Three-hour feeding trials do not establish growth effects.", "O"]
       ],
-      "origin": "Błońska asks whether familiar prey are more profitable. We use greater growth on the invasive diet as our directional test.",
-      "source": "blonska.questions",
+      "origin": "Błońska’s RQ2 asks whether familiar prey are more profitable. We use greater growth on D. villosus as a directional test. H1 itself leaves the direction open.",
+      "source": "blonska.rq2",
       "targets": ["fish", "gains", "time"]
     },
     {
@@ -128,7 +195,7 @@
         ["Untested", "The native prey was G. fossarum and the trial comparison differs.", "C"],
         ["For", "The proportion was higher in mixed trials with pebble shelter.", "E"]
       ],
-      "origin": "Beggel’s second hypothesis predicts higher risk to native prey. We separate the treatment with pebbles.",
+      "origin": "Beggel’s H2 predicts increased risk to native prey. This comparison tests that prediction with pebble shelter.",
       "source": "beggel.risk",
       "targets": ["river", "prey", "mixed"]
     },
@@ -144,7 +211,7 @@
           "E"
         ]
       ],
-      "origin": "This is the same risk prediction from Beggel, evaluated in tanks without pebbles.",
+      "origin": "We test Beggel’s H2 again in tanks without pebble shelter. A higher observed mean alone cannot resolve the prediction.",
       "source": "beggel.risk",
       "targets": ["river", "prey", "open"]
     }

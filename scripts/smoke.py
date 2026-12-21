@@ -79,12 +79,17 @@ def test_app(browser, base, capture):
     expect(page.locator(".invite")).to_have_count(0)
     assert page.locator(".illustration").evaluate("img=>img.naturalWidth>0")
     photo("explore")
+    records = json.loads((ROOT / "data/records.json").read_text())
     for study, doc in DOCS.items():
         page.locator(f'[data-study="{study}"]').click()
         expect(page.locator(".facet")).to_have_count(4)
         if study == "brandner":
             photo("study")
         for facet in "HOCE":
+            items = records[study][facet]["parts"]
+            rendered = page.locator(f"#facet-{facet} .record-item")
+            expect(rendered).to_have_count(len(items))
+            expect(rendered).to_contain_text([row[0] for row in items])
             cite = page.locator(f"#facet-{facet} .cite").first
             cite.focus()
             page.keyboard.press("Enter")
@@ -134,6 +139,15 @@ def test_app(browser, base, capture):
         rows = list(csv.reader(stream))
         assert len(rows) == 10 and all(len(r) == 4 for r in rows)
         assert all("ref=" in s for s in rows[2][1:])
+        for col, study in enumerate(DOCS, 1):
+            for i, dim in enumerate("HOCE"):
+                parts = records[study][dim]["parts"]
+                assert rows[2*i+1][col].splitlines() == [part[0] for part in parts]
+                links = rows[2*i+2][col].splitlines()
+                expected = [(text.split(" · ")[0], ref) for text, *refs in parts for ref in refs]
+                assert len(links) == len(expected)
+                for line, (label, ref) in zip(links, expected):
+                    assert line.startswith(label + " · ") and line.endswith(f"ref={study}.{ref}")
     page.locator('header a[href="#/evidence"]').click()
     expect(page.locator("[data-claim]")).to_have_count(15)
     for button in page.locator(".matrix button").all():

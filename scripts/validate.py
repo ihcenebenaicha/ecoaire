@@ -76,12 +76,28 @@ def validate(db):
                     0 <= x < x + w <= 100 and 0 <= y < y + h <= 100,
                     "Invalid PDF coordinates",
                 )
-        for record in db["records"][study].values():
+        questions = {
+            part[0].partition(" · ")[0] for part in db["records"][study]["H"]["parts"]
+        }
+        for dimension, record in db["records"][study].items():
             check(
                 record["summary"] == " ".join(part[0] for part in record["parts"]),
                 "Summary and export diverge",
             )
-            for _, *links in record["parts"]:
+            seen = set()
+            for text, *links in record["parts"]:
+                label, _, body = text.partition(" · ")
+                item, _, target = label.partition(" → ")
+                pattern = r"(?:H|RQ)\d+[ab]?" if dimension == "H" else dimension + r"\d+"
+                check(body and re.fullmatch(pattern, item) and item not in seen,
+                      "Invalid or duplicate item ID")
+                seen.add(item)
+                if dimension == "E":
+                    check(set(target.split(", ")) <= questions | {"Meltdown"},
+                          "Evidence must address an existing question or hypothesis")
+                if dimension == "H":
+                    check(all(refs.get(link, {}).get("facet") == "H" for link in links),
+                          "Check hypothesis provenance")
                 check(
                     links and all(link in refs for link in links),
                     "Missing sentence reference",

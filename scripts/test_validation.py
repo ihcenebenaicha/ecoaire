@@ -25,6 +25,18 @@ class ReleaseTests(TestCase):
         with self.assertRaises(ValueError):
             validate(self.db)
 
+    def test_discussion_is_not_a_stated_hypothesis(self):
+        self.db["records"]["brandner"]["H"]["parts"][0][1] = "resource"
+        with self.assertRaisesRegex(ValueError, "hypothesis provenance"):
+            validate(self.db)
+
+    def test_result_needs_valid_question(self):
+        evidence = self.db["records"]["brandner"]["E"]
+        evidence["parts"][0][0] = evidence["parts"][0][0].replace("H1", "H9")
+        evidence["summary"] = " ".join(entry[0] for entry in evidence["parts"])
+        with self.assertRaisesRegex(ValueError, "Evidence must address"):
+            validate(self.db)
+
     def test_wrong_printed_page(self):
         self.db["passages"]["blonska"]["refs"]["length"]["printed"] = 5
         with self.assertRaises(ValueError):

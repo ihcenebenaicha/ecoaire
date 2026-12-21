@@ -19,8 +19,12 @@ export function cite(db, id, ref, caption = '') {
   const label = `${byId(db, id).name} · ${db.hypothesis.dimensions[r.facet]} · p. ${r.printed} · ${r.title}`;
   return `<button class="cite tint-${r.facet}" data-source="${id}.${ref}" title="${label}" aria-label="Reference ${r.n}. ${label}" aria-controls="source"><span>${icon('paper', 13)}${r.n}</span>${caption ? ' ' + caption : ''}</button>`;
 }
-export function recordText(db, id, key) {
-  return db.records[id][key].parts
-    .map(([text, ...refs]) => `${text}${refs.map((ref) => cite(db, id, ref)).join('')}`)
+export function recordText(db, idOfStudy, key) {
+  return db.records[idOfStudy][key].parts
+    .map(([text, ...refs]) => {
+      const [id, body] = text.split(' · ');
+      const links = refs.map((ref) => cite(db, idOfStudy, ref)).join('');
+      return `<span class="record-item tint-${key}"><b>${id}</b> · ${body}${links}</span>`;
+    })
     .join(' ');
 }

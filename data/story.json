@@ -8,13 +8,13 @@
   {
     "route": "explore/beggel",
     "title": "Trace the experiment",
-    "text": "Read the four cards around the paper. Select blue reference 3 to see how the authors divided the prey between tanks.",
+    "text": "Start with H2, then follow it to E2. Open the reference beside C4 to see how many prey of each species entered each tank.",
     "next": "Compare the labs"
   },
   {
     "route": "compare/blonska/beggel",
     "title": "Who experiences the effect?",
-    "text": "Both fish preferred native prey. Compare what that means for the fish in one study and the native amphipod in the other.",
+    "text": "Both gobies ate more native prey. Follow the effect on the growing fish in one study and on the vulnerable native prey in the other.",
     "next": "See the numbers"
   },
   {

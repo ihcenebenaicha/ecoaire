@@ -103,7 +103,7 @@ function guideBar(n) {
 }
 function formatTaxa(root) {
   const pattern =
-    /\b(?:D(?:ikerogammarus|\.) villosus|G(?:ammarus|\.) (?:pulex|fossarum)|P(?:ontogammarus|\.) robustoides|Neogobius melanostomus|Babka gymnotrachelus|Ponticola kessleri)\b/g;
+    /\b(?:D(?:ikerogammarus|\.) villosus|G(?:ammarus|\.) (?:pulex|fossarum)|P(?:ontogammarus|\.) robustoides|Neogobius melanostomus|Babka gymnotrachelus|Dikerogammarus(?= spp\.)|Ponticola kessleri)\b/g;
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
   const nodes = [];
   while (walker.nextNode()) {

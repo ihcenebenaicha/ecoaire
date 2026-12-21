@@ -17,7 +17,7 @@ Can an invasive prey species help an invasive fish? Can their interaction increa
 
 Each reference number belongs to one paper. The four colors identify hypothesis (green), operationalization (blue), context (purple) and evidence (gold). In the reader, change passages with the menu, zoom, use the link icon to share a highlighted passage, or press Escape to return. On phones the reader fills the screen.
 
-The [five-step guide](https://ihcenebenaicha.github.io/ecoaire/#/guide/1) is optional. Open the [H–O–C–E table](https://ihcenebenaicha.github.io/ecoaire/#/table/all) from the map for all three studies or from a connection for just that pair. The CSV download includes direct links to the passages and the DOIs.
+The [five-step guide](https://ihcenebenaicha.github.io/ecoaire/#/guide/1) is optional. Open the [H–O–C–E table](https://ihcenebenaicha.github.io/ecoaire/#/table/all) from the map for all three studies or from a connection for just that pair. The CSV preserves the numbered entries and pairs each reference with its entry ID, direct passage link and the study DOI.
 
 | Individual study | Pair comparison | Interactive evidence | On a phone |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ The [five-step guide](https://ihcenebenaicha.github.io/ecoaire/#/guide/1) is opt
 
 **Selection.** The [Hi Knowledge hypothesis network](https://www.hi-knowledge.org/tools/hypothesis-networks) describes invasional meltdown as facilitation among introduced species that can improve invasion success or intensify ecological effects. Following the hierarchy of [Braga et al. (2018)](https://doi.org/10.1007/s10530-017-1582-2), the explorer distinguishes resource use, predator growth and impact on native prey. Three purposively chosen papers share a freshwater goby–amphipod system while varying the ecological question, predator and design. This selection cannot estimate overall support.
 
-**Extraction.** Each study has four linked records. H identifies the stated hypothesis and any inferred connection to meltdown. O identifies the measurement, comparison, unit, duration and denominator. C specifies species, population, place and conditions. E records what the observations support and where the inference stops. First-pass AI notes were compared with the papers. Every record has precise source locations. The [ORKG comparison](https://orkg.org/comparisons/R2003304) and [Hi Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx) provide catalogue metadata. Their annotations were matched by title and year and kept separate from author conclusions and the explorer’s assessment.
+**Extraction.** Each study has four linked records. H distinguishes stated hypotheses from research questions (RQ), including aims restated as questions. H2a and H2b label mechanisms proposed within Beggel’s H2. O lists individual measurements and links them to figures and tables. C separates the conditions. E connects each finding to a hypothesis or question and distinguishes the authors’ interpretation of meltdown. First-pass AI notes were compared with the papers. Every record has precise source locations. The [ORKG comparison](https://orkg.org/comparisons/R2003304) and [Hi Knowledge workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx) provide catalogue metadata. Their annotations were matched by title and year and kept separate from author conclusions and the explorer’s assessment.
 
 **Comparison.** A measurement difference changes how a fixed ecological prediction is observed. A meaning difference changes the prediction, for example by changing who experiences the effect or which group serves as the baseline. Context can also change. The three pairs are interpreted individually. The matrix contains five claims formulated for this comparison. We used Brandner’s resource question to define a majority threshold, Błońska’s questions to define directional predictions about choice and growth, and Beggel’s second hypothesis to separate predation risk with and without shelter. The authors did not propose all five claims as written. Each judgment follows the original methods or results. *For* and *Against* indicate direction, *Inconclusive* leaves a tested contrast unresolved, and *Untested* indicates a missing comparison.
 
@@ -60,7 +60,7 @@ python scripts/validate.py
 python scripts/test_validation.py
 ```
 
-The optional workbook check accepts a local download of the linked Excel file. It compares all three rows and reproduces the habitat counts and weight arithmetic. The optional overlay check uses PyMuPDF. The Playwright test opens all 49 PDF targets, every matrix cell and all five guide stops, exercises the charts and CSV export, and checks nine viewport widths.
+The optional workbook check accepts a local download of the linked Excel file. It compares all three rows and reproduces the habitat counts and weight arithmetic. The optional overlay check uses PyMuPDF. The Playwright test opens all 115 PDF targets, every matrix cell and all five guide stops, exercises the charts and CSV export, and checks nine viewport widths.
 
 ```sh
 python scripts/verify_workbook.py Hi-K_Invasional_meltdown.xlsx

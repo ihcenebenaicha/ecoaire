@@ -41,17 +41,22 @@ export function exportTable(db, pair) {
   const studies = tableStudies(db, pair);
   const rows = [['Study', ...studies.map((s) => s.name + ' ' + s.year)]];
   for (const [key, label] of Object.entries(db.hypothesis.dimensions)) {
-    rows.push([key + ' — ' + label, ...studies.map((s) => db.records[s.id][key].summary)]);
+    rows.push([
+      key + ' — ' + label,
+      ...studies.map((s) => db.records[s.id][key].parts.map(([text]) => text).join('\n')),
+    ]);
     rows.push([
       key + ' — Sources',
       ...studies.map((s) =>
         db.records[s.id][key].parts
-          .flatMap(([, ...refs]) =>
+          .flatMap(([text, ...refs]) =>
             refs.map((ref) => {
               const loc = db.passages[s.id].refs[ref];
-              const href = new URL(route('explore/' + s.id, { ref: s.id + '.' + ref }), location.href)
-                .href;
-              return 'p. ' + loc.printed + ' · ' + loc.title + ' ' + href;
+              const href = new URL(
+                route('explore/' + s.id, { ref: s.id + '.' + ref }),
+                location.href,
+              ).href;
+              return text.split(' · ')[0] + ' · p. ' + loc.printed + ' · ' + loc.title + ' ' + href;
             }),
           )
           .join('\n'),

@@ -2289,3 +2289,39 @@ dialog[open] {
     padding-top: 46px;
   }
 }
+
+.record-item {
+  display: block;
+  line-height: 1.55;
+}
+.record-item + .record-item {
+  margin-top: 0.72em;
+}
+.record-item b {
+  color: var(--tone);
+  white-space: nowrap;
+}
+/* Keep the hub at the seam when the two rows have different heights. */
+@container workspace (min-width:621px) {
+  .constellation {
+    grid-template-rows: auto 0 auto;
+    row-gap: 9px;
+  }
+  .constellation .hub {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    place-self: center;
+    left: auto;
+    top: auto;
+    transform: none;
+  }
+}
+@container workspace (max-width:500px) {
+  .edge-1 {
+    max-width: 46%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+}
