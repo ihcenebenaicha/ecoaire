@@ -1548,7 +1548,8 @@ dialog[open] {
   background: white;
   box-shadow: 0 2px 6px #1c373632;
 }
-.sheet canvas {
+.sheet canvas,
+.sheet img {
   display: block;
   width: 100%;
   height: auto;

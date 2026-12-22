@@ -35,9 +35,51 @@ def check_reader(page, code):
     expect(page.locator(".marked").first).to_be_in_viewport()
     expect(page.locator(".paper-note")).to_contain_text(ref["title"])
     expect(page.locator("#source")).to_have_class("tint-" + ref["facet"])
-    assert page.locator(".sheet canvas").evaluate(
-        "c => c.width > 250 && c.height > 300"
+    assert page.locator(".sheet [role=img]").evaluate(
+        "c => (c.naturalWidth || c.width) > 250 && (c.naturalHeight || c.height) > 300"
     )
+
+
+def test_brandner_15(browser, base):
+    """Check the text behind the marks even when one rendering path fails."""
+    for fallback, width in [(False, 1440), (False, 390), (True, 1280)]:
+        page = browser.new_page(viewport={"width": width, "height": 850})
+        blocked = "**/assets/brandner-p15.webp*" if fallback else "**/vendor/pdfjs/*"
+        page.route(blocked, lambda route: route.abort())
+        visit(page, base, "explore/brandner")
+        for key in ["resource", "limits"]:
+            code = "brandner." + key
+            page.locator(f'[data-source="{code}"]').click()
+            check_reader(page, code)
+            expect(page.locator(".sheet canvas" if fallback else ".sheet img")).to_be_visible()
+            expect(page.locator(".marked").last).to_be_in_viewport()
+            expect(page.locator("[data-original]")).to_have_attribute(
+                "href", "papers/brandner.pdf#page=15"
+            )
+            # A correctly sized blank surface used to pass the geometry check.
+            boxes = DOCS["brandner"]["refs"][key]["boxes"]
+            assert page.locator(".sheet [role=img]").evaluate(
+                """(surface, lines) => {
+                    const w = surface.naturalWidth || surface.width;
+                    const h = surface.naturalHeight || surface.height;
+                    const canvas = document.createElement('canvas');
+                    canvas.width = 256;
+                    canvas.height = 20;
+                    const ctx = canvas.getContext('2d', {willReadFrequently: true});
+                    return lines.every(([x, y, dx, dy]) => {
+                        ctx.drawImage(surface, w*x/100, h*y/100, w*dx/100, h*dy/100,
+                                      0, 0, 256, 20);
+                        const pixels = ctx.getImageData(0, 0, 256, 20).data;
+                        let ink = 0;
+                        for (let i = 0; i < pixels.length; i += 4)
+                            if (pixels[i+3] > 200 && pixels[i] < 175) ink++;
+                        return ink > 100 && ink < 4000;
+                    });
+                }""", boxes
+            ), code
+            page.keyboard.press("Escape")
+        page.close()
+    print("Brandner 30 and 31 passed with the PDF renderer or page image unavailable.", flush=True)
 
 
 def test_app(browser, base, capture):
@@ -249,6 +291,7 @@ def main():
             executable_path=os.environ.get("CHROMIUM_PATH") or None
         )
         try:
+            test_brandner_15(browser, base)
             test_app(browser, base, args.screenshots)
         finally:
             browser.close()

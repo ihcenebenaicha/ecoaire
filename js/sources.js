@@ -4,6 +4,28 @@ import { byId, external, paper, dimension } from './ui.js';
 // Load the local PDF renderer only when a source or an original plot is requested.
 const documents = new Map();
 const pdfPath = (id) => 'papers/' + id + '.pdf';
+
+// Brandner 30 and 31 share a page. Use its lossless full-page render so
+// neither passage depends on a PDF worker, a canvas or embedded font loading.
+async function brandnerPage15() {
+  const image = new Image();
+  image.src = 'assets/brandner-p15.webp';
+  let timeout;
+  try {
+    await Promise.race([
+      image.decode(),
+      new Promise((_, reject) => {
+        timeout = setTimeout(reject, 4500);
+      }),
+    ]);
+    return image;
+  } catch {
+    return null; // Fall back to the original PDF if the page image is unavailable.
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function openPDF(id) {
   if (!documents.has(id)) {
     const request = import('../vendor/pdfjs/pdf.min.mjs').then((pdf) => {
@@ -70,7 +92,9 @@ export function sourceReader(db, changeParam, format, share) {
     zoom,
     renderTask,
     revision = 0,
-    timer;
+    timer,
+    portWidth,
+    portHeight;
   function continuation() {
     // A line near the top after a line at the foot of the same PDF page
     // is the second column of the marked passage.
@@ -127,6 +151,8 @@ export function sourceReader(db, changeParam, format, share) {
     renderTask?.cancel();
     sync();
     const view = dialog.querySelector('.pdf-stage');
+    portWidth = view.parentElement.clientWidth;
+    portHeight = view.parentElement.clientHeight;
     const sheet = view.querySelector('.sheet');
     const { id, loc } = active,
       page = pageNo,
@@ -137,30 +163,35 @@ export function sourceReader(db, changeParam, format, share) {
     message.textContent = 'Opening page ' + page + '…';
     if (sheet.dataset.page !== String(page)) sheet.replaceChildren();
     try {
-      const pdf = await openPDF(id);
-      if (step !== revision) return;
-      const source = await pdf.getPage(page);
+      let surface = id === 'brandner' && page === 15 ? await brandnerPage15() : null;
       if (step !== revision) return;
       const width = Math.max(200, view.clientWidth - 24) * zoom;
-      const viewport = source.getViewport({ scale: width / source.getViewport({ scale: 1 }).width });
-      const canvas = document.createElement('canvas');
-      const density = Math.min(
-        Math.max(1.65, devicePixelRatio),
-        2,
-        Math.sqrt(10000000 / (viewport.width * viewport.height)),
-      );
-      canvas.width = Math.ceil(viewport.width * density);
-      canvas.height = Math.ceil(viewport.height * density);
-      canvas.setAttribute('role', 'img');
-      canvas.setAttribute('aria-label', onTarget ? loc.note : 'Full PDF page ' + page);
-      renderTask = source.render({ canvas, viewport, transform: [density, 0, 0, density, 0, 0] });
-      await renderTask.promise;
-      if (step !== revision) return;
-      renderTask = null;
+      if (!surface) {
+        const pdf = await openPDF(id);
+        if (step !== revision) return;
+        const source = await pdf.getPage(page);
+        if (step !== revision) return;
+        const viewport = source.getViewport({ scale: width / source.getViewport({ scale: 1 }).width });
+        const canvas = document.createElement('canvas');
+        const density = Math.min(
+          Math.max(1.65, devicePixelRatio),
+          2,
+          Math.sqrt(10000000 / (viewport.width * viewport.height)),
+        );
+        canvas.width = Math.ceil(viewport.width * density);
+        canvas.height = Math.ceil(viewport.height * density);
+        renderTask = source.render({ canvas, viewport, transform: [density, 0, 0, density, 0, 0] });
+        await renderTask.promise;
+        if (step !== revision) return;
+        renderTask = null;
+        surface = canvas;
+      }
+      surface.setAttribute('role', 'img');
+      surface.setAttribute('aria-label', onTarget ? loc.note : 'Full PDF page ' + page);
       message.textContent = '';
       sheet.style.width = width + 'px';
       sheet.dataset.page = page;
-      sheet.replaceChildren(canvas);
+      sheet.replaceChildren(surface);
       if (onTarget) {
         for (const [x, y, w, h] of loc.boxes) {
           const mark = document.createElement('span');
@@ -197,9 +228,12 @@ export function sourceReader(db, changeParam, format, share) {
         'Could not display this page. ' + external(pdfPath(id) + '#page=' + page, 'Open PDF directly');
     }
   }
-  const observer = new ResizeObserver(() => {
+  const observer = new ResizeObserver(([{ target }]) => {
     clearTimeout(timer);
-    if (dialog.open) timer = setTimeout(() => paint(), 160);
+    // The initial observation used to cancel an in-flight first render.
+    if (!dialog.open || !target.isConnected) return;
+    if (target.clientWidth !== portWidth || target.clientHeight !== portHeight)
+      timer = setTimeout(() => paint(), 160);
   });
   function show(code, button, claimId, originId) {
     const found = resolve(db, code);
@@ -221,6 +255,7 @@ export function sourceReader(db, changeParam, format, share) {
     pageNo = loc.page;
     zoom = defaultZoom(loc);
     dialog.className = 'tint-' + loc.facet;
+    clearTimeout(timer);
     observer.disconnect();
     dialog.innerHTML = `
    <div class="paper-top"><div><div class="kicker">${dimension(loc.facet, db.hypothesis.dimensions[loc.facet])} · Ref. ${loc.n}</div>

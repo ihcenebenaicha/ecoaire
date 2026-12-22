@@ -24,7 +24,13 @@ The browser reads seven JSON files once. Each study uses a stable ASCII ID. Its 
 
 For a link such as `#/explore/brandner?ref=brandner.site`, the part before the dot identifies the PDF and the part after it selects a reference. The PDF page is one-based. Błońska’s printed page is the PDF page plus 2186. For Brandner, page numbers refer to the supplied online-first edition.
 
-Each box records left, top, width and height as percentages of the original page. The coordinate origin is the upper left. Text references follow the first and last selected glyph on each line. An area reference outlines a figure panel or table. The viewer scales the boxes with the same canvas used for the PDF. It centers the selection, with a second-column jump for a passage split across columns.
+Each box records left, top, width and height as percentages of the original page. The coordinate origin is the upper left. Text references follow the first and last selected glyph on each line. An area reference outlines a figure panel or table. The viewer scales the boxes with the displayed page. It centers the selection, with a second-column jump for a passage split across columns.
+
+Brandner references 30 and 31 use a lossless render of the full PDF page 15. The viewer falls back to PDF.js if the render fails to load. The original paper remains available from the reader. To regenerate this page with PyMuPDF 1.26.6 and FFmpeg, run the following from the repository root.
+
+```sh
+python -c 'import pymupdf, sys; doc = pymupdf.open("papers/brandner.pdf"); sys.stdout.buffer.write(doc[14].get_pixmap(matrix=pymupdf.Matrix(4, 4)).tobytes("png"))' | ffmpeg -y -i pipe:0 -c:v libwebp -lossless 1 assets/brandner-p15.webp
+```
 
 The [source map](../scripts/anchors.json) stores figure rectangles in PDF points. For text, each interval specifies the first and last extraction line (zero-based) and optional inclusive start and end strings. [locate.py](../scripts/locate.py) uses the PDF’s character coordinates to trim lines to those boundaries. With PyMuPDF 1.26.6 installed, run `python scripts/locate.py --check` to compare the stored coordinates to the supplied editions. Running without the flag regenerates the JSON. Different editions require a fresh visual check.
 
