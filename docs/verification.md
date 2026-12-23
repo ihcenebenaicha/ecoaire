@@ -33,8 +33,8 @@ The source is [Hi Knowledge, invasional meltdown workbook](https://v2020.hi-know
 | 182 | Błońska 2015 | A - B | Survival, Growth and or Reproduction | Questioned |
 | 207 | Beggel 2016 | A = B | Impact | Supported |
 
-The source transposes “an” as “na” in two titles. Matching normalizes that isolated spelling and whitespace and checks year. The script compares the original codes without inferring reciprocal benefit. The numbers 6, 3 and 2 are catalogue values in column Z. They are not sample sizes. The paper-level records give actual treatments.
+To repeat the check, compare columns B (year) and C (title) with [studies.json](../data/studies.json). Allow for extra spaces and the transposition of “an” to “na” in two titles. Compare columns E, F and I with the table above. The interaction codes alone cannot establish reciprocal benefit. Column Z gives species counts of 6, 3 and 2, distinct from the experimental sample sizes.
 
-Across 208 workbook records, 132 were Supported, 52 Questioned and 24 Undecided. A literal Freshwater filter gives 46 entries. Including row 206, tagged Terrestrial/Freshwater, gives 47 (24 Supported, 18 Questioned, 5 Undecided). These unweighted counts apply to the downloaded sheet. They are not a confidence score.
+Across 208 workbook records, 132 were Supported, 52 Questioned and 24 Undecided. Filtering column AI for exactly “Freshwater” gives 46 entries. Including row 206, tagged Terrestrial/Freshwater, gives 47 (24 Supported, 18 Questioned, 5 Undecided). These unweighted counts describe the downloaded sheet.
 
-The optional script checks the stored total in AP for each row as the product of the three weights AM–AO and the square root of the species count capped at 100. This tests arithmetic only. We omit weights from the graph and evidence assessments. See [Braga et al.](https://doi.org/10.1007/s10530-017-1582-2) for the analytical framework.
+The workbook total in AP can be checked with `=AM4*AN4*AO4*SQRT(MIN(Z4,100))` for row 4, then filled down. This checks arithmetic only. We omit weights from the graph and evidence assessments. See [Braga et al.](https://doi.org/10.1007/s10530-017-1582-2) for the analytical framework.

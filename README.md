@@ -41,52 +41,35 @@ The [five-step guide](https://ihcenebenaicha.github.io/ecoaire/#/guide/1) is opt
 
 ## Run locally
 
-The site uses static HTML, CSS, ES modules, SVG and JSON. The site includes a local PDF.js reader and requires no build step. From the repository root run
+The [hosted explorer](https://ihcenebenaicha.github.io/ecoaire/) runs entirely in the browser. For a local copy, serve the repository with any static HTTP server. For example, with Python 3 installed, run this from the repository root.
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://127.0.0.1:8000/). Use HTTP because browsers restrict loading modules and JSON from local file URLs. The browser stores only a flag recording that it has shown the guide invitation. No analytics, API keys or remote fonts are used. External links lead to the publications and related resources.
+Open [localhost:8000](http://127.0.0.1:8000/). Opening `index.html` directly can block JavaScript modules and JSON requests. The site needs no build step or package installation.
 
-## Reproduce the checks
+## Trace a finding
 
-Python 3.12 was used for validation. Install the two validation dependencies in a virtual environment.
+In [Brandner’s E4](https://ihcenebenaicha.github.io/ecoaire/#/explore/brandner?ref=brandner.limits), references 30 and 31 point to different passages on page 15. The first describes a possible benefit to gobies. The second offers an alternative explanation involving changing river conditions.
 
-```sh
-python -m pip install -r requirements.txt
-python scripts/version.py --check
-python scripts/validate.py
-python scripts/test_validation.py
-```
+1. Find E4 in [records.json](data/records.json) under `brandner → E → parts`. Its source keys are `resource` and `limits`.
+2. Look up `brandner → refs → limits` in [passages.json](data/passages.json) for the page and highlight coordinates of reference 31.
+3. Compare the highlighted passage with the interpretation. The [verification notes](docs/verification.md) explain the choices and limitations for each study.
 
-The optional workbook check accepts a local download of the linked Excel file. It compares all three rows and reproduces the habitat counts and weight arithmetic. The optional overlay check uses PyMuPDF. The Playwright test opens all 115 PDF targets, every matrix cell and all five guide stops, exercises the charts and CSV export, and checks nine viewport widths.
-
-```sh
-python scripts/verify_workbook.py Hi-K_Invasional_meltdown.xlsx
-python -m pip install PyMuPDF==1.26.6 playwright==1.62.0
-python scripts/locate.py --check
-python -m playwright install chromium
-python scripts/smoke.py
-```
-
-Use `--screenshots` to refresh the six README images. Use `--url https://ihcenebenaicha.github.io/ecoaire/` to test the hosted site. A local Chromium executable can also be selected through `CHROMIUM_PATH`.
-
-## Publish updates
-
-GitHub Pages serves the root of `gh-pages`. When the CSS, JavaScript or JSON changes, run `python scripts/version.py` and commit the updated `index.html`. This gives browsers fresh URLs for the whole module graph and the matching data. The command also prints a release link that bypasses a cached landing page. After testing a change on `main`, run `git push origin main:gh-pages` from the tested checkout to publish that revision. Check the [Pages deployment](https://github.com/ihcenebenaicha/ecoaire/actions) before sharing the link. Relative paths and hash navigation keep subpage links reloadable under the repository name.
+For an optional consistency check, run `python scripts/validate.py` with Python 3.10 or later. It checks citation links, comparison groups and selected measurements using only the standard library. The [highlight instructions](docs/data-dictionary.md#locating-a-passage) explain how to reproduce all 115 locations from the PDFs.
 
 ## Where to look
 
 | Location | Contents |
 | --- | --- |
-| [data](data/) | Processed hypothesis, citations, catalogue fields, twelve H–O–C–E records, observations, tests, comparisons, guide and JSON Schema |
+| [data](data/) | Seven JSON files with the hypothesis, studies, H–O–C–E records, passages, results, comparisons and guide |
 | [papers](papers/) and [passage coordinates](data/passages.json) | Unmodified PDFs and the locations used for highlights |
 | [Data dictionary](docs/data-dictionary.md) | Identifiers, units, relationships and URL parameters |
 | [Verification log](docs/verification.md) | Source locations, workbook checks, discrepancies and exclusions |
 | [js](js/) | Study map, pair comparisons, evidence, export and PDF reader |
 | [css](css/) and [assets](assets/) | Responsive layout, fonts, SVGs and the decorative illustration |
-| [scripts](scripts/) | Data validation, workbook verification and optional browser tests |
+| [scripts](scripts/) | Optional consistency check and PDF highlight generation |
 
 ## AI assistance and attribution
 

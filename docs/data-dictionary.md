@@ -12,7 +12,7 @@ The browser reads seven JSON files once. Each study uses a stable ASCII ID. Its 
 | [comparisons.json](../data/comparisons.json) | Three pairs of study IDs, interpretive text, focus dimensions and five predictions | Pair cards contain the study, finding and supporting keys. Each claim identifies its origin and an ordered array of reference targets for the three cells. Each cell has a state, rationale and source dimension. |
 | [story.json](../data/story.json) | Ordered stops, route, prompt and action | Short guided tour of ordinary views |
 
-[The root schema](../data/schema.json) validates a dictionary keyed by file stem. The Python validator also checks links between files. The software is intentionally scoped to three studies. A fourth study would require revisiting the graph, scientific comparison rules and validation.
+The [optional checker](../scripts/validate.py) follows references from the study panels, comparisons and matrix to the passage records. It also checks selected units, percentages and baselines. Assessing whether a passage supports an interpretation requires reading the paper. The map and comparison logic are specific to these three studies.
 
 ## Measurements
 
@@ -32,8 +32,19 @@ Brandner references 30 and 31 use a lossless render of the full PDF page 15. The
 python -c 'import pymupdf, sys; doc = pymupdf.open("papers/brandner.pdf"); sys.stdout.buffer.write(doc[14].get_pixmap(matrix=pymupdf.Matrix(4, 4)).tobytes("png"))' | ffmpeg -y -i pipe:0 -c:v libwebp -lossless 1 assets/brandner-p15.webp
 ```
 
-The [source map](../scripts/anchors.json) stores figure rectangles in PDF points. For text, each interval specifies the first and last extraction line (zero-based) and optional inclusive start and end strings. [locate.py](../scripts/locate.py) uses the PDF’s character coordinates to trim lines to those boundaries. With PyMuPDF 1.26.6 installed, run `python scripts/locate.py --check` to compare the stored coordinates to the supplied editions. Running without the flag regenerates the JSON. Different editions require a fresh visual check.
+The [source map](../scripts/anchors.json) stores figure rectangles in PDF points. For text, each interval specifies the first and last extraction line (zero-based) and optional inclusive start and end strings. [locate.py](../scripts/locate.py) uses the PDF’s character coordinates to trim lines to those boundaries. To compare the stored coordinates with the supplied editions, run these commands from the repository root.
+
+```sh
+python -m pip install PyMuPDF==1.26.6
+python scripts/locate.py --check
+```
+
+After editing the source map, run `python scripts/locate.py` to regenerate `data/passages.json`. Check the affected passages visually in the reader, especially if the PDF edition changed.
 
 ## Reading URLs
 
 All routes start after the hash. Use `#/explore` for the map, `#/explore/beggel` for a study, `#/compare/blonska/beggel` for a pair, and `#/table/all` or `#/table/blonska/beggel` for an exportable table. The former `#/compare/all` link also reaches the table. Evidence parameters are `contrast=species|trials`, `metric=mass|length` and `scope=all|known` for the appropriate study. A matrix link can include `origin` for the authors’ question or `claim` for a specific judgment. Use `#/guide/3` for the third guide stop.
+
+## Publishing a revision
+
+GitHub Pages serves the root of `gh-pages`. When changing CSS, JavaScript or JSON, replace the version after every `?v=` in [index.html](../index.html) with the same new value. The data loader reuses that value to request fresh JSON. Test the updated site locally and commit the changes on `main`. Publish the tested revision with `git push origin main:gh-pages` and check the [deployment](https://github.com/ihcenebenaicha/ecoaire/actions).

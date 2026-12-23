@@ -14,7 +14,7 @@ import pymupdf
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data/passages.json"
 
-SOURCES = json.loads((ROOT / "scripts/anchors.json").read_text())
+SOURCES = json.loads((ROOT / "scripts/anchors.json").read_text(encoding="utf-8"))
 
 
 def text_lines(page):
@@ -96,8 +96,11 @@ def extract(study):
 
 if __name__ == "__main__":
     data = {study: extract(study) for study in SOURCES}
-    if "--check" in sys.argv:
-        assert data == json.loads(OUT.read_text()), "Recheck PDF coordinates"
+    if sys.argv[1:] == ["--check"]:
+        if data != json.loads(OUT.read_text(encoding="utf-8")):
+            raise SystemExit("Recheck PDF coordinates")
+    elif len(sys.argv) == 1:
+        OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     else:
-        OUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+        raise SystemExit("Usage: python scripts/locate.py [--check]")
     print("Verified", sum(len(x["refs"]) for x in data.values()), "source locations")
